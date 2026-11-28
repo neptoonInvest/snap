@@ -1,5 +1,556 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MY Wealth</title><style>
 :root{--bg:#f4f1e9;--paper:#faf8f2;--ink:#20394b;--muted:#85775f;--line:#d8d1c4;--blue:#4e79bd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:0;background:var(--paper);padding:11px}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.4;cursor:default}button.active,.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary{width:100%;margin-top:12px}header,main{max-width:720px;margin:auto;padding:16px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{border-bottom:1px solid var(--line)}header button{border:0;background:none}h1{font-size:30px;line-height:1.12;margin:14px 0}h2{font-size:20px}p{line-height:1.5}small,.muted{color:var(--muted)}main{padding-bottom:100px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:#eae5da;text-align:left;padding:16px;display:flex;flex-direction:column;gap:12px;border:0}.tile svg{width:100%;height:120px}.tile strong{font-size:19px}.panel{background:var(--paper);padding:14px;margin:12px 0}.field{display:grid;gap:6px;margin:15px 0}.field input,.field select{width:100%}nav{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);display:flex;z-index:5;padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;border:0;background:none;font-size:11px;padding:9px 2px}nav b{display:block;font-size:21px;font-weight:400}nav button.active{background:#e5ebf3;color:var(--blue)}[hidden]{display:none!important}.bags{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px;margin:8px 0}.bag svg{height:70px;width:100%;overflow:visible}.bag strong{display:block;font-size:clamp(14px,4vw,22px);font-variant-numeric:tabular-nums}.bag small{font-size:11px}.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:#d8cebb;padding:5px;box-shadow:0 5px 0 #b8aa93;margin:8px 0 15px}.col{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.add{width:100%;padding:8px 1px;font-size:10px;min-height:48px;background:#eee8dc;border-top:4px solid var(--c)}.slot,.coin{width:min(100%,var(--size));aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;flex-shrink:0}.slot{background:#bdb19d;box-shadow:inset 0 3px 5px #6e604755;border:1px solid #f4f1e9}.coin{background:var(--c);color:white;border:2px solid #ffffff66;box-shadow:0 3px 0 #0003,inset 0 0 0 2px #0001;padding:0;font-size:10px;font-weight:650;line-height:1.15;overflow:hidden}.coin.named{background:var(--paper);color:var(--ink);border:5px solid var(--c)}.coin.drop{animation:drop .45s cubic-bezier(.4,.05,.8,.6)}@keyframes drop{0%{transform:translateY(-160px);opacity:0}85%{transform:translateY(0)}93%{transform:translateY(-5px)}}.coin.exit{transform:translateX(45px) rotate(25deg);opacity:0;transition:.25s}.coin.fall{animation:fall .55s both;animation-delay:var(--delay)}@keyframes fall{from{transform:translateY(calc(-1 * var(--step))) }to{transform:translateY(0)}}.denom{border-radius:50%;width:42px;height:42px;padding:0;font-size:12px}.strip{display:flex;gap:6px;overflow-x:auto;padding:6px 0}.strip button{white-space:nowrap}.choice{display:flex;align-items:center;gap:12px;background:var(--paper);padding:14px;border:1px solid var(--line);margin:6px 0;width:100%;text-align:left}.choice input{width:20px;height:20px;accent-color:var(--blue)}.choice span{flex:1}.choice small{display:block}.tabs{display:flex;gap:3px}.tabs button{flex:1}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:10px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}td:first-child,th:first-child{text-align:left}td small{display:block;font-size:10px;overflow-wrap:anywhere}.bar{height:9px;background:#e5ded0;margin:5px 0 12px}.bar i{display:block;height:100%}.notice{font-size:11px;color:var(--muted)}.progress{display:flex;gap:4px}.progress i{height:3px;flex:1;background:var(--line)}.progress i.on{background:var(--blue)}.searchrow{display:block;text-align:left;width:100%;margin:5px 0}.searchrow small{display:block}.status{min-height:18px;font-size:12px;color:var(--muted)}@media(max-width:420px){main,header{padding:12px}main{padding-bottom:90px}.tile{padding:12px}.tile svg{height:95px}.tile strong{font-size:17px}.coin{font-size:8px}.coin.named{border-width:4px}.bag svg{height:60px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* =====================================================
+   MY WEALTH
+   EDITORIAL DESIGN SYSTEM
+===================================================== */
+
+:root{
+
+  --bg:#EEF0F2;
+  --paper:#FFFFFF;
+  --ink:#20394B;
+  --muted:#526273;
+  --line:#CDD5DF;
+  --blue:#4E79BD;
+
+  --mw-blue-dark:#304E73;
+  --mw-blue-light:#DCE4ED;
+
+  --mw-font-body:Arial,Helvetica,sans-serif;
+  --mw-font-heading:Georgia,"Times New Roman",serif;
+
+}
+
+
+/* =====================================================
+   GLOBAL CANVAS
+===================================================== */
+
+html{
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--mw-font-body);
+  font-size:15px;
+}
+
+
+/* =====================================================
+   GLOBAL HEADER
+===================================================== */
+
+header{
+
+  width:100%;
+  max-width:720px;
+
+  margin:0 auto;
+  padding:16px 20px;
+
+  min-height:64px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:12px;
+
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+
+}
+
+
+/* BRAND NAME */
+
+header > strong{
+
+  display:inline-flex;
+  align-items:center;
+
+  gap:3px;
+
+  font-family:var(--mw-font-body);
+  font-size:14px;
+  font-weight:700;
+
+  letter-spacing:.2px;
+  white-space:nowrap;
+
+  color:var(--ink);
+
+}
+
+header > strong > span{
+  font-weight:400;
+}
+
+
+/* FOUR-CIRCLE BRAND SYMBOL */
+
+header > strong::before{
+
+  content:"";
+
+  display:block;
+  flex-shrink:0;
+
+  width:27px;
+  height:27px;
+
+  margin-right:6px;
+
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='%234E79BD' stroke-width='2.5'%3E%3Ccircle cx='10' cy='10' r='6'/%3E%3Ccircle cx='26' cy='10' r='6' fill='%234E79BD'/%3E%3Ccircle cx='10' cy='26' r='6'/%3E%3Ccircle cx='26' cy='26' r='6'/%3E%3C/svg%3E");
+
+}
+
+
+/* HEADER CONTROLS */
+
+header > div{
+
+  display:flex;
+  align-items:center;
+
+  gap:6px;
+
+}
+
+header button{
+
+  background:transparent;
+  border:0;
+  border-radius:0;
+
+  padding:8px;
+
+  font-size:13px;
+  color:var(--ink);
+
+}
+
+header button:hover{
+  color:var(--blue);
+}
+
+#sound{
+  font-size:18px;
+}
+
+#lang{
+  font-size:12px;
+  letter-spacing:.2px;
+  white-space:nowrap;
+}
+
+
+/* =====================================================
+   WELCOME PAGE
+===================================================== */
+
+#main:has(> .grid > .tile){
+
+  background:var(--bg);
+
+  max-width:720px;
+  margin:0 auto;
+
+  padding:20px 20px 40px;
+
+}
+
+
+/* WELCOME TITLE */
+
+#main:has(> .grid > .tile) > h1{
+
+  font-family:var(--mw-font-heading);
+  font-size:38px;
+  font-weight:400;
+
+  line-height:1.15;
+  letter-spacing:-1px;
+
+  text-align:center;
+  color:var(--ink);
+
+  background:transparent;
+
+  margin:30px 0 0;
+  padding:0;
+
+}
+
+
+/* SMALL BLUE EDITORIAL LINE */
+
+#main:has(> .grid > .tile) > h1::after{
+
+  content:"";
+
+  display:block;
+
+  width:40px;
+  height:1px;
+
+  background:var(--blue);
+
+  margin:12px auto 0;
+
+}
+
+
+/* WELCOME SUBTITLE */
+
+#main:has(> .grid > .tile) > p.muted{
+
+  font-family:var(--mw-font-heading);
+  font-size:18px;
+  font-weight:400;
+
+  color:var(--muted);
+
+  text-align:center;
+
+  margin:10px 0 24px;
+
+}
+
+
+/* =====================================================
+   TWO ENTRANCE CARDS
+===================================================== */
+
+#main > .grid:has(> .tile){
+
+  display:grid;
+
+  grid-template-columns:repeat(2,minmax(0,1fr));
+
+  align-items:stretch;
+
+  gap:12px;
+
+  margin:0;
+
+}
+
+
+/* ENTIRE CARD IS CLICKABLE */
+
+#main > .grid > .tile{
+
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+
+  min-width:0;
+
+  background:var(--paper);
+  color:var(--ink);
+
+  border:1px solid var(--line);
+  border-radius:0;
+
+  box-shadow:none;
+
+  padding:14px;
+  gap:12px;
+
+  text-align:left;
+
+  cursor:pointer;
+
+  transition:
+    border-color .2s ease,
+    background .2s ease,
+    transform .2s ease;
+
+}
+
+
+/* CARD ILLUSTRATIONS */
+
+#main > .grid > .tile > svg{
+
+  display:block;
+
+  width:100%;
+  height:140px;
+
+  flex-shrink:0;
+
+  overflow:visible;
+
+  margin:0 auto 4px;
+
+}
+
+
+/* CARD HEADLINES */
+
+#main > .grid > .tile > strong{
+
+  display:block;
+
+  font-family:var(--mw-font-heading);
+  font-size:21px;
+  font-weight:600;
+
+  line-height:1.15;
+  letter-spacing:-.3px;
+
+  color:var(--ink);
+
+  min-height:48px;
+
+}
+
+
+/* CARD DESCRIPTIONS */
+
+#main > .grid > .tile > span:not(:last-child){
+
+  display:block;
+
+  font-family:var(--mw-font-body);
+  font-size:14px;
+  font-weight:400;
+
+  line-height:1.55;
+
+  color:var(--muted);
+
+  margin:0 0 6px;
+
+}
+
+
+/* BLUE ACTION STRIP */
+
+#main > .grid > .tile > span:last-child{
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:100%;
+  min-height:40px;
+
+  margin-top:auto;
+  padding:8px;
+
+  background:var(--blue);
+  color:#FFFFFF;
+
+  border:0;
+  border-radius:0;
+
+  font-family:var(--mw-font-body);
+  font-size:22px;
+  font-weight:400;
+
+  transition:background .2s ease;
+
+}
+
+
+/* CARD INTERACTION */
+
+@media (hover:hover){
+
+  #main > .grid > .tile:hover{
+
+    border-color:var(--blue);
+    transform:translateY(-2px);
+
+  }
+
+  #main > .grid > .tile:hover > span:last-child{
+
+    background:var(--mw-blue-dark);
+
+  }
+
+}
+
+#main > .grid > .tile:active{
+  transform:scale(.985);
+}
+
+#main > .grid > .tile:focus-visible{
+
+  outline:2px solid var(--blue);
+  outline-offset:3px;
+
+}
+
+
+/* =====================================================
+   WELCOME FOOTER
+===================================================== */
+
+#main:has(> .grid > .tile) > p.notice{
+
+  font-family:var(--mw-font-body);
+  font-size:11px;
+
+  color:var(--muted);
+
+  text-align:center;
+
+  margin-top:40px !important;
+  margin-bottom:12px;
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width:600px){
+
+  header{
+
+    min-height:58px;
+    padding:12px 14px;
+
+  }
+
+  header > strong{
+    font-size:13px;
+  }
+
+  header > strong::before{
+
+    width:24px;
+    height:24px;
+
+    margin-right:4px;
+
+  }
+
+  #main:has(> .grid > .tile){
+
+    padding:16px 14px 32px;
+
+  }
+
+  #main:has(> .grid > .tile) > h1{
+
+    font-size:34px;
+    margin-top:26px;
+
+  }
+
+  #main:has(> .grid > .tile) > p.muted{
+
+    font-size:17px;
+    margin-bottom:22px;
+
+  }
+
+  #main > .grid:has(> .tile){
+
+    gap:10px;
+
+  }
+
+  #main > .grid > .tile{
+
+    padding:10px;
+    gap:10px;
+
+  }
+
+  #main > .grid > .tile > svg{
+
+    height:120px;
+
+  }
+
+  #main > .grid > .tile > strong{
+
+    font-size:18px;
+    min-height:42px;
+
+  }
+
+  #main > .grid > .tile > span:not(:last-child){
+
+    font-size:13px;
+    line-height:1.5;
+
+  }
+
+  #main > .grid > .tile > span:last-child{
+
+    min-height:36px;
+    font-size:20px;
+
+  }
+
+}
+
+
+/* =====================================================
+   DESKTOP
+===================================================== */
+
+@media (min-width:601px){
+
+  #main:has(> .grid > .tile){
+
+    max-width:640px;
+
+  }
+
+  #main:has(> .grid > .tile) > h1{
+
+    font-size:46px;
+    margin-top:38px;
+
+  }
+
+  #main > .grid:has(> .tile){
+
+    gap:20px;
+
+  }
+
+  #main > .grid > .tile{
+
+    padding:22px;
+
+  }
+
+  #main > .grid > .tile > svg{
+
+    height:180px;
+
+  }
+
+  #main > .grid > .tile > strong{
+
+    font-size:24px;
+
+  }
+
+}
+
+
+
+
 </style></head><body><header><strong>MY <span style="font-weight:400">WEALTH</span></strong><div><button id="sound" aria-label="Toggle sound">♪</button><button id="lang">EN / DA</button></div></header><main id="main"></main><nav id="nav" hidden></nav><script>
 'use strict';
 // DATA CONTRACT: adapt actual Neptoon exports in normalizeData(). All demo numbers are fictional.
