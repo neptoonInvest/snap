@@ -2198,6 +2198,10 @@ const PORTFOLIO_STATE = {
    FETCH MODEL PORTFOLIOS
 ===================================================== */
 
+/* =====================================================
+   SNAP · LOAD MODEL PORTFOLIO DATABASE
+===================================================== */
+
 async function loadPortfolioDatabase(){
 
   if(PORTFOLIO_STATE.loading) return;
@@ -2230,11 +2234,23 @@ async function loadPortfolioDatabase(){
 
     }
 
-    PORTFOLIO_STATE.all = data.portfolios;
+
+    /* ==========================================
+       1 · SORTED MASTER ARRAY
+    ========================================== */
+
+    PORTFOLIO_STATE.all = [...data.portfolios].sort(
+      (a,b) => Number(a.modelNo) - Number(b.modelNo)
+    );
+
+
+    /* ==========================================
+       2 · MODEL NUMBER INDEX
+    ========================================== */
 
     PORTFOLIO_STATE.byModelNo = new Map(
 
-      data.portfolios.map(
+      PORTFOLIO_STATE.all.map(
         portfolio => [
           Number(portfolio.modelNo),
           portfolio
@@ -2243,17 +2259,68 @@ async function loadPortfolioDatabase(){
 
     );
 
+
+    /* ==========================================
+       3 · NORMALIZED ISSUER INDEX
+    ========================================== */
+
+  /* ==========================================
+   3 · NORMALIZED ISSUER INDEX
+========================================== */
+
+PORTFOLIO_STATE.byIssuer = new Map();
+
+for(const portfolio of PORTFOLIO_STATE.all){
+
+  const issuer =
+    resolvePortfolioIssuer(portfolio);
+
+  const issuerKey =
+    normalizePortfolioKey(issuer.id);
+
+  if(!issuerKey) continue;
+
+  if(!PORTFOLIO_STATE.byIssuer.has(issuerKey)){
+
+    PORTFOLIO_STATE.byIssuer.set(
+      issuerKey,
+      []
+    );
+
+  }
+
+  PORTFOLIO_STATE.byIssuer
+    .get(issuerKey)
+    .push(portfolio);
+
+}
+
+    /* ==========================================
+       4 · DATABASE STATUS
+    ========================================== */
+
     PORTFOLIO_STATE.updatedAt =
       data.updatedAt || null;
 
     PORTFOLIO_STATE.loaded = true;
 
+
     console.log(
+
       "SNAP · PORTFOLIO DATABASE LOADED",
+
       {
+
         count: PORTFOLIO_STATE.all.length,
+
+        modelIndex: PORTFOLIO_STATE.byModelNo.size,
+
+        issuerCount: PORTFOLIO_STATE.byIssuer.size,
+
         updatedAt: PORTFOLIO_STATE.updatedAt
+
       }
+
     );
 
   }catch(error){
@@ -2270,6 +2337,59 @@ async function loadPortfolioDatabase(){
     PORTFOLIO_STATE.loading = false;
 
   }
+
+}
+
+/* =====================================================
+   SNAP · ISSUER PRESENTATION RESOLVER
+===================================================== */
+
+function resolvePortfolioIssuer(portfolio){
+
+  const issuerKey =
+    normalizePortfolioKey(portfolio.anchorIssuerId);
+
+  const modelNo =
+    Number(portfolio.modelNo);
+
+  if(issuerKey === "neptoon"){
+
+    if(modelNo >= 0 && modelNo <= 2){
+
+      return {
+        id: "neptoonStrategic",
+        name: "Neptoon Wealth Strategic"
+      };
+
+    }
+
+    if(modelNo >= 3 && modelNo <= 7){
+
+      return {
+        id: "neptoonTactical",
+        name: "Neptoon Wealth Tactical"
+      };
+
+    }
+
+  }
+
+  return {
+
+    id: portfolio.anchorIssuerId,
+
+    name: portfolio.issuerName
+
+  };
+
+}
+
+function normalizePortfolioKey(value){
+
+  return String(value ?? "")
+    .trim()
+    .normalize("NFC")
+    .toLowerCase();
 
 }
 
