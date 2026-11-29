@@ -111,7 +111,7 @@ async function loadMarketPulse(){
 
     const res = await fetch(
 
-      'https://neptooninvest.github.io/neptoon-calculator/market_pulse.json',
+      'https://mywealth.neptoonwealth.com/market_pulse.json',
 
       { cache: 'no-store' }
 
@@ -135,6 +135,9 @@ async function loadMarketPulse(){
 
     MARKET_STATE.updatedAt = data.updatedAt || null;
 
+    // Bind market data to Welcome market strip
+    renderMarketStrip();
+
     console.log(
       "MY WEALTH · MARKET PULSE LOADED",
       MARKET_STATE
@@ -154,6 +157,243 @@ async function loadMarketPulse(){
 
 }
 
+/* =====================================================
+   SNAP · INSTRUMENT DATABASE
+===================================================== */
+
+const INSTRUMENT_STATE = {
+
+  groups: [],
+  all: [],
+  stocks: [],
+
+  byTicker: new Map(),
+  byClassNo: new Map(),
+
+  loading: false,
+  loaded: false,
+  error: null,
+
+  updatedAt: null
+
+};
+
+
+/* =====================================================
+   FETCH INSTRUMENT DATABASE
+===================================================== */
+
+async function loadInstrumentDatabase(){
+
+  if(INSTRUMENT_STATE.loading) return;
+
+  INSTRUMENT_STATE.loading = true;
+  INSTRUMENT_STATE.error = null;
+
+  try{
+
+    const response = await fetch(
+      INSTRUMENTS_URL,
+      { cache: "no-store" }
+    );
+
+    if(!response.ok){
+
+      throw new Error(
+        `Instrument JSON HTTP ${response.status}`
+      );
+
+    }
+
+    const data = await response.json();
+
+    if(!Array.isArray(data.groups)){
+
+      throw new Error(
+        "Invalid instrument database structure"
+      );
+
+    }
+
+    INSTRUMENT_STATE.groups = data.groups;
+
+    INSTRUMENT_STATE.all =
+      data.groups.flatMap(
+        group => group.instruments || []
+      );
+
+    INSTRUMENT_STATE.stocks =
+      INSTRUMENT_STATE.all.filter(
+        instrument =>
+          Number(instrument.classNo) === 100
+      );
+
+    // Direct instrument lookup by tickerExchange.
+
+    INSTRUMENT_STATE.byTicker = new Map(
+
+      INSTRUMENT_STATE.all.map(
+        instrument => [
+          instrument.tickerExchange,
+          instrument
+        ]
+      )
+
+    );
+
+    // Group instruments by asset class.
+
+    INSTRUMENT_STATE.byClassNo = new Map();
+
+    INSTRUMENT_STATE.all.forEach(instrument => {
+
+      const classNo = Number(instrument.classNo);
+
+      if(!INSTRUMENT_STATE.byClassNo.has(classNo)){
+
+        INSTRUMENT_STATE.byClassNo.set(classNo, []);
+
+      }
+
+      INSTRUMENT_STATE.byClassNo
+        .get(classNo)
+        .push(instrument);
+
+    });
+
+    INSTRUMENT_STATE.updatedAt =
+      data.updatedAt || null;
+
+    INSTRUMENT_STATE.loaded = true;
+
+    console.log(
+      "SNAP · INSTRUMENT DATABASE LOADED",
+      {
+        total: INSTRUMENT_STATE.all.length,
+        stocks: INSTRUMENT_STATE.stocks.length,
+        classes: INSTRUMENT_STATE.byClassNo.size,
+        updatedAt: INSTRUMENT_STATE.updatedAt
+      }
+    );
+
+  }catch(error){
+
+    INSTRUMENT_STATE.error = error.message;
+
+    console.error(
+      "SNAP · INSTRUMENT DATABASE ERROR",
+      error
+    );
+
+  }finally{
+
+    INSTRUMENT_STATE.loading = false;
+
+  }
+
+}
+
+/* =====================================================
+   SNAP · MODEL PORTFOLIO DATABASE
+===================================================== */
+
+const PORTFOLIOS_URL =
+  "https://neptooninvest.github.io/neptoon-data/portfolios_v1.json";
+
+
+const PORTFOLIO_STATE = {
+
+  all: [],
+  byModelNo: new Map(),
+
+  loading: false,
+  loaded: false,
+  error: null,
+
+  updatedAt: null
+
+};
+
+
+/* =====================================================
+   FETCH MODEL PORTFOLIOS
+===================================================== */
+
+async function loadPortfolioDatabase(){
+
+  if(PORTFOLIO_STATE.loading) return;
+
+  PORTFOLIO_STATE.loading = true;
+  PORTFOLIO_STATE.error = null;
+
+  try{
+
+    const response = await fetch(
+      PORTFOLIOS_URL,
+      { cache: "no-store" }
+    );
+
+    if(!response.ok){
+
+      throw new Error(
+        `Portfolio JSON HTTP ${response.status}`
+      );
+
+    }
+
+    const data = await response.json();
+
+    if(!Array.isArray(data.portfolios)){
+
+      throw new Error(
+        "Invalid portfolio database structure"
+      );
+
+    }
+
+    PORTFOLIO_STATE.all = data.portfolios;
+
+    PORTFOLIO_STATE.byModelNo = new Map(
+
+      data.portfolios.map(
+        portfolio => [
+          Number(portfolio.modelNo),
+          portfolio
+        ]
+      )
+
+    );
+
+    PORTFOLIO_STATE.updatedAt =
+      data.updatedAt || null;
+
+    PORTFOLIO_STATE.loaded = true;
+
+    console.log(
+      "SNAP · PORTFOLIO DATABASE LOADED",
+      {
+        count: PORTFOLIO_STATE.all.length,
+        updatedAt: PORTFOLIO_STATE.updatedAt
+      }
+    );
+
+  }catch(error){
+
+    PORTFOLIO_STATE.error = error.message;
+
+    console.error(
+      "SNAP · PORTFOLIO DATABASE ERROR",
+      error
+    );
+
+  }finally{
+
+    PORTFOLIO_STATE.loading = false;
+
+  }
+
+}
+
 function show(id){
   if(id==='welcome') track=0;
   if(id==='providers') configureProviders();
@@ -166,6 +406,42 @@ function show(id){
   document.querySelectorAll('#app .screen').forEach(s=>s.hidden=s.id!==id);
   window.scrollTo(0,0);
 }
+
+function renderMarketStrip(){
+
+  const bindings = [
+    ["quote-world", "EUNL.XETRA"],
+    ["quote-sp", "GSPC.INDX"],
+    ["quote-europe", "LSMC.XETRA"]
+  ];
+
+  bindings.forEach(([id, ticker]) => {
+
+    const el = document.getElementById(id);
+
+    const value =
+      MARKET_STATE.quotes?.[ticker]?.return;
+
+    if(!el) return;
+
+    if(!Number.isFinite(value)){
+      el.textContent = "—";
+      el.classList.remove("positive", "negative");
+      return;
+    }
+
+    el.textContent =
+      (value > 0 ? "+" : "") +
+      (value * 100).toFixed(2) + "%";
+
+    el.classList.toggle("positive", value >= 0);
+    el.classList.toggle("negative", value < 0);
+
+  });
+
+}
+
+
 function updateSelection(){const n=boxes().filter(x=>x.checked).length;$('count').textContent=`${n} ${n===1?'plan':'plans'} selected`;$('continue').disabled=!n;$('select-all').textContent=n===boxes().length?'Clear all':'Select all';}
 function fillBasket(){const names=boxes().filter(x=>x.checked).map(x=>x.value);$('basket-count').textContent=`${names.length} ${names.length===1?'plan':'plans'}`;for(const id of ['basket','preview-basket']){$(id).replaceChildren();for(const name of names){const row=$('basket-row').content.cloneNode(true);row.querySelector('strong').textContent=name;$(id).append(row);}}}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
@@ -199,7 +475,36 @@ $('undo').onclick=()=>{if(!undoStack.length)return;redoStack.push(JSON.stringify
 function paintHoldings(){const weights=coins.map(c=>c.reduce((a,b)=>a+b,0));weights.push(100-allocated());const names=[...classNames,'Cash'],colors=[...classColors,'#b9c4d2'];$('allocated').textContent='DKK '+fmt(num('wealth')*allocated()/100);let start=0;const stops=weights.map((v,i)=>{const a=start;start+=v;return colors[i]+' '+a+'% '+start+'%';});$('donut').style.background='conic-gradient('+stops.join(',')+')';$('allocation-legend').replaceChildren();$('holdings-body').replaceChildren();weights.forEach((v,i)=>{const li=document.createElement('li');const name=document.createElement('span');const dot=document.createElement('i');dot.style.setProperty('--c',colors[i]);name.append(dot,names[i]);li.append(name,document.createTextNode(v+'%'));$('allocation-legend').append(li);if(v||i===5){const row=$('holdings-body').insertRow();row.insertCell().textContent=names[i]+(i===5?'':' · class proxy')+' · DKK '+fmt(num('wealth')*v/100);row.insertCell().textContent=v+'%';}});}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.result-view').forEach(x=>x.hidden=x.id!==b.dataset.view);});document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x===b));});$('outlook-horizon').oninput=()=>{$('outlook-year').textContent=num('outlook-horizon')+' years';};updateSliders();
 
-setTimeout(()=>{$('loading').hidden=true;$('app').hidden=false;show('welcome');},1200);updateSelection();loadMarketPulse();
+/* =====================================================
+   APP INITIALIZATION
+===================================================== */
+
+setTimeout(() => {
+
+  $('loading').hidden = true;
+  $('app').hidden = false;
+
+  show('welcome');
+
+}, 1200);
+
+
+updateSelection();
+
+
+/* =====================================================
+   INITIALIZE DATA SOURCES
+===================================================== */
+
+Promise.all([
+
+  loadMarketPulse(),
+
+  loadInstrumentDatabase(),
+
+  loadPortfolioDatabase()
+
+]);
 
 </script>
 </body></html>
