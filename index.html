@@ -419,12 +419,18 @@ const MARKET_STATE = {
 
 const $ = id => document.getElementById(id);
 
+
+
 function boxes(){
 
   return [
 
     ...document.querySelectorAll(
-      '#provider-list input[type="checkbox"]:not(:disabled)'
+
+      '#provider-list input[type="checkbox"]:not(:disabled), ' +
+
+      '#customized-provider input[type="checkbox"]:not(:disabled)'
+
     )
 
   ];
