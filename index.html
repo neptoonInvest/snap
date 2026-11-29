@@ -6920,6 +6920,37 @@ function riskDotFromRisk(risk){
 
 }
 
+/* =====================================================
+   SNAP · RENDER PLAY SCENARIOS
+===================================================== */
+
+function renderPlayScenarios(){
+
+  const values = [
+
+    stateWealthScenarios.adverse,
+
+    stateWealthScenarios.expected,
+
+    stateWealthScenarios.favorable
+
+  ];
+
+  document
+    .querySelectorAll("#play .bag-value")
+    .forEach((el, i) => {
+
+      el.textContent =
+
+        Number.isFinite(values[i])
+
+          ? fmt(values[i])
+
+          : "—";
+
+    });
+
+}
 
 function fillBasket(){
 
