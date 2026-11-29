@@ -2116,7 +2116,7 @@ function show(id){
   if(id==='providers') configureProviders();
   if(id==='play') paintBoard();
   if(id==='results') paintHoldings();
-  if(id==='delivery'||id==='preview') fillBasket();
+if(id === "delivery") fillBasket();
   const navOn=track===1&&['universe','setup','play','results','providers','delivery','preview'].includes(id);
   $('bottom-nav').hidden=!navOn;$('app').classList.toggle('has-nav',navOn);
   $('bottom-nav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.go===({universe:'setup',delivery:'providers',preview:'providers'}[id]||id)));
@@ -2160,16 +2160,59 @@ function renderMarketStrip(){
 
 
 function updateSelection(){const n=boxes().filter(x=>x.checked).length;$('count').textContent=`${n} ${n===1?'plan':'plans'} selected`;$('continue').disabled=!n;$('select-all').textContent=n===boxes().length?'Clear all':'Select all';}
-function fillBasket(){const names=boxes().filter(x=>x.checked).map(x=>x.value);$('basket-count').textContent=`${names.length} ${names.length===1?'plan':'plans'}`;for(const id of ['basket','preview-basket']){$(id).replaceChildren();for(const name of names){const row=$('basket-row').content.cloneNode(true);row.querySelector('strong').textContent=name;$(id).append(row);}}}
+
+
+function fillBasket(){
+
+  const names = boxes()
+    .filter(x => x.checked)
+    .map(x => x.value);
+
+  const count = $("basket-count");
+  const basket = $("basket");
+
+  if(!count || !basket) return;
+
+  count.textContent =
+    `${names.length} ${
+      names.length === 1 ? "plan" : "plans"
+    }`;
+
+  basket.replaceChildren();
+
+  for(const name of names){
+
+    const row =
+      $("basket-row").content.cloneNode(true);
+
+    row.querySelector("strong").textContent =
+      name;
+
+    basket.append(row);
+
+  }
+
+}
+
+
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+
 document.querySelectorAll('[data-objective]').forEach(b=>b.onclick=()=>{track=2;objective=b.dataset.objective;$('objective-label').textContent=objective==='build'?'BUILDING WEALTH':'USING WEALTH';boxes().forEach(x=>x.checked=false);updateSelection();show('providers');});
+
 document.querySelectorAll('#provider-list input').forEach(x=>x.onchange=updateSelection);
+
 $('select-all').onclick=()=>{const all=boxes().every(x=>x.checked);boxes().forEach(x=>x.checked=!all);updateSelection();};
+
 $('continue').onclick=()=>show('delivery');
+
 $('email-form').onsubmit=e=>{e.preventDefault();$('email-status').textContent='Demo only — PDF and email delivery are not connected.';};
+
 $('build').onclick=()=>{track=1;boxes().forEach(x=>x.checked=false);show('universe');};
+
 document.querySelectorAll('[data-placeholder]').forEach(b=>b.onclick=()=>alert('Coming in a later draft.'));
+
 $('language').onclick=()=>alert('Danish translation will be connected later.');
+
 $('sound').onclick=()=>{$('sound').textContent=$('sound').textContent==='♪'?'♪̸':'♪';};
 // Optional market data: only display actual numeric returns, never invented quotes.
 async function loadMarket(){try{const r=await fetch('./market_pulse.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const q=j.quotes||j.instruments||{};for(const [id,ticker] of [['quote-world','EUNL.XETRA'],['quote-sp','GSPC.INDX'],['quote-europe','STOXX600.INDX']]){const v=q[ticker]?.return;if(typeof v!=='number'||!Number.isFinite(v))continue;$(id).textContent=(v>0?'+':'')+(100*v).toFixed(2)+'%';$(id).className=v>=0?'positive':'negative';}if($('quote-world').textContent!=='—')$('quote-world').previousSibling.textContent='WORLD ETF';}catch{}}
