@@ -177,16 +177,97 @@
 <section id="objective" class="screen content" hidden><div class="step"><button data-go="welcome" aria-label="Back">←</button><span>01 / 04</span></div><div class="progress"><i class="on"></i><i></i><i></i><i></i></div><div class="center-hero"><p class="kicker gold">YOUR WEALTH OBJECTIVE</p><h1>Choose your direction.</h1><div class="rule"></div><p>Two ways to build your financial future.</p></div>
 <article class="card objective-card"><div class="objective-body"><div class="art blue"><svg><use href="#growth"/></svg></div><div><p class="kicker">SAVINGS PLAN</p><h2>Building Wealth</h2><p>Accumulate and grow your wealth over time.</p></div></div><button class="primary" data-objective="build">BUILDING WEALTH <span>→</span></button></article>
 <article class="card objective-card"><div class="objective-body"><div class="art sand"><svg><use href="#decline"/></svg></div><div><p class="kicker">DISSAVINGS PLAN</p><h2>Using Wealth</h2><p>Fund your future spending and lifestyle.</p></div></div><button class="primary" data-objective="use">USING WEALTH <span>→</span></button></article><footer>Powered by Neptoon Wealth</footer></section>
-<!-- 03 · Providers: add or remove ordinary label rows here -->
-<section id="providers" class="screen content" hidden><div class="step"><button data-go="objective">←</button><span>02 / 04</span></div><div class="progress"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="center-hero"><p class="kicker">INVESTMENT UNIVERSE</p><h1>Choose your Wealth Plan.</h1><div class="rule"></div><p>Select one or more plans to include.</p></div><div class="section-line"><b id="objective-label">BUILDING WEALTH</b><button id="select-all">Select all</button></div>
-<div id="provider-list">
-<label class="provider"><span class="provider-icon neptoon"><svg><use href="#logo"/></svg></span><strong>Neptoon</strong><input type="checkbox" value="Neptoon"></label>
-<label class="provider"><span class="provider-icon"><svg><use href="#bank"/></svg></span><strong>Danske Bank</strong><input type="checkbox" value="Danske Bank"></label>
-<label class="provider"><span class="provider-icon dws">╱╱</span><strong>DWS</strong><input type="checkbox" value="DWS"></label>
-<label class="provider"><span class="provider-icon ubs">UBS</span><strong>UBS</strong><input type="checkbox" value="UBS"></label>
-<label class="provider"><span class="provider-icon nordea">◒</span><strong>Nordea</strong><input type="checkbox" value="Nordea"></label>
-<label class="provider locked"><span class="provider-icon">☷</span><strong>Customized plan</strong><span aria-label="Locked">♙</span><input type="checkbox" value="Customized plan" disabled hidden></label>
-</div><p class="selection-count" id="count">0 plans selected</p><button class="primary" id="continue" disabled>CONTINUE →</button><footer>Powered by Neptoon Wealth</footer></section>
+
+
+<!-- 03 · WEALTH PLAN PROVIDERS -->
+
+<section id="providers" class="screen content" hidden>
+
+  <div class="step">
+    <button data-go="objective">←</button>
+    <span>02 / 04</span>
+  </div>
+
+  <div class="progress">
+    <i class="on"></i>
+    <i class="on"></i>
+    <i></i>
+    <i></i>
+  </div>
+
+  <div class="center-hero">
+
+    <p class="kicker">INVESTMENT UNIVERSE</p>
+
+    <h1>Choose your Wealth Plan.</h1>
+
+    <div class="rule"></div>
+
+    <p>Select one or more plans to include.</p>
+
+  </div>
+
+
+  <!-- OBJECTIVE -->
+
+  <div class="section-line">
+
+    <b id="objective-label">BUILDING WEALTH</b>
+
+    <button id="select-all">Select all</button>
+
+  </div>
+
+
+  <!-- DYNAMIC ISSUER GROUPS -->
+
+  <div id="provider-list"></div>
+
+
+  <!-- CUSTOMIZED PORTFOLIO -->
+
+  <div id="customized-provider">
+
+    <label class="provider locked">
+
+      <span class="provider-icon">☷</span>
+
+      <strong>Customized plan</strong>
+
+      <span aria-label="Locked">♙</span>
+
+      <input
+        type="checkbox"
+        value="customized"
+        disabled
+        hidden
+      >
+
+    </label>
+
+  </div>
+
+
+  <!-- SELECTION SUMMARY -->
+
+  <p class="selection-count" id="count">
+    0 plans selected
+  </p>
+
+  <button class="primary" id="continue" disabled>
+    CONTINUE →
+  </button>
+
+  <footer>Powered by Neptoon Wealth</footer>
+
+</section>
+
+
+<!-- 04 · PDF delivery -->
+
+
+
+
 <!-- 04 · PDF delivery -->
 <section id="delivery" class="screen content" hidden><div class="step"><button data-go="providers">←</button><span>03 / 04</span></div><div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="delivery-hero"><div><p class="kicker">YOUR RESULTS</p><h1>Your plan summary.</h1><div class="rule"></div><p>Review your selected plans, preview the PDF, and then send it to your email.</p></div><svg><use href="#report"/></svg></div>
 <article class="card summary"><div class="summary-heading"><svg><use href="#layers"/></svg><div><h3>Selected plans</h3><small>Your wealth plan comparison</small></div><b id="basket-count"></b></div><div id="basket"></div></article>
@@ -283,6 +364,42 @@
 'use strict';
 // Navigation only. All page markup lives in index.html.
 
+
+/* =====================================================
+   SNAP · PROVIDER GROUP CONFIGURATION
+===================================================== */
+
+const DANISH_ISSUERS = new Set([
+
+  "danskebank",
+  "nordeabank",
+  "jyskebank",
+  "sydbank",
+  "sparindexbank",
+  "nykreditbank"
+
+]);
+
+
+const PROVIDER_DISPLAY_NAMES = {
+
+  neptoonstrategic: "Neptoon Wealth Strategic",
+  neptoontactical: "Neptoon Wealth Tactical",
+
+  danskebank: "Danske Bank",
+  nordeabank: "Nordea",
+  jyskebank: "Jyske Bank",
+  sydbank: "AL-Sydbank",
+  sparindexbank: "Sparindex",
+  nykreditbank: "Nykredit",
+
+  alfredbergbank: "Alfred Berg",
+  dwsbank: "DWS",
+  allianzbank: "Allianz",
+  hsbcbank: "HSBC"
+
+};
+
 const INSTRUMENTS_URL =
   "https://neptooninvest.github.io/neptoon-data/instruments_v1.json";
 
@@ -302,7 +419,19 @@ const MARKET_STATE = {
 
 const $ = id => document.getElementById(id);
 
-const boxes = () => [...document.querySelectorAll('#provider-list input:not(:disabled)')];
+function boxes(){
+
+  return [
+
+    ...document.querySelectorAll(
+      '#provider-list input[type="checkbox"]:not(:disabled)'
+    )
+
+  ];
+
+}
+
+
 
 let objective = 'build';
 
@@ -1966,7 +2095,405 @@ if(preview){
 
 }
 
+/* =====================================================
+   SNAP · RENDER WEALTH PLAN PROVIDERS
+===================================================== */
 
+function renderProviders(lang = "en"){
+
+  const container = $("provider-list");
+
+  if(!container) return;
+
+  if(!PORTFOLIO_STATE.loaded) return;
+
+  const da = lang === "da";
+
+
+  /* ==========================================
+     1 · PRESERVE EXISTING SELECTION
+  ========================================== */
+
+  const selected = new Set(
+
+    [...container.querySelectorAll(
+      'input[type="checkbox"]:checked'
+    )].map(input => input.value)
+
+  );
+
+
+  /* ==========================================
+     2 · PROVIDER GROUPS
+  ========================================== */
+
+  const groups = {
+
+    danish: {
+
+      title: da
+        ? "Danske udbydere"
+        : "Danish providers",
+
+      icon: "bank",
+
+      items: []
+
+    },
+
+    international: {
+
+      title: da
+        ? "Internationale udbydere"
+        : "International providers",
+
+      icon: "bank",
+
+      items: []
+
+    },
+
+    neptoon: {
+
+      title: "Neptoon Wealth",
+
+      icon: "logo",
+
+      items: []
+
+    }
+
+  };
+
+
+  /* ==========================================
+     3 · POPULATE FROM CANONICAL INDEX
+  ========================================== */
+
+  for(const [issuerId, models]
+      of PORTFOLIO_STATE.byIssuer){
+
+    if(!models.length) continue;
+
+    const meta =
+      resolvePortfolioIssuer(models[0]);
+
+    const provider = {
+
+      id: issuerId,
+
+      name:
+        PROVIDER_DISPLAY_NAMES[issuerId]
+        || meta.name
+        || issuerId,
+
+      models,
+
+      modelCount: models.length
+
+    };
+
+
+    if(issuerId.startsWith("neptoon")){
+
+      groups.neptoon.items.push(provider);
+
+    }else if(DANISH_ISSUERS.has(issuerId)){
+
+      groups.danish.items.push(provider);
+
+    }else{
+
+      groups.international.items.push(provider);
+
+    }
+
+  }
+
+
+  /* ==========================================
+     4 · SORT PROVIDERS
+  ========================================== */
+
+  for(const key of ["danish","international"]){
+
+    groups[key].items.sort(
+
+      (a,b) => a.name.localeCompare(
+        b.name,
+        da ? "da-DK" : "en-GB"
+      )
+
+    );
+
+  }
+
+
+  // Strategic before Tactical.
+
+  groups.neptoon.items.sort(
+
+    (a,b) =>
+      Number(a.models[0].modelNo)
+      -
+      Number(b.models[0].modelNo)
+
+  );
+
+
+  /* ==========================================
+     5 · LANGUAGE-DEPENDENT GROUP ORDER
+  ========================================== */
+
+  const order = da
+
+    ? ["danish","international","neptoon"]
+
+    : ["international","danish","neptoon"];
+
+
+  container.replaceChildren();
+
+
+  /* ==========================================
+     6 · BUILD EXPANDABLE GROUPS
+  ========================================== */
+
+  for(const groupId of order){
+
+    const group = groups[groupId];
+
+    if(!group.items.length) continue;
+
+
+    const details =
+      document.createElement("details");
+
+    details.className = "provider-group";
+
+    details.dataset.group = groupId;
+
+    details.open = groupId === order[0];
+
+
+    /* GROUP HEADER */
+
+    const summary =
+      document.createElement("summary");
+
+    summary.className = "provider-group-header";
+
+    summary.innerHTML = `
+
+      <span class="provider-group-icon">
+        <svg>
+          <use href="#${group.icon}"/>
+        </svg>
+      </span>
+
+      <span class="provider-group-title"></span>
+
+      <span class="provider-group-count"></span>
+
+      <span class="provider-chevron">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M6 9l6 6 6-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          />
+        </svg>
+      </span>
+
+    `;
+
+
+    summary.querySelector(
+      ".provider-group-title"
+    ).textContent = group.title;
+
+
+    summary.querySelector(
+      ".provider-group-count"
+    ).textContent = group.items.length;
+
+
+    details.appendChild(summary);
+
+
+    /* GROUP BODY */
+
+    const body =
+      document.createElement("div");
+
+    body.className = "provider-group-body";
+
+
+    /* INDIVIDUAL PROVIDERS */
+
+    for(const provider of group.items){
+
+      const row =
+        document.createElement("label");
+
+      row.className = "provider";
+
+      row.dataset.issuer = provider.id;
+
+
+      const isNeptoon =
+        groupId === "neptoon";
+
+
+      row.innerHTML = `
+
+        <span class="provider-icon ${
+          isNeptoon ? "neptoon" : ""
+        }">
+
+          <svg>
+            <use href="#${
+              isNeptoon ? "logo" : "bank"
+            }"/>
+          </svg>
+
+        </span>
+
+        <strong></strong>
+
+        <input type="checkbox">
+
+      `;
+
+
+      row.querySelector("strong").textContent =
+        provider.name;
+
+
+      const checkbox =
+        row.querySelector("input");
+
+
+      checkbox.value = provider.id;
+
+      checkbox.checked =
+        selected.has(provider.id);
+
+
+      body.appendChild(row);
+
+    }
+
+
+    details.appendChild(body);
+
+    container.appendChild(details);
+
+  }
+
+
+  /* ==========================================
+     7 · REFRESH SELECTION
+  ========================================== */
+
+  updateSelection();
+
+  updateProviderGroupCounts();
+
+
+  console.log(
+
+    "SNAP · PROVIDERS RENDERED",
+
+    {
+
+      danish: groups.danish.items.length,
+
+      international:
+        groups.international.items.length,
+
+      neptoon: groups.neptoon.items.length,
+
+      language: lang
+
+    }
+
+  );
+
+}
+
+/* =====================================================
+   SNAP · PROVIDER GROUP COUNTS
+===================================================== */
+
+function updateProviderGroupCounts(){
+
+  document.querySelectorAll(
+    "#provider-list .provider-group"
+  ).forEach(group => {
+
+    const inputs = [
+
+      ...group.querySelectorAll(
+        'input[type="checkbox"]'
+      )
+
+    ];
+
+    const selected = inputs.filter(
+      input => input.checked
+    ).length;
+
+    const count = group.querySelector(
+      ".provider-group-count"
+    );
+
+    if(!count) return;
+
+    count.textContent = selected
+
+      ? `${selected} / ${inputs.length}`
+
+      : `${inputs.length}`;
+
+    count.classList.toggle(
+      "has-selection",
+      selected > 0
+    );
+
+  });
+
+}
+
+/* =====================================================
+   SNAP · DYNAMIC PROVIDER BINDING
+===================================================== */
+
+function bindProviderSelection(){
+
+  const container = $("provider-list");
+
+  if(!container) return;
+
+  if(container.dataset.bound === "true") return;
+
+  container.dataset.bound = "true";
+
+
+  container.addEventListener("change", event => {
+
+    if(!event.target.matches(
+      'input[type="checkbox"]'
+    )) return;
+
+    updateSelection();
+
+    updateProviderGroupCounts();
+
+  });
+
+}
 
 
 /* =====================================================
@@ -2304,6 +2831,7 @@ for(const portfolio of PORTFOLIO_STATE.all){
 
     PORTFOLIO_STATE.loaded = true;
 
+renderProviders("en");
 
     console.log(
 
@@ -2905,6 +3433,7 @@ setTimeout(() => {
 
 updateSelection();
 bindWealthPlanEmail();
+bindProviderSelection();
 
 $("pdf-preview-receive").onclick = () => {
 
