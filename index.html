@@ -2673,7 +2673,18 @@ function bindWealthPlanEmail(){
 
 
 
+function getIssuerModel(issuerId, strategyId){
 
+  const models =
+    PORTFOLIO_STATE.byIssuer.get(
+      String(issuerId).trim().toLowerCase()
+    ) || [];
+
+  return models.find(
+    p => p.anchorStrategyId === strategyId
+  ) || null;
+
+}
 
 
 
