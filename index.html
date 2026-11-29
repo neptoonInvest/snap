@@ -2614,183 +2614,6 @@ function generateWealthPlanPDF(
 
   }
 
-/* =====================================================
-   SNAP · LOAD EQUILIBRIUM DATABASE
-===================================================== */
-
-async function loadEquilibrium(){
-
-  try{
-
-    const response = await fetch(
-      EQUILIBRIUM_URL,
-      { cache: "no-store" }
-    );
-
-    if(!response.ok){
-
-      throw new Error(
-        `Equilibrium JSON HTTP ${response.status}`
-      );
-
-    }
-
-    const data = await response.json();
-
-
-    /* VALIDATE STRUCTURE */
-
-    if(
-      !Array.isArray(data.instruments) ||
-      !Array.isArray(data.classNos) ||
-      !Array.isArray(data.corrFull) ||
-      !data.classNoToIndex
-    ){
-
-      throw new Error(
-        "Invalid Equilibrium JSON structure"
-      );
-
-    }
-
-
-    /* STORE COMPLETE EQUILIBRIUM DATA */
-
-    stateGeneralEquilibriumData = data;
-
-
-    /* POPULATE DEFAULT REPRESENTATIVES */
-
-    populateDefaultEqInstruments();
-
-
-    console.log(
-      "SNAP · EQUILIBRIUM DATABASE LOADED",
-      {
-        version: data.version,
-        updatedAt: data.updatedAt,
-        instruments: data.instruments.length,
-        classes: data.classNos.length,
-        riskFreeRate: data.riskFreeRate,
-        corrSource: data.corrSource
-      }
-    );
-
-    return data;
-
-  }catch(error){
-
-    console.error(
-      "SNAP · EQUILIBRIUM DATABASE ERROR",
-      error
-    );
-
-    return null;
-
-  }
-
-}
-
-/* =====================================================
-   SNAP · DEFAULT EQUILIBRIUM INSTRUMENTS
-===================================================== */
-
-function populateDefaultEqInstruments(){
-
-  const instruments =
-    stateGeneralEquilibriumData?.instruments || [];
-
-
-  stateDefaultEqInstruments =
-    DEFAULT_EQ_CLASS_NOS.map(classNo => {
-
-
-      /* SINGLE STOCKS · TEMPORARY CLASS PLACEHOLDER */
-
-      if(classNo === 100){
-
-        return {
-
-          classNo: 100,
-
-          instrumentName: "Single Stocks",
-
-          instrumentType: "Stock",
-
-          classMajorTop: "Aktier",
-
-          class_major_top_eng: "Equities",
-
-          tickerExchange: null,
-
-          isin: null,
-
-          expRetGross: null,
-
-          expRetNet: null,
-
-          risk: null,
-
-          costs: null
-
-        };
-
-      }
-
-
-      /* EQUILIBRIUM REPRESENTATIVE */
-
-      const instrument = instruments.find(
-        x => Number(x.classNo) === classNo
-      );
-
-
-      if(!instrument){
-
-        throw new Error(
-          `Missing Equilibrium class ${classNo}`
-        );
-
-      }
-
-      return { ...instrument };
-
-    });
-
-
-  /* CONNECT TO EXISTING PLAY UNIVERSE */
-
-  DEFAULT_UNIVERSE.forEach(asset => {
-
-    asset.representative =
-      stateDefaultEqInstruments.find(
-        x => x.classNo === asset.classNo
-      ) || null;
-
-  });
-
-
-  console.table(
-    stateDefaultEqInstruments.map(x => ({
-
-      classNo: x.classNo,
-
-      instrumentName: x.instrumentName,
-
-      tickerExchange: x.tickerExchange,
-
-      expRetGross: x.expRetGross,
-
-      expRetNet: x.expRetNet,
-
-      risk: x.risk,
-
-      costs: x.costs
-
-    }))
-  );
-
-}
 
 /* =====================================================
    MY WEALTH · PDF PREVIEW RENDERER
@@ -4361,6 +4184,185 @@ function bindProviderSelection(){
   });
 
 }
+
+/* =====================================================
+   SNAP · LOAD EQUILIBRIUM DATABASE
+===================================================== */
+
+async function loadEquilibrium(){
+
+  try{
+
+    const response = await fetch(
+      EQUILIBRIUM_URL,
+      { cache: "no-store" }
+    );
+
+    if(!response.ok){
+
+      throw new Error(
+        `Equilibrium JSON HTTP ${response.status}`
+      );
+
+    }
+
+    const data = await response.json();
+
+
+    /* VALIDATE STRUCTURE */
+
+    if(
+      !Array.isArray(data.instruments) ||
+      !Array.isArray(data.classNos) ||
+      !Array.isArray(data.corrFull) ||
+      !data.classNoToIndex
+    ){
+
+      throw new Error(
+        "Invalid Equilibrium JSON structure"
+      );
+
+    }
+
+
+    /* STORE COMPLETE EQUILIBRIUM DATA */
+
+    stateGeneralEquilibriumData = data;
+
+
+    /* POPULATE DEFAULT REPRESENTATIVES */
+
+    populateDefaultEqInstruments();
+
+
+    console.log(
+      "SNAP · EQUILIBRIUM DATABASE LOADED",
+      {
+        version: data.version,
+        updatedAt: data.updatedAt,
+        instruments: data.instruments.length,
+        classes: data.classNos.length,
+        riskFreeRate: data.riskFreeRate,
+        corrSource: data.corrSource
+      }
+    );
+
+    return data;
+
+  }catch(error){
+
+    console.error(
+      "SNAP · EQUILIBRIUM DATABASE ERROR",
+      error
+    );
+
+    return null;
+
+  }
+
+}
+
+/* =====================================================
+   SNAP · DEFAULT EQUILIBRIUM INSTRUMENTS
+===================================================== */
+
+function populateDefaultEqInstruments(){
+
+  const instruments =
+    stateGeneralEquilibriumData?.instruments || [];
+
+
+  stateDefaultEqInstruments =
+    DEFAULT_EQ_CLASS_NOS.map(classNo => {
+
+
+      /* SINGLE STOCKS · TEMPORARY CLASS PLACEHOLDER */
+
+      if(classNo === 100){
+
+        return {
+
+          classNo: 100,
+
+          instrumentName: "Single Stocks",
+
+          instrumentType: "Stock",
+
+          classMajorTop: "Aktier",
+
+          class_major_top_eng: "Equities",
+
+          tickerExchange: null,
+
+          isin: null,
+
+          expRetGross: null,
+
+          expRetNet: null,
+
+          risk: null,
+
+          costs: null
+
+        };
+
+      }
+
+
+      /* EQUILIBRIUM REPRESENTATIVE */
+
+      const instrument = instruments.find(
+        x => Number(x.classNo) === classNo
+      );
+
+
+      if(!instrument){
+
+        throw new Error(
+          `Missing Equilibrium class ${classNo}`
+        );
+
+      }
+
+      return { ...instrument };
+
+    });
+
+
+  /* CONNECT TO EXISTING PLAY UNIVERSE */
+
+  DEFAULT_UNIVERSE.forEach(asset => {
+
+    asset.representative =
+      stateDefaultEqInstruments.find(
+        x => x.classNo === asset.classNo
+      ) || null;
+
+  });
+
+
+  console.table(
+    stateDefaultEqInstruments.map(x => ({
+
+      classNo: x.classNo,
+
+      instrumentName: x.instrumentName,
+
+      tickerExchange: x.tickerExchange,
+
+      expRetGross: x.expRetGross,
+
+      expRetNet: x.expRetNet,
+
+      risk: x.risk,
+
+      costs: x.costs
+
+    }))
+  );
+
+}
+
 
 
 /* =====================================================
