@@ -6,6 +6,79 @@
 
 /* BUILD YOUR OWN · visual layer */
 .build-hero{padding:22px 0 18px}.build-hero h1{font-size:27px}.build-hero p:last-child{font-size:12px}.universe-hero{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center}.universe-hero svg{width:110px}.build-card{margin-bottom:12px}.class-row{display:grid;grid-template-columns:38px 1fr 58px;gap:7px;align-items:center;margin:8px 0}.class-icon{background:var(--c);color:white;display:grid;place-items:center;height:34px;font-size:19px}.class-row select{width:100%;height:34px;border:1px solid var(--line);background:white;color:var(--ink);padding:5px;font:inherit}.class-row output,.value-chip{background:#e9eef6;padding:7px;text-align:right;font-weight:bold}.signup-row{display:flex;align-items:center;gap:10px;background:#e0e7f0;padding:12px;margin:14px 0}.signup-row div{flex:1}.signup-row small{font-size:10px}.assumption{padding:14px;margin-bottom:12px}.assumption-head{display:flex;align-items:center;gap:10px}.assumption-head b{flex:1}.assumption-head .class-icon{width:35px;background:#e4ebf6;color:var(--blue)}.range-wrap{margin:12px 0 0 45px}.range-wrap input,.outlook-range{width:100%;accent-color:var(--action);margin:0}.range-ends{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.play-top,.play-controls,.play-tools{display:flex;align-items:center;justify-content:space-between;gap:6px}.icon-btn{background:white;border:1px solid var(--line);padding:6px 10px}.bags{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:12px 0}.bags>div+div{border-left:1px solid var(--line)}.bags svg{width:38px;height:42px;display:block;margin:auto}.bags b{display:block;font-size:13px}.play-controls{margin:12px 0}.denom{border:1px solid var(--line);border-radius:50%;width:39px;height:39px;background:white;font-size:10px;padding:0}.denom.active,.result-tabs .active,.period.active{background:var(--action);color:white}.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#e7edf4;border:1px solid var(--line)}.board-col{border-right:1px solid var(--line);text-align:center;border-top:4px solid var(--c)}.board-col:last-child{border-right:0}.board-head{font-size:10px;padding:8px 0;background:#f7f9fc}.board-head span{display:block;font-size:19px;color:#59728d}.slot-cell{height:48px;display:grid;place-items:center;border-top:1px solid var(--line)}.coin-slot{border:1px solid #cbd6e2;background:#dce4ee;color:#71879f;border-radius:50%;width:36px;height:36px;padding:0}.coin-slot.filled{background:white;border:4px solid var(--c);color:var(--ink);font-size:9px;font-weight:bold}.board-col output{display:block;padding:8px;font-size:11px}.play-tools{margin:12px 0;font-size:10px}.result-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}.result-tabs button,.period{background:white;border:1px solid var(--line);padding:10px 4px;font-size:12px}.result-panel{padding:12px;margin-bottom:12px}.chart-head{display:flex;justify-content:space-between;align-items:center}.chart-svg{width:100%;height:auto;margin-top:12px}.legend{display:flex;gap:12px;font-size:10px;color:var(--muted);margin:8px 0}.metric-strip{display:grid;grid-template-columns:repeat(3,1fr);background:#e9eef6;padding:10px;gap:8px;margin:12px 0}.metric-strip b{display:block;font-size:16px}.metric-strip small{font-size:10px}.result-table{width:100%;border-collapse:collapse;font-size:11px}.result-table th,.result-table td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:right}.result-table th:first-child,.result-table td:first-child{text-align:left}.result-table th{background:#e9eef6}.allocation{display:grid;grid-template-columns:1fr 100px 1fr;gap:10px;align-items:center;margin:10px 0 24px}.donut{width:100%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#4e79bd 0 70%,#46a6a0 70% 100%);display:grid;place-items:center}.donut span{width:65%;height:65%;border-radius:50%;background:white;display:grid;place-items:center;font-size:10px}.allocation ul{list-style:none;padding:0;margin:0;font-size:10px}.allocation li{display:flex;justify-content:space-between;gap:4px;margin:5px 0}.allocation li i{width:8px;height:8px;background:var(--c);display:inline-block;margin-right:4px}.wealth-bar{height:22px;background:#e4ebf4;margin:5px 0 15px}.wealth-bar i{display:block;height:100%;background:var(--c)}.annual-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.annual-grid div{background:white;padding:14px}.annual-grid b{display:block;font-size:18px}.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,540px);display:grid;grid-template-columns:repeat(5,1fr);background:white;border:1px solid var(--line);z-index:10;padding-bottom:env(safe-area-inset-bottom)}.bottom-nav button{border:0;border-top:3px solid transparent;background:white;padding:8px 0;font-size:11px;color:#52667d}.bottom-nav svg{display:block;width:23px;height:23px;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:1.6}.bottom-nav .active{background:#e4ebf4;border-top-color:var(--blue);color:var(--blue)}#app.has-nav{padding-bottom:85px}.design-label{font-size:10px;color:var(--muted);margin:8px 0}.result-table strong{display:block}@media(max-width:360px){.allocation{grid-template-columns:1fr 80px 1fr;gap:5px}.denom{width:33px;height:33px}.coin-slot{width:32px;height:32px}}
+
+/* =====================================================
+   WEALTH PLAN · PDF PREVIEW
+===================================================== */
+
+#pdf-preview-pages{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  margin:20px 0;
+}
+
+.pdf-preview-page{
+  background:#ffffff;
+  border:1px solid #cbd4e0;
+  box-shadow:0 3px 12px rgba(20,43,72,.06);
+  padding:0;
+}
+
+.pdf-preview-page canvas{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.pdf-preview-caption{
+  padding:8px;
+  text-align:center;
+  font-size:10px;
+  color:#52667d;
+  background:#f4f6f9;
+}
+
+#pdf-preview-status{
+  font-size:12px;
+  color:#52667d;
+  text-align:center;
+}
+
+#pdf-preview-status:empty{
+  display:none;
+}
+
+.pdf-preview-info{
+  padding:18px;
+  margin-top:20px;
+}
+
+.pdf-preview-info h2{
+  font-weight:400;
+  margin:8px 0 12px;
+}
+
+.pdf-preview-info ul{
+  padding-left:18px;
+  font-size:12px;
+  line-height:1.8;
+  color:#52667d;
+}
+
+.pdf-preview-info .primary{
+  width:100%;
+  margin-top:15px;
+}
+
+.pdf-preview-info small{
+  display:block;
+  text-align:center;
+  margin-top:12px;
+  color:#52667d;
+}
+
+
 </style>
 </head><body>
 <!-- Shared vector artwork: editable, no external image dependencies -->
@@ -67,11 +140,92 @@
 <article class="card summary"><div class="summary-heading"><svg><use href="#layers"/></svg><div><h3>Selected plans</h3><small>Your wealth plan comparison</small></div><b id="basket-count"></b></div><div id="basket"></div></article>
 <article class="card delivery-card"><div class="preview-line"><span class="pdf-icon">PDF</span><div><h3>PDF preview</h3><small>See exactly what you will receive.</small></div><button class="outline" data-go="preview">Preview PDF</button></div><div class="email-area"><div class="report-cover"><small>NEPTOON<br>MY WEALTH</small><h2>Wealth Plan Summary</h2><svg viewBox="0 0 100 65" preserveAspectRatio="none"><path d="M0 48Q40 10 100 24V65H0Z" fill="#d6e3f6"/><path d="M0 55Q55 20 100 48V65H0Z" fill="#9bbbe5"/><path d="M0 60Q45 35 100 56V65H0Z" fill="#6f9bd4"/></svg></div><form id="email-form"><h3>✉ Send to your email</h3><p>Get the PDF summary of your selected plans.</p><input type="email" id="email" placeholder="Your email address" required autocomplete="email"><button class="primary" type="submit">Send PDF →</button><small id="email-status" role="status"></small></form></div></article><div class="delivery-actions"><button class="outline" data-go="providers">← Back</button><button class="primary" data-go="welcome">Finish →</button></div><footer>Powered by Neptoon Wealth</footer></section>
 <!-- Optional preview screen, deliberately not a generated PDF -->
-<section id="preview" class="screen content" hidden><div class="step"><button data-go="delivery">← Back</button></div><h1>Wealth Plan Summary</h1><p>Layout preview · PDF generation not connected.</p><div id="preview-basket"></div><button class="primary" data-go="delivery">Return to delivery</button></section>
+
+
+<!-- =====================================================
+     WEALTH PLAN · PDF PREVIEW
+===================================================== -->
+
+<section id="preview" class="screen content" hidden>
+
+  <div class="step">
+    <button data-go="delivery">← Back</button>
+  </div>
+
+  <div class="delivery-hero">
+
+    <div>
+
+      <p class="kicker">YOUR PERSONAL REPORT</p>
+
+      <h1>Your PDF preview.</h1>
+
+      <div class="rule"></div>
+
+      <p>
+        A preview of your selected investment portfolios.
+      </p>
+
+    </div>
+
+    <svg>
+      <use href="#report"/>
+    </svg>
+
+  </div>
+
+
+  <!-- Actual rendered PDF pages -->
+
+  <div id="pdf-preview-status" role="status"></div>
+
+  <div id="pdf-preview-pages"></div>
+
+
+  <!-- Complete report -->
+
+  <article class="card pdf-preview-info">
+
+    <p class="kicker">YOUR COMPLETE REPORT</p>
+
+    <h2>More than a summary.</h2>
+
+    <p>Your complete Wealth Plan includes:</p>
+
+    <ul>
+      <li>Personalized portfolio comparison</li>
+      <li>Expected returns, risk and annual costs</li>
+      <li>Complete instrument holdings and allocations</li>
+      <li>Full portfolio strategy descriptions</li>
+    </ul>
+
+    <button
+      class="primary"
+      id="pdf-preview-receive"
+      type="button">
+
+      Receive my complete PDF →
+
+    </button>
+
+    <small>Free PDF report · No account required</small>
+
+  </article>
+
+  <footer>Powered by Neptoon Wealth</footer>
+
+</section>
+
+
 </main><nav id="bottom-nav" class="bottom-nav" hidden><button data-go="welcome"><svg viewBox="0 0 24 24"><path d="M3 10L12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Home</button><button data-go="setup"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6m-6 0v6"/></svg>Setup</button><button data-go="play"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3ZM9 3v18m6-18v18M3 9h18M3 15h18"/></svg>Play</button><button data-go="results"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-5 4 3 6-8"/></svg>Results</button><button data-go="providers"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM8 14l3 3 5-6"/></svg>Finish</button></nav><p class="demo-note">DEMO · Illustrative analytics, not forecasts.</p></div>
 <template id="basket-row"><div class="basket-row"><span class="provider-icon"><svg><use href="#bank"/></svg></span><div><strong></strong><small>Selected wealth plan</small></div></div></template>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<!-- JavaScript · App behaviour -->
+<script>
 
 <!-- JavaScript · App behaviour -->
 <script>
@@ -109,7 +263,8 @@ let track = 0;
 function generateWealthPlanPDF(
   plans = [],
   download = true,
-  lang = "en"
+  lang = "en",
+  preview = false
 ){
 
   const jsPDF = window.jspdf?.jsPDF;
@@ -1088,6 +1243,49 @@ function generateWealthPlanPDF(
 
   );
 
+/* =====================================================
+   PREVIEW MODE · COVER + COMPARISON ONLY
+===================================================== */
+
+if(preview){
+
+  const pageCount =
+    pdf.internal.getNumberOfPages();
+
+  for(let i=2;i<=pageCount;i++){
+
+    pdf.setPage(i);
+
+    drawFooter(i,pageCount);
+
+  }
+
+  pdf.setPage(1);
+
+  pdf.setProperties({
+
+    title:T(
+      "Neptoon My Wealth - PDF Preview",
+      "Neptoon My Wealth - PDF Forhåndsvisning"
+    ),
+
+    author:"Neptoon Wealth",
+
+    creator:"Neptoon My Wealth"
+
+  });
+
+  console.log(
+    "MY WEALTH · PDF PREVIEW GENERATED",
+    {
+      portfolios:plans.length,
+      pages:pageCount
+    }
+  );
+
+  return pdf.output("arraybuffer");
+
+}
 
   /* =====================================================
      INDIVIDUAL PORTFOLIO PAGES
@@ -1517,7 +1715,9 @@ function generateWealthPlanPDF(
 
         .trim();
 
-      smallText(intro);
+      smallText(
+  String(description).trim()
+);
 
     }
 
