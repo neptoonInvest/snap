@@ -2170,6 +2170,10 @@ async function loadInstrumentDatabase(){
    SNAP · MODEL PORTFOLIO DATABASE
 ===================================================== */
 
+/* =====================================================
+   SNAP · MODEL PORTFOLIO DATABASE
+===================================================== */
+
 const PORTFOLIOS_URL =
   "https://neptooninvest.github.io/neptoon-data/portfolios_v1.json";
 
@@ -2177,7 +2181,10 @@ const PORTFOLIOS_URL =
 const PORTFOLIO_STATE = {
 
   all: [],
+
   byModelNo: new Map(),
+
+  byIssuer: new Map(),
 
   loading: false,
   loaded: false,
@@ -2186,7 +2193,6 @@ const PORTFOLIO_STATE = {
   updatedAt: null
 
 };
-
 
 /* =====================================================
    FETCH MODEL PORTFOLIOS
