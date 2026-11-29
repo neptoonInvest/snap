@@ -3405,7 +3405,98 @@ const classColors=['#4e79bd','#46a6a0','#8296b1','#d6b66b','#a080c5'];
 let coins=Array.from({length:5},()=>[]), undoStack=[],redoStack=[],denom=10,unit='DKK';
 const num=id=>Number($(id).value), fmt=n=>Math.round(n).toLocaleString('en-GB');
 const allocated=()=>coins.flat().reduce((a,b)=>a+b,0);
-function configureProviders(){const x=document.querySelector('#provider-list input[value="Customized plan"]');x.disabled=track!==1;x.hidden=track!==1;x.closest('label').classList.toggle('locked',track!==1);x.previousElementSibling.hidden=track===1;if(track!==1)x.checked=false;$('providers').querySelector('.step button').dataset.go=track===1?'results':'objective';$('objective-label').textContent=track===1?'YOUR WEALTH PLANS':objective==='build'?'BUILDING WEALTH':'USING WEALTH';updateSelection();}
+
+/* =====================================================
+   SNAP · CONFIGURE PROVIDER SCREEN
+===================================================== */
+
+function configureProviders(){
+
+  const customInput = document.querySelector(
+    '#customized-provider input[value="customized"]'
+  );
+
+
+  /* ==========================================
+     1 · CUSTOMIZED PORTFOLIO ACCESS
+  ========================================== */
+
+  if(customInput){
+
+    const enabled = track === 1;
+
+    customInput.disabled = !enabled;
+
+    customInput.hidden = !enabled;
+
+    customInput.closest("label")?.classList.toggle(
+      "locked",
+      !enabled
+    );
+
+    const lockIcon =
+      customInput.previousElementSibling;
+
+    if(lockIcon){
+
+      lockIcon.hidden = enabled;
+
+    }
+
+    if(!enabled){
+
+      customInput.checked = false;
+
+    }
+
+  }
+
+
+  /* ==========================================
+     2 · BACK NAVIGATION
+  ========================================== */
+
+  $("providers")
+    .querySelector(".step button")
+    .dataset.go = track === 1
+      ? "results"
+      : "objective";
+
+
+  /* ==========================================
+     3 · OBJECTIVE LABEL
+  ========================================== */
+
+  $("objective-label").textContent =
+
+    track === 1
+
+      ? "YOUR WEALTH PLANS"
+
+      : objective === "build"
+
+        ? "BUILDING WEALTH"
+
+        : "USING WEALTH";
+
+
+  /* ==========================================
+     4 · REFRESH SELECTION
+  ========================================== */
+
+  updateSelection();
+
+  updateProviderGroupCounts();
+
+}
+
+
+
+
+
+
+
+
 // Resolve data-go at click time so shared back buttons work in both tracks.
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 function updateSliders(){for(const id of ['wealth','monthly','years','market'])$(id+'-value').textContent=id==='years'?num(id)+' years':id==='market'?num(id).toFixed(1)+'%':'DKK '+fmt(num(id));}
