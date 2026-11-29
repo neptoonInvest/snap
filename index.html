@@ -742,6 +742,108 @@ function generateWealthPlanPDF(
 
   }
 
+/* =====================================================
+   MY WEALTH · PDF PREVIEW RENDERER
+===================================================== */
+
+let PDF_PREVIEW_RUN = 0;
+
+async function renderWealthPlanPreview(){
+
+  const run = ++PDF_PREVIEW_RUN;
+
+  const container = $("pdf-preview-pages");
+  const status = $("pdf-preview-status");
+
+  container.replaceChildren();
+
+  status.textContent = "Preparing your PDF preview...";
+
+  let doc = null;
+
+  try{
+
+    const pdfjs = window.pdfjsLib;
+
+    if(!pdfjs){
+      throw new Error("PDF.js not loaded");
+    }
+
+    pdfjs.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const plans = getWealthPlanBasket();
+
+    const buffer = generateWealthPlanPDF(
+      plans,
+      false,
+      "en",
+      true
+    );
+
+    if(!buffer){
+      throw new Error("PDF generation failed");
+    }
+
+    doc = await pdfjs.getDocument({
+      data: new Uint8Array(buffer)
+    }).promise;
+
+    for(let i = 1; i <= doc.numPages; i++){
+
+      if(run !== PDF_PREVIEW_RUN) return;
+
+      const page = await doc.getPage(i);
+
+      const viewport = page.getViewport({
+        scale: 1.5
+      });
+
+      const wrapper = document.createElement("div");
+
+      wrapper.className = "pdf-preview-page";
+
+      const canvas = document.createElement("canvas");
+
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+
+      await page.render({
+        canvasContext: canvas.getContext("2d"),
+        viewport
+      }).promise;
+
+      if(run !== PDF_PREVIEW_RUN) return;
+
+      wrapper.appendChild(canvas);
+
+      container.appendChild(wrapper);
+
+    }
+
+    status.textContent = "";
+
+    console.log("MY WEALTH · PDF PREVIEW READY");
+
+  }catch(error){
+
+    if(run !== PDF_PREVIEW_RUN) return;
+
+    status.textContent =
+      "Unable to prepare your PDF preview.";
+
+    console.error("PDF PREVIEW ERROR", error);
+
+  }finally{
+
+    if(doc){
+      await doc.destroy();
+    }
+
+  }
+
+}
+
 
   /* =====================================================
      INTERIOR FOOTER
@@ -2122,6 +2224,25 @@ if(id === "delivery") fillBasket();
   $('bottom-nav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.go===({universe:'setup',delivery:'providers',preview:'providers'}[id]||id)));
   document.querySelectorAll('#app .screen').forEach(s=>s.hidden=s.id!==id);
   window.scrollTo(0,0);
+
+if(id === "preview"){
+
+  renderWealthPlanPreview();
+
+}else{
+
+  PDF_PREVIEW_RUN++;
+
+}
+
+function getWealthPlanBasket(){
+
+  return PORTFOLIO_STATE.all.slice(0,3);
+
+}
+
+
+
 }
 
 function renderMarketStrip(){
@@ -2251,6 +2372,13 @@ setTimeout(() => {
 
 updateSelection();
 
+$("pdf-preview-receive").onclick = () => {
+
+  show("delivery");
+
+  $("email").focus();
+
+};
 
 /* =====================================================
    INITIALIZE DATA SOURCES
@@ -2265,6 +2393,9 @@ Promise.all([
   loadPortfolioDatabase()
 
 ]);
+
+
+
 
 </script>
 </body></html>
