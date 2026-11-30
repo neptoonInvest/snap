@@ -1638,6 +1638,94 @@
 
 
 
+/* CATEGORY NAME */
+
+#play .board-head span:nth-child(2){
+
+  color:#4E79BD !important;
+
+  font-size:1px !important;
+
+  font-weight:400 !important;
+
+  line-height:1.1 !important;
+
+  height:28px;
+
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+
+  text-align:center;
+  white-space:normal;
+
+  margin:0 !important;
+  padding:0 !important;
+
+}
+
+/* =====================================================
+   RESULTS · HOLDINGS METADATA
+===================================================== */
+
+.holding-name{
+
+  font-weight:400;
+
+  line-height:1.3;
+
+}
+
+.holding-meta{
+
+  font-size:9px;
+
+  font-weight:400;
+
+  color:#8296A8;
+
+  line-height:1.3;
+
+  margin-top:3px;
+
+}
+
+#holdings-body td{
+
+  vertical-align:middle;
+
+  padding-top:8px;
+
+  padding-bottom:8px;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -3375,6 +3463,25 @@ const UNIVERSE_CATEGORIES = [
 
 
 ];
+
+
+/* =====================================================
+   SNAP · BENCHMARK · MODEL REFERENCES
+===================================================== */
+
+const BENCHMARK_MODELS = {
+
+  100: 7,
+
+   75: 0,
+
+   50: 1,
+
+   25: 2,
+
+    0: 3
+
+};
 
 
 /* =====================================================
@@ -5687,8 +5794,106 @@ function syncCustomPortfolioHoldings(){
 /* =====================================================
    SNAP · MATH METRIC
 ===================================================== */
+/* =====================================================
+   SNAP · BENCHMARK · STRATEGIC WEIGHT
+===================================================== */
 
 
+
+/* =====================================================
+   SNAP · BENCHMARK · GET REPRESENTATIVE
+===================================================== */
+
+function getBenchmark(){
+
+  const equity =
+    benchmarkWeight();
+
+  if(equity == null) return null;
+
+
+  /* REPRESENTATIVE MODEL */
+
+  const modelNo =
+    BENCHMARK_MODELS[equity];
+
+  const model =
+    PORTFOLIO_STATE.byModelNo.get(modelNo);
+
+
+  if(!model || !model.arrayHistory?.length){
+
+    console.warn(
+      "BENCHMARK HISTORY NOT FOUND",
+      modelNo
+    );
+
+    return null;
+
+  }
+
+
+  /* BENCHMARK HOLDINGS */
+
+  const arrayBenchHoldings =
+    (model.arrayBenchHoldings || []).map(x => ({
+      ...x
+    }));
+
+
+  /* OFFICIAL BENCHMARK NAME */
+
+  const benchmarkName =
+    arrayBenchHoldings
+
+      .filter(x => Number(x.weight) > 0)
+
+      .map(x =>
+
+        `${Math.round(x.weight * 100)}% ${x.name}`
+
+      )
+
+      .join(" / ");
+
+
+  /* BENCHMARK HISTORY */
+
+  const arrayHistory =
+    model.arrayHistory.map(row => ({
+
+      date: row.date,
+
+      isBaseRow: row.isBaseRow,
+
+      accBenchIndex: row.accBenchIndex,
+
+      benchRet: row.benchRet,
+
+      benchMissingWeight: row.benchMissingWeight
+
+    }));
+
+
+  /* RETURN BENCHMARK OBJECT */
+
+  return {
+
+    modelNo,
+
+    benchmarkName,
+
+    equityWeight: equity / 100,
+
+    bondsWeight: 1 - equity / 100,
+
+    arrayBenchHoldings,
+
+    arrayHistory
+
+  };
+
+}
 
 
 async function getMetrics(holdingRows,alphaOverlay=0,costOverlay=0) {
@@ -6333,7 +6538,7 @@ if(ACTIVE_UNIVERSE[col].classNos.includes(100)){
   }
 
 
-  return pool.slice(0,10);
+return pool.slice(0, query ? 8 : 5);
 
 }
 
@@ -9650,25 +9855,70 @@ function paintHoldings(){
 
   /* ACTUAL PORTFOLIO HOLDINGS */
 
-  holdings.forEach(instrument => {
+/* ACTUAL PORTFOLIO HOLDINGS */
 
-    const row =
-      $('holdings-body').insertRow();
+holdings.forEach(instrument => {
 
-    const name =
-      instrument.instrumentName ||
-      instrument.name ||
-      instrument.tickerExchange;
+  const row =
+    $('holdings-body').insertRow();
 
-    row.insertCell().textContent =
-      name;
 
-    row.insertCell().textContent =
-      Number(
-        (instrument.weight * 100).toFixed(2)
-      ) + '%';
+  /* INSTRUMENT NAME */
 
-  });
+  const nameCell =
+    row.insertCell();
+
+  const name =
+    document.createElement('div');
+
+  name.className = "holding-name";
+
+  name.textContent =
+    instrument.instrumentName ||
+    instrument.name ||
+    instrument.tickerExchange;
+
+
+  /* INSTRUMENT METADATA */
+
+  const meta =
+    document.createElement('div');
+
+  meta.className = "holding-meta";
+
+  meta.textContent = [
+
+    lang === "da"
+      ? instrument.classMajorTop
+      : instrument.class_major_top_eng,
+
+    instrument.isin,
+
+    instrument.ccy,
+
+    lang === "da"
+      ? instrument.sector
+      : instrument.sector_eng
+
+  ]
+    .filter(x =>
+      x != null &&
+      String(x).trim() !== ""
+    )
+    .join(" · ");
+
+
+  nameCell.append(name, meta);
+
+
+  /* PORTFOLIO WEIGHT */
+
+  row.insertCell().textContent =
+    Number(
+      (instrument.weight * 100).toFixed(2)
+    ) + '%';
+
+});
 
 }
 
