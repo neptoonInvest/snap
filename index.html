@@ -1417,9 +1417,140 @@
 
 }
 
+#view-portfolio:disabled{
 
+  background:#E8EDF3;
 
+  color:#9AAABD;
 
+  border-color:transparent;
+
+  opacity:1;
+
+  cursor:not-allowed;
+
+}
+
+/* =====================================================
+   SETUP · ETF PREFERENCE
+===================================================== */
+
+.setup-etf-preference{
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:12px;
+
+  background:#fff;
+
+  padding:12px;
+
+  margin-bottom:12px;
+
+}
+
+.setup-etf-text{
+
+  display:flex;
+  flex-direction:column;
+
+  gap:4px;
+
+  font-size:13px;
+  color:#17385C;
+
+}
+
+.setup-etf-text small{
+
+  font-size:10px;
+  color:#8296B1;
+
+}
+
+.setup-switch{
+
+  position:relative;
+
+  width:36px;
+  height:20px;
+
+  flex-shrink:0;
+
+  cursor:pointer;
+
+}
+
+.setup-switch input{
+
+  position:absolute;
+
+  opacity:0;
+
+  width:100%;
+  height:100%;
+
+  margin:0;
+
+  cursor:pointer;
+
+}
+
+.setup-switch-track{
+
+  position:absolute;
+  inset:0;
+
+  background:#C5CED9;
+
+  border-radius:20px;
+
+  pointer-events:none;
+
+  transition:background .15s;
+
+}
+
+.setup-switch-track::before{
+
+  content:"";
+
+  position:absolute;
+
+  width:14px;
+  height:14px;
+
+  top:3px;
+  left:3px;
+
+  background:#fff;
+
+  border-radius:50%;
+
+  transition:transform .15s;
+
+}
+
+.setup-switch input:checked + .setup-switch-track{
+
+  background:#739BCD;
+
+}
+
+.setup-switch input:checked + .setup-switch-track::before{
+
+  transform:translateX(16px);
+
+}
+
+.setup-switch input:focus-visible + .setup-switch-track{
+
+  outline:2px solid #4E79BD;
+  outline-offset:3px;
+
+}
 
 
 
@@ -1998,9 +2129,34 @@
 
   </article>
 
+<!-- FUND PREFERENCE -->
+
+<div class="setup-etf-preference">
+
+  <div class="setup-etf-text">
+
+    <span>ETF only</span>
+
+    <small>Applies to fund selection, not single stocks.</small>
+
+  </div>
+
+  <label class="setup-switch">
+
+    <input
+      type="checkbox"
+      id="etf-only"
+      aria-label="ETF only"
+    >
+
+    <span class="setup-switch-track"></span>
+
+  </label>
+
+</div>
 
   <button class="primary" data-go="play">
-    LET'S PLAY →
+    CREATE YOUR WEALTH PLAN →
   </button>
 
   <footer>Powered by Neptoon Wealth</footer>
@@ -2321,10 +2477,15 @@
 </div>
 
 
-<button class="primary" data-go="results">
-  RUN SCENARIO →
-</button>
+<button
+  class="primary"
+  id="view-portfolio"
+  data-go="results"
+  disabled>
 
+  VIEW PORTFOLIO →
+
+</button>
 
 </div>
 
@@ -2741,64 +2902,70 @@
    SNAP · DEFAULT INVESTMENT UNIVERSE
 ===================================================== */
 
+/* =====================================================
+   DEFAULT INVESTMENT UNIVERSE
+===================================================== */
+
 const DEFAULT_UNIVERSE = [
 
   {
     col: 0,
-    classNo: 8,
-    classNos: [8],
-    key: "US_equity",
-    label_en: "US Equity",
+    key: "usEquity",
+    label_en: "USA",
     label_da: "USA",
-    color: "#4E79BD",
-    representative: null
+    classNos: [8],
+    color: "#4E79BD"
   },
 
   {
     col: 1,
-    classNo: 9,
-    classNos: [9],
-    key: "EUROPE_equity",
+    key: "europeEquity",
     label_en: "Europe",
     label_da: "Europa",
-    color: "#46A6A0",
-    representative: null
+    classNos: [9],
+    color: "#46A6A0"
   },
 
   {
     col: 2,
-    classNo: 18,
-    classNos: [18],
-    key: "EM_equity",
-    label_en: "Emerging Markets",
-    label_da: "Emerging Markets",
-    color: "#8296B1",
-    representative: null
+    key: "emergingEquity",
+    label_en: "EM",
+    label_da: "EM",
+    classNos: [14,15,16,18],
+    color: "#8296B1"
   },
 
   {
     col: 3,
-    classNo: 1,
-    classNos: [0, 1, 2, 3, 4],
-    key: "Bonds",
-    label_en: "Bonds",
-    label_da: "Obligationer",
-    color: "#D6B66B",
-    representative: null
+    key: "globalBonds",
+    label_en: "Global Bonds",
+    label_da: "Globale obl.",
+    classNos: [0,1,2,3,4],
+    color: "#D6B66B"
   },
 
   {
     col: 4,
-    classNo: 100,
-    classNos: [100],
-    key: "Stocks",
+    key: "singleStocks",
     label_en: "Stocks",
     label_da: "Aktier",
-    color: "#A080C5",
-    representative: null
+    classNos: [100],
+    color: "#A080C5"
   }
 
 ];
+
+/* =====================================================
+   ACTIVE INVESTMENT UNIVERSE
+===================================================== */
+
+let ACTIVE_UNIVERSE = DEFAULT_UNIVERSE.map(config => ({
+
+  ...config,
+
+  classNos: [...config.classNos]
+
+}));
 
 /* =====================================================
    SNAP · EQUILIBRIUM DATABASE
@@ -7680,68 +7847,75 @@ const PORTFOLIO_STATE = {
 
 function getColumnInstruments(col){
 
-  const config = DEFAULT_UNIVERSE[col];
+  const config = ACTIVE_UNIVERSE[col];
 
   if(!config) return [];
 
-  return config.classNos.flatMap(classNo =>
 
-    INSTRUMENT_STATE.byClassNo.get(classNo) || []
+  /* CLASS ARRAY LOOKUP */
+
+  const pool = config.classNos.flatMap(
+
+    classNo =>
+      INSTRUMENT_STATE.byClassNo.get(classNo) || []
 
   );
 
+
+  /* ETF PREFERENCE · FUNDS ONLY */
+
+  const etfOnly = $('etf-only')?.checked === true;
+
+  if(etfOnly){
+
+    return pool.filter(instrument =>
+
+      Number(instrument.classNo) === 100 ||
+
+      instrument.instrumentType === "ETF"
+
+    );
+
+  }
+
+
+  return pool;
+
 }
+
+
 
 function getRandomCoinInstrument(col){
 
-  const config = DEFAULT_UNIVERSE[col];
+  const config = ACTIVE_UNIVERSE[col];
 
   if(!config) return null;
 
-  const pool =
 
-    config.classNo === 100
+  const isStockColumn =
 
-      ? INSTRUMENT_STATE.stocksTop20
+    config.classNos.length === 1 &&
 
-      : getColumnInstruments(col);
+    config.classNos.includes(100);
+
+
+  const pool = isStockColumn
+
+    ? INSTRUMENT_STATE.stocksTop20
+
+    : getColumnInstruments(col);
+
 
   if(!pool.length) return null;
 
-  const index = Math.floor(
-    Math.random() * pool.length
-  );
 
-  return pool[index];
+  return pool[
 
-}
+    Math.floor(Math.random() * pool.length)
 
-function createCoin(col, value){
-
-  const instrument =
-    getRandomCoinInstrument(col);
-
-  if(!instrument) return null;
-
-  return {
-
-    value,
-
-    instrument: {
-
-      ...instrument,
-
-      instrumentName:
-        instrument.instrumentName ||
-        instrument.name
-
-    }
-
-  };
+  ];
 
 }
-
-
 
 
 async function loadPortfolioDatabase(){
@@ -7964,7 +8138,14 @@ function getWealthPlanBasket(){
 
 }
 
+if(
+  id === 'results' &&
+  Math.abs(allocated() - 100) > 0.000001
+){
 
+  return;
+
+}
 
 }
 
@@ -8986,29 +9167,50 @@ function paintBoard(){
 
   // INDIVIDUAL COINS
 
-  document.querySelectorAll('[data-slot]')
-    .forEach(b => {
+// INDIVIDUAL COINS
 
-      const [i,j] =
-        b.dataset.slot.split(':').map(Number);
+document.querySelectorAll('[data-slot]')
+  .forEach(b => {
 
-      const coinIndex =
-        rowCount - 1 - j;
+    const [i,j] =
+      b.dataset.slot.split(':').map(Number);
 
-      const coin =
-        coins[i][coinIndex];
+    const coinIndex =
+      rowCount - 1 - j;
 
-      b.classList.toggle(
-        'filled',
-        coin != null
-      );
+    const coin =
+      coins[i][coinIndex];
 
-      b.textContent =
-        coin == null
-          ? '+'
-          : formatCoinLabel(coin.value);
 
-    });
+    // COIN APPEARANCE
+
+    b.classList.toggle(
+      'filled',
+      coin != null
+    );
+
+    b.textContent =
+      coin == null
+        ? '+'
+        : formatCoinLabel(coin.value);
+
+
+    // INSTRUMENT TOOLTIP
+
+    if(coin){
+
+      b.title =
+        coin.instrument.instrumentName ||
+        coin.instrument.name ||
+        coin.instrument.tickerExchange;
+
+    }else{
+
+      b.removeAttribute('title');
+
+    }
+
+  });
 
 
   // COLUMN WEIGHTS
@@ -9029,6 +9231,11 @@ function paintBoard(){
   $('undo').disabled = !undoStack.length;
 
   $('redo').disabled = !redoStack.length;
+
+// VIEW PORTFOLIO · ALLOCATION VALIDATION
+
+$('view-portfolio').disabled =
+  Math.abs(allocated() - 100) > 0.000001;
 
 }
 
