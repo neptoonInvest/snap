@@ -6546,7 +6546,101 @@ function benchmarkWeight(){
 
 
 
+/* =====================================================
+   SNAP · BENCHMARK · WEIGHT SELECTION
+===================================================== */
+/* =====================================================
+   SNAP · BENCHMARK · GET REPRESENTATIVE
+===================================================== */
 
+function getBenchmark(){
+
+  const equity =
+    benchmarkWeight();
+
+  if(equity == null) return null;
+
+
+  /* REPRESENTATIVE MODEL */
+
+  const modelNo =
+    BENCHMARK_MODELS[equity];
+
+  const model =
+    PORTFOLIO_STATE.byModelNo.get(modelNo);
+
+
+  if(!model || !model.arrayHistory?.length){
+
+    console.warn(
+      "BENCHMARK HISTORY NOT FOUND",
+      modelNo
+    );
+
+    return null;
+
+  }
+
+
+  /* BENCHMARK HOLDINGS */
+
+  const arrayBenchHoldings =
+    (model.arrayBenchHoldings || []).map(x => ({
+      ...x
+    }));
+
+
+  /* OFFICIAL BENCHMARK NAME */
+
+  const benchmarkName =
+    arrayBenchHoldings
+
+      .filter(x => Number(x.weight) > 0)
+
+      .map(x =>
+        `${Math.round(x.weight * 100)}% ${x.name}`
+      )
+
+      .join(" / ");
+
+
+  /* BENCHMARK HISTORY */
+
+  const arrayHistory =
+    model.arrayHistory.map(row => ({
+
+      date: row.date,
+
+      isBaseRow: row.isBaseRow,
+
+      accBenchIndex: row.accBenchIndex,
+
+      benchRet: row.benchRet,
+
+      benchMissingWeight: row.benchMissingWeight
+
+    }));
+
+
+  /* RETURN BENCHMARK OBJECT */
+
+  return {
+
+    modelNo,
+
+    benchmarkName,
+
+    equityWeight: equity / 100,
+
+    bondsWeight: 1 - equity / 100,
+
+    arrayBenchHoldings,
+
+    arrayHistory
+
+  };
+
+}
 
 
 /* =====================================================
