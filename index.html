@@ -2567,7 +2567,205 @@
 
 
 
+/* =========================================
+   NEPTOON · GLOBAL APPLICATION FOOTER
+========================================= */
 
+.app-footer{
+
+  width:100%;
+  box-sizing:border-box;
+
+  margin-top:60px;
+
+  background:#DCE4EE;
+  color:#52667D;
+
+  border-top:1px solid #CBD5E1;
+  border-radius:0;
+
+  padding:22px 18px 26px;
+
+  text-align:left;
+
+}
+
+
+.app-footer-inner{
+
+  max-width:1155px;
+  margin:0 auto;
+
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+
+}
+
+
+/* BRAND */
+
+.app-footer-brand{
+
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:10px;
+
+}
+
+
+.app-footer-brand strong{
+
+  font-size:11px;
+  font-weight:400;
+  letter-spacing:1.2px;
+
+  color:#4E79BD;
+
+}
+
+
+.app-footer-brand span{
+
+  font-size:10px;
+  font-weight:400;
+
+  color:#72869F;
+
+}
+
+
+/* DISCLAIMER */
+
+.app-footer-disclaimer{
+
+  margin:0;
+  max-width:950px;
+
+  font-size:10px;
+  font-weight:400;
+  line-height:1.7;
+
+  color:#52667D;
+
+  text-align:left;
+
+}
+
+
+/* BOTTOM LINE */
+
+.app-footer-bottom{
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+
+  padding-top:12px;
+
+  border-top:1px solid #C5D1DF;
+
+}
+
+
+.app-footer-copyright{
+
+  font-size:9px;
+  font-weight:400;
+
+  color:#72869F;
+
+}
+
+
+/* LEGAL LINKS */
+
+.app-footer-links{
+
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+
+}
+
+
+.app-footer-links a{
+
+  color:#4E79BD;
+
+  font-size:10px;
+  font-weight:400;
+
+  text-decoration:none;
+
+}
+
+
+.app-footer-links a:hover{
+
+  color:#365E96;
+  text-decoration:underline;
+
+}
+
+
+.app-footer-separator{
+
+  color:#9BAEC4;
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width:600px){
+
+  .app-footer{
+
+    padding:22px 18px 26px;
+
+  }
+
+  .app-footer-inner{
+
+    gap:12px;
+
+  }
+
+  .app-footer-brand{
+
+    flex-direction:column;
+    align-items:flex-start;
+    gap:4px;
+
+  }
+
+  .app-footer-bottom{
+
+    align-items:flex-start;
+    flex-direction:column;
+    gap:10px;
+
+  }
+
+}
+
+
+/* =========================================
+   REMOVE LEGACY SCREEN FOOTERS
+========================================= */
+
+#app .screen footer{
+
+  display:none;
+
+}
 
 
 
@@ -12241,7 +12439,193 @@ function getIssuerModel(issuerId, strategyId){
    RISK SCORE · 1–7
 ===================================================== */
 
+/* =====================================================
+   SNAP · CUSTOM PORTFOLIO · DESCRIPTION GENERATOR
+===================================================== */
 
+function buildCustomDescriptions(portfolio){
+
+  const metrics =
+    portfolio.objKeyFigures || {};
+
+  const holdings =
+    portfolio.arrayHoldings || [];
+
+  const history =
+    portfolio.objHistStatistics || {};
+
+  const modelLabel =
+    portfolio.modelLabel || "My Wealth Portfolio";
+
+
+  /* ==========================================
+     FORMATTING
+  ========================================== */
+
+  const pct = (value, lang = "en", digits = 1) => {
+
+    if(
+      value == null ||
+      !Number.isFinite(Number(value))
+    ) return "—";
+
+    return (Number(value) * 100).toLocaleString(
+
+      lang === "da" ? "da-DK" : "en-GB",
+
+      {
+        minimumFractionDigits:digits,
+        maximumFractionDigits:digits
+      }
+
+    ) + "%";
+
+  };
+
+
+  /* ==========================================
+     STRATEGIC ALLOCATION
+  ========================================== */
+
+  const equity =
+    Number(metrics.equityWeight || 0);
+
+  const bonds =
+    Number(metrics.bondsWeight || 0);
+
+  const alternatives =
+    Number(metrics.alternativesWeight || 0);
+
+  const stocks =
+    Number(metrics.singleStocksWeight || 0);
+
+
+  /* ==========================================
+     IMPLEMENTATION
+  ========================================== */
+
+  const count = holdings.length;
+
+  const etfCount = holdings.filter(
+    x => x.instrumentType === "ETF"
+  ).length;
+
+  const stockCount = holdings.filter(
+    x => Number(x.classNo) === 100
+  ).length;
+
+  const fundCount = holdings.filter(
+    x => x.instrumentType === "investFund"
+  ).length;
+
+
+  /* ==========================================
+     LARGEST HOLDING
+  ========================================== */
+
+  const largest = [...holdings].sort(
+
+    (a,b) => Number(b.weight) - Number(a.weight)
+
+  )[0];
+
+  const largestName =
+
+    largest?.instrumentName ||
+    largest?.name ||
+    largest?.tickerExchange ||
+    "";
+
+
+  /* ==========================================
+     ENGLISH DESCRIPTION
+  ========================================== */
+
+  const descriptionLong_en = `
+
+The ${modelLabel} is an individually constructed investment portfolio based on the user's own investment choices within Neptoon My Wealth.
+
+Strategy
+
+The portfolio reflects the user's selected asset allocation and investment instruments. Its financial characteristics are evaluated using Neptoon's capital market assumptions and portfolio methodology.
+
+Allocation Framework
+
+The portfolio consists of ${pct(equity)} equities, ${pct(bonds)} bonds and ${pct(alternatives)} alternative investments.${stocks > 0 ? ` Individual stocks account for ${pct(stocks)} of the total portfolio.` : ""}
+
+Implementation
+
+The portfolio is implemented through ${count} investment instruments, including ${etfCount} ETFs, ${fundCount} InvestFonds and ${stockCount} individual stocks.${largestName ? ` The largest individual position is ${largestName}, representing ${pct(largest.weight)} of the portfolio.` : ""}
+
+Financial Characteristics
+
+Based on Neptoon's capital market assumptions, the portfolio has an expected annual net return of ${pct(metrics.expRetNet,"en",2)}, an estimated annual volatility of ${pct(metrics.risk,"en",2)} and annual investment costs of ${pct(metrics.costs,"en",2)}.
+
+${history.cagr != null ? `The historical portfolio simulation from ${history.startDate} to ${history.endDate} shows an annualized return of ${pct(history.cagr,"en",2)}, assuming constant portfolio weights and monthly rebalancing.` : ""}
+
+`.trim();
+
+
+  /* ==========================================
+     DANISH DESCRIPTION
+  ========================================== */
+
+  const descriptionLong_da = `
+
+${modelLabel} er en individuelt sammensat investeringsportefølje baseret på brugerens egne investeringsvalg i Neptoon My Wealth.
+
+Strategi
+
+Porteføljen afspejler brugerens valgte aktivallokering og investeringsinstrumenter. Porteføljens finansielle egenskaber vurderes på baggrund af Neptoons kapitalmarkedsforventninger og porteføljemetodik.
+
+Allokeringsramme
+
+Porteføljen består af ${pct(equity,"da")} aktier, ${pct(bonds,"da")} obligationer og ${pct(alternatives,"da")} alternative investeringer.${stocks > 0 ? ` Enkeltaktier udgør ${pct(stocks,"da")} af den samlede portefølje.` : ""}
+
+Implementering
+
+Porteføljen er implementeret gennem ${count} investeringsinstrumenter, herunder ${etfCount} ETF'er, ${fundCount} InvestFonds og ${stockCount} enkeltaktier.${largestName ? ` Den største enkeltposition er ${largestName}, som udgør ${pct(largest.weight,"da")} af porteføljen.` : ""}
+
+Finansielle karakteristika
+
+Baseret på Neptoons kapitalmarkedsforventninger har porteføljen et forventet årligt nettoafkast på ${pct(metrics.expRetNet,"da",2)}, en estimeret årlig volatilitet på ${pct(metrics.risk,"da",2)} og årlige investeringsomkostninger på ${pct(metrics.costs,"da",2)}.
+
+${history.cagr != null ? `Den historiske porteføljesimulering fra ${history.startDate} til ${history.endDate} viser et annualiseret afkast på ${pct(history.cagr,"da",2)} under forudsætning af konstante porteføljevægte og månedlig rebalancering.` : ""}
+
+`.trim();
+
+
+  /* ==========================================
+     SHORT DESCRIPTIONS
+  ========================================== */
+
+  const descriptionShort_en = `
+
+An individually constructed investment portfolio consisting of ${count} instruments, with ${pct(equity)} equity exposure and an expected annual net return of ${pct(metrics.expRetNet,"en",2)}.
+
+`.trim();
+
+
+  const descriptionShort_da = `
+
+En individuelt sammensat investeringsportefølje bestående af ${count} instrumenter med en aktieandel på ${pct(equity,"da")} og et forventet årligt nettoafkast på ${pct(metrics.expRetNet,"da",2)}.
+
+`.trim();
+
+
+  return {
+
+    descriptionLong_en,
+
+    descriptionShort_en,
+
+    descriptionLong_da,
+
+    descriptionShort_da
+
+  };
+
+}
 
 /* =====================================================
    SNAP · RENDER PLAY SCENARIOS
@@ -13803,6 +14187,51 @@ function getAccValue(row){
 
 }
 
+/* =====================================================
+   SNAP · CUSTOM PORTFOLIO · PREPARE FOR PDF
+===================================================== */
+
+function prepareCustomPortfolioForPDF(){
+
+  const portfolio = CUSTOM_PORTFOLIO;
+
+  if(
+    !portfolio.arrayHoldings?.length ||
+    !portfolio.arrayHistory?.length ||
+    !portfolio.objKeyFigures ||
+    !portfolio.objHistStatistics
+  ){
+
+    throw new Error(
+      "Custom portfolio is not fully calculated"
+    );
+
+  }
+
+
+  /* GENERATE BILINGUAL DESCRIPTIONS */
+
+  Object.assign(
+
+    portfolio,
+
+    buildCustomDescriptions(portfolio)
+
+  );
+
+
+  console.log(
+
+    "SNAP · CUSTOM PORTFOLIO PDF READY",
+
+    portfolio
+
+  );
+
+
+  return portfolio;
+
+}
 
 
 /* =====================================================
