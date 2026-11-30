@@ -10428,6 +10428,811 @@ function resetBoardRows(){
 
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function getReturnBuckets(rows) {
+
+console.warn("GET ARRAYBUCKETS",rows);
+
+  if (!Array.isArray(rows) || !rows.length) return [];
+
+  const labelPartial = "YTD";
+
+  const accMap = {};
+  const dates = [];
+
+  for (const r of rows) {
+    const d = r?.date || r?.endDateEOM;
+    if (!d) continue;
+
+    const acc = getAccValue(r);
+    if (!Number.isFinite(acc) || acc <= 0) continue;
+
+    accMap[d] = acc;
+    dates.push(d);
+  }
+
+  const datesSorted = Array.from(new Set(dates)).sort();
+  if (!datesSorted.length) return [];
+
+  const lastEom = datesSorted[datesSorted.length - 1];
+  const yearEnds = buildYearEndAnchors(datesSorted);
+  if (!yearEnds.length) return [];
+
+  const ts = Date.now();
+  const out = [];
+
+  const years = yearEnds
+    .map(d => Number(d.slice(0, 4)))
+    .filter(Boolean)
+    .sort((x, y) => x - y);
+
+  for (const Y of years) {
+    const start = pickYearEndForYear(yearEnds, Y - 1);
+    const end = pickYearEndForYear(yearEnds, Y);
+    if (!start || !end) continue;
+
+    const r = ratioRet(accMap[start], accMap[end]);
+
+    out.push({
+      _id: `${Y}-${ts}-${Math.random()}`,
+      year: String(Y),
+      totalRet: r ?? ""
+    });
+  }
+
+  const y = Number(lastEom.slice(0, 4));
+  const prevYearEnd = pickYearEndForYear(yearEnds, y - 1);
+  const currYearEnd = pickYearEndForYear(yearEnds, y);
+  const isYearComplete = (currYearEnd === lastEom);
+
+  if (prevYearEnd && prevYearEnd !== lastEom && !isYearComplete) {
+    const r = ratioRet(accMap[prevYearEnd], accMap[lastEom]);
+
+    out.push({
+      _id: `ytd-${y}-${ts}-${Math.random()}`,
+      year: labelPartial,
+      totalRet: r ?? ""
+    });
+  }
+
+  return out;
+}
+
+
+
+
+
+
+
+
+
+
+
+function getSummaryReturnStats(rows) {
+  if (!Array.isArray(rows) || !rows.length) return null;
+
+  const cleanRows = rows.filter(r =>
+    r &&
+    r.date &&
+    Number.isFinite(getAccValue(r)) &&
+    getAccValue(r) > 0
+  );
+  if (!cleanRows.length) return null;
+
+  const first = cleanRows[0];
+  const last = cleanRows[cleanRows.length - 1];
+
+  const startIndex = getAccValue(first);
+  const endIndex = getAccValue(last);
+
+  const totalReturn =
+    startIndex > 0 && Number.isFinite(endIndex)
+      ? (endIndex / startIndex) - 1
+      : null;
+  const monthlyReturns = cleanRows
+    .filter(r => !r?.isBaseRow)
+    .map(r => Number(r?.totalRet))
+    .filter(v => Number.isFinite(v));
+
+  const risk = calcAnnualizedVol(monthlyReturns);
+
+  const months = Math.max(0, monthDiffInclusive(first.date, last.date) - 1);
+  const years = months / 12;
+
+  const cagr =
+    years > 0 && startIndex > 0 && Number.isFinite(endIndex)
+      ? Math.pow(endIndex / startIndex, 1 / years) - 1
+      : null;
+
+  const horizons = buildFixedHorizonStats(cleanRows);
+  const riskIndicator = riskDotFromRisk(risk);
+  const listedHistory = getListedSummaryStats(cleanRows);
+
+
+  return {
+    startDate: first.date,
+    endDate: last.date,
+    startIndex,
+    endIndex,
+    months,
+
+    totalReturn,
+    cagr,
+    risk,
+    riskIndicator,
+
+    returnMax: totalReturn,
+    cagrMax: cagr,
+
+    returnYTD: horizons.returnYTD,
+    return1Y: horizons.return1Y,
+    return3Y: horizons.return3Y,
+    return5Y: horizons.return5Y,
+    return10Y: horizons.return10Y,
+
+    cagrYTD: horizons.cagrYTD,
+    cagr1Y: horizons.cagr1Y,
+    cagr3Y: horizons.cagr3Y,
+    cagr5Y: horizons.cagr5Y,
+    cagr10Y: horizons.cagr10Y,
+
+    listedHistory
+  };
+}
+
+function getListedSummaryStats(allRows) {
+  if (!Array.isArray(allRows) || allRows.length < 2) return null;
+
+  const rowsAfterBase = allRows.slice(1);
+
+  const hasBenchmarkAfterBase = rowsAfterBase.some(r =>
+    r?.isBenchmarkUsed === true
+  );
+
+  // Full real/listed series => no listedHistory object
+  if (!hasBenchmarkAfterBase) return null;
+
+  const listedArray = getListedArrayFromBenchmarkTransition(allRows);
+
+  if (!Array.isArray(listedArray) || listedArray.length < 2) return null;
+
+  const cleanListedArray = listedArray.filter(r =>
+    r &&
+    r.date &&
+    Number.isFinite(getAccValue(r)) &&
+    getAccValue(r) > 0
+  );
+
+  if (cleanListedArray.length < 2) return null;
+
+  const first = cleanListedArray[0];
+  const last = cleanListedArray[cleanListedArray.length - 1];
+
+  return {
+    source: "listedHistory",
+
+    startDate: first.date,
+    endDate: last.date,
+
+    startIndex: getAccValue(first),
+    endIndex: getAccValue(last),
+
+    months: Math.max(0, monthDiffInclusive(first.date, last.date) - 1),
+
+    ...listedMetrics(cleanListedArray)
+  };
+}
+
+function getListedArrayFromBenchmarkTransition(allRows) {
+  return allRows.filter(r =>
+    r &&
+    r.date &&
+    r.isBenchmarkUsed === false
+  );
+}
+
+function listedMetrics(listedArray) {
+  const cleanRows = listedArray.filter(r =>
+    r &&
+    r.date &&
+    Number.isFinite(getAccValue(r)) &&
+    getAccValue(r) > 0
+  );
+
+  if (cleanRows.length < 2) {
+    return emptyListedMetrics();
+  }
+
+  const first = cleanRows[0];
+  const last = cleanRows[cleanRows.length - 1];
+
+  const startIndex = getAccValue(first);
+  const endIndex = getAccValue(last);
+
+  const totalReturn =
+    startIndex > 0 && Number.isFinite(endIndex)
+      ? (endIndex / startIndex) - 1
+      : null;
+
+  const monthlyReturns = cleanRows
+    .filter(r => !r?.isBaseRow)
+    .map(r => Number(r?.totalRet))
+    .filter(v => Number.isFinite(v));
+
+  const risk = calcAnnualizedVol(monthlyReturns);
+
+  const months = Math.max(0, monthDiffInclusive(first.date, last.date) - 1);
+  const years = months / 12;
+
+  const cagr =
+    years > 0 && startIndex > 0 && Number.isFinite(endIndex)
+      ? Math.pow(endIndex / startIndex, 1 / years) - 1
+      : null;
+
+  const horizons = buildFixedHorizonStats(cleanRows);
+  const riskIndicator = riskDotFromRisk(risk);
+
+  return {
+    totalReturn,
+    cagr,
+    risk,
+    riskIndicator,
+
+    returnMax: totalReturn,
+    cagrMax: cagr,
+
+    returnYTD: horizons.returnYTD,
+    return1Y: horizons.return1Y,
+    return3Y: horizons.return3Y,
+    return5Y: horizons.return5Y,
+    return10Y: horizons.return10Y,
+
+    cagrYTD: horizons.cagrYTD,
+    cagr1Y: horizons.cagr1Y,
+    cagr3Y: horizons.cagr3Y,
+    cagr5Y: horizons.cagr5Y,
+    cagr10Y: horizons.cagr10Y
+  };
+}
+
+function emptyListedMetrics() {
+  return {
+    totalReturn: null,
+    cagr: null,
+    risk: null,
+    riskIndicator: null,
+
+    returnMax: null,
+    cagrMax: null,
+
+    returnYTD: null,
+    return1Y: null,
+    return3Y: null,
+    return5Y: null,
+    return10Y: null,
+
+    cagrYTD: null,
+    cagr1Y: null,
+    cagr3Y: null,
+    cagr5Y: null,
+    cagr10Y: null
+  };
+}
+
+function riskDotFromRisk(risk){
+  const r = Number(risk);
+  if(!Number.isFinite(r)) return 0;
+
+  if(r <= 0.05) return 1;
+  if(r <= 0.12) return 2;
+  if(r <= 0.15) return 3;
+  if(r <= 0.20) return 4;
+  if(r <= 0.25) return 5;
+  if(r <= 0.35) return 6;
+  return 7;
+}
+
+function buildFixedHorizonStats(cleanRows = []) {
+  const empty = {
+    returnYTD: null,
+    return1Y: null,
+    return3Y: null,
+    return5Y: null,
+    return10Y: null,
+
+    cagrYTD: null,
+    cagr1Y: null,
+    cagr3Y: null,
+    cagr5Y: null,
+    cagr10Y: null
+  };
+
+  const last = cleanRows[cleanRows.length - 1];
+  if (!last) return empty;
+
+  const lastDate = new Date(last.date);
+  const lastIndex = getAccValue(last);
+
+  if (!Number.isFinite(lastIndex) || lastIndex <= 0) {
+    return empty;
+  }
+
+  function findClosestOnOrBefore(targetDate) {
+    let best = null;
+    const targetTime = targetDate.getTime();
+
+    for (const r of cleanRows) {
+      const d = new Date(r.date);
+
+      if (d.getTime() <= targetTime) {
+        best = r;
+      } else {
+        break;
+      }
+    }
+
+    return best;
+  }
+
+  function calcReturnAndCagr(startRow, yearsForCagr = null) {
+    if (!startRow) return { ret: null, cagr: null };
+
+    const startIndex = getAccValue(startRow);
+
+    if (!Number.isFinite(startIndex) || startIndex <= 0) {
+      return { ret: null, cagr: null };
+    }
+
+    const ret = (lastIndex / startIndex) - 1;
+
+    if (!Number.isFinite(ret)) {
+      return { ret: null, cagr: null };
+    }
+
+    const cagr =
+      yearsForCagr && yearsForCagr > 0
+        ? Math.pow(lastIndex / startIndex, 1 / yearsForCagr) - 1
+        : ret;
+
+    return { ret, cagr };
+  }
+
+  const ytdStartDate = new Date(lastDate.getFullYear(), 0, 1);
+
+  const oneYDate = new Date(lastDate);
+  oneYDate.setFullYear(oneYDate.getFullYear() - 1);
+
+  const threeYDate = new Date(lastDate);
+  threeYDate.setFullYear(threeYDate.getFullYear() - 3);
+
+  const fiveYDate = new Date(lastDate);
+  fiveYDate.setFullYear(fiveYDate.getFullYear() - 5);
+
+  const tenYDate = new Date(lastDate);
+  tenYDate.setFullYear(tenYDate.getFullYear() - 10);
+
+  const ytd = calcReturnAndCagr(
+    findClosestOnOrBefore(ytdStartDate),
+    null
+  );
+
+  const oneY = calcReturnAndCagr(
+    findClosestOnOrBefore(oneYDate),
+    1
+  );
+
+  const threeY = calcReturnAndCagr(
+    findClosestOnOrBefore(threeYDate),
+    3
+  );
+
+  const fiveY = calcReturnAndCagr(
+    findClosestOnOrBefore(fiveYDate),
+    5
+  );
+
+  const tenY = calcReturnAndCagr(
+    findClosestOnOrBefore(tenYDate),
+    10
+  );
+
+  return {
+    returnYTD: ytd.ret,
+    return1Y: oneY.ret,
+    return3Y: threeY.ret,
+    return5Y: fiveY.ret,
+    return10Y: tenY.ret,
+
+    // YTD CAGR intentionally equals YTD return.
+    // No annualization on YTD.
+    cagrYTD: ytd.ret,
+
+    cagr1Y: oneY.cagr,
+    cagr3Y: threeY.cagr,
+    cagr5Y: fiveY.cagr,
+    cagr10Y: tenY.cagr
+  };
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+ * 3) FLAT SUMMARY OBJECT
+ * ========================================================= */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  function findBaseRowByDate(targetDate) {
+    const targetTime = targetDate.getTime();
+
+    let best = null;
+
+    for (const r of cleanRows) {
+      const d = new Date(r.date);
+      if (!Number.isFinite(d.getTime())) continue;
+
+      if (d.getTime() <= targetTime) {
+        best = r;
+      } else {
+        break;
+      }
+    }
+
+    return best;
+  }
+
+
+
+function normalizeHoldings(arrHoldings = []) {
+  return (arrHoldings || [])
+    .map(h => ({
+      ...h,
+      weight: Number(h?.weight || 0)
+    }))
+    .filter(h => getHoldingTicker(h) && Number.isFinite(h.weight) && h.weight > 0);
+}
+
+function resolveMonthlyTotalRet(row) {
+  if (!row || typeof row !== "object") return null;
+
+  const candidates = [
+    row.totalRet,
+    row.periodReturnAdj,
+    row.monthlyReturn,
+    row.return,
+    row.ret
+  ];
+
+  for (const v of candidates) {
+    const n = Number(v);
+    if (Number.isFinite(n)) return n;
+  }
+
+  return null;
+}
+
+
+function calcAnnualizedVol(monthlyReturns) {
+  if (!Array.isArray(monthlyReturns) || monthlyReturns.length < 2) return null;
+
+  const vals = monthlyReturns
+    .map(Number)
+    .filter(v => Number.isFinite(v));
+
+  if (vals.length < 2) return null;
+
+  const n = vals.length;
+  const mean = vals.reduce((a, b) => a + b, 0) / n;
+  const variance = vals.reduce((s, r) => s + Math.pow(r - mean, 2), 0) / (n - 1);
+  const monthlyVol = Math.sqrt(variance);
+
+  return monthlyVol * Math.sqrt(12);
+}
+
+ function monthDiffInclusive(startISO, endISO) {
+  if (!startISO || !endISO) return 0;
+
+  const ys = Number(String(startISO).slice(0, 4));
+  const ms = Number(String(startISO).slice(5, 7));
+  const ye = Number(String(endISO).slice(0, 4));
+  const me = Number(String(endISO).slice(5, 7));
+
+  if (![ys, ms, ye, me].every(Number.isFinite)) return 0;
+
+  return ((ye - ys) * 12) + (me - ms) + 1;
+}
+
+
+
+// ---- helpers ----
+function ratioRet(v0, v1) {
+  const a = Number(v0), b = Number(v1);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0 || b <= 0) return null;
+  return (b / a) - 1;
+}
+
+function buildYearEndAnchors(datesSorted) {
+  const lastDecByYear = new Map();
+  for (const d of datesSorted) {
+    const y = d.slice(0, 4);
+    const m = d.slice(5, 7);
+    if (m === "12") lastDecByYear.set(y, d);
+  }
+  return Array.from(lastDecByYear.entries())
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([, d]) => d);
+}
+
+function pickYearEndForYear(yearEnds, year) {
+  const ys = String(year);
+  for (const d of yearEnds) {
+    if (d.startsWith(ys + "-")) return d;
+  }
+  return null;
+}
+
+function countMonthsInclusiveEOM(startEom, endEom) {
+  const ys = Number(String(startEom).slice(0, 4));
+  const ms = Number(String(startEom).slice(5, 7));
+  const ye = Number(String(endEom).slice(0, 4));
+  const me = Number(String(endEom).slice(5, 7));
+  if (!ys || !ms || !ye || !me) return 0;
+  return (ye * 12 + me) - (ys * 12 + ms) + 1;
+}
+
+function stdDev(values = []) {
+  const xs = (values || []).filter(v => Number.isFinite(Number(v))).map(Number);
+  const n = xs.length;
+  if (!n) return 0;
+  const mean = xs.reduce((s, v) => s + v, 0) / n;
+  const variance = xs.reduce((s, v) => s + Math.pow(v - mean, 2), 0) / (n - 1 || 1);
+  return Math.sqrt(variance);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function getAccValue(row){
+
+  return isFiniteNumber(row?.accPortIndex)
+
+    ? Number(row.accPortIndex)
+
+    : null;
+
+}
+
+
+
+/* =====================================================
+   SNAP · CUSTOM PORTFOLIO · HISTORY CALCULATIONS
+===================================================== */
+
+async function calculateCustomPortfolioHistory(){
+
+  syncCustomPortfolioHoldings();
+
+
+  const arrayHistory =
+    await getCustomPortfolioHistory(
+      CUSTOM_PORTFOLIO.arrayHoldings
+    );
+
+
+  if(!arrayHistory?.length){
+
+    return null;
+
+  }
+
+
+  const objHistStatistics =
+    getSummaryReturnStats(arrayHistory);
+
+
+  const arrayBuckets =
+    getReturnBuckets(arrayHistory);
+
+
+  /* UPDATE CANONICAL PORTFOLIO */
+
+  CUSTOM_PORTFOLIO.arrayHistory =
+    arrayHistory;
+
+  CUSTOM_PORTFOLIO.objHistStatistics =
+    objHistStatistics;
+
+  CUSTOM_PORTFOLIO.arrayBuckets =
+    arrayBuckets;
+
+
+  console.log(
+    "SNAP · CUSTOM PORTFOLIO HISTORY CALCULATED"
+  );
+
+  console.table(objHistStatistics);
+
+  console.table(arrayBuckets);
+
+
+  return CUSTOM_PORTFOLIO;
+
+}
+
 function syncBoardRows(){
 
   const columns =
