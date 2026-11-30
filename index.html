@@ -5907,6 +5907,84 @@ function renderSelectionCoins(){
 }
 
 /* =====================================================
+   SNAP · PLAY · DYNAMIC COLUMN HEADERS
+===================================================== */
+
+function renderPlayHeaders(){
+
+  document.querySelectorAll('#play .board-col')
+    .forEach(column => {
+
+      const col =
+        Number(column.dataset.col);
+
+      const config =
+        ACTIVE_UNIVERSE[col];
+
+      if(!config) return;
+
+
+      const header =
+        column.querySelector('.board-head');
+
+      if(!header) return;
+
+
+      const label =
+        lang === "da"
+          ? config.label_da
+          : config.label_en;
+
+
+      // CATEGORY ICON
+
+      let icon = "◎";
+
+      if(config.classNos.includes(100)){
+
+        icon = "▥";
+
+      }else if(config.classNos.every(n => n >= 0 && n <= 4)){
+
+        icon = "▤";
+
+      }else if(config.classNos.every(n => n >= 20 && n <= 24)){
+
+        icon = "◇";
+
+      }
+
+
+      // PAINT HEADER
+
+      header.replaceChildren();
+
+      const iconEl =
+        document.createElement('span');
+
+      iconEl.textContent = icon;
+
+      const labelEl =
+        document.createElement('span');
+
+      labelEl.textContent = label;
+
+      header.append(iconEl, labelEl);
+
+
+      // COLUMN COLOR
+
+      column.style.setProperty(
+        '--c',
+        config.color
+      );
+
+    });
+
+}
+
+
+/* =====================================================
    SNAP · UNIVERSE · BIND PREFERENCES
 ===================================================== */
 
@@ -9510,7 +9588,9 @@ setTimeout(() => {
 updateSelection();
 bindWealthPlanEmail();
 bindProviderSelection();
- bindUniversePreferences();
+renderUniversePreferences();
+
+bindUniversePreferences();
 
 $("pdf-preview-receive").onclick = () => {
 
