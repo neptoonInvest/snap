@@ -1006,7 +1006,416 @@
   border-color:#4E79BD;
 }
 
+/* =====================================================
+   PLAY · INSTRUMENT SELECTION PANEL
+===================================================== */
 
+#playAllocation[hidden],
+#overlaySelection[hidden]{
+  display:none !important;
+}
+
+
+#overlaySelection{
+
+  --selection-color:#4E79BD;
+
+  background:#fff;
+
+  padding:12px;
+
+  margin-top:10px;
+
+  color:#17385C;
+
+}
+
+
+/* COLUMN HEADER */
+
+#overlaySelection .selection-head{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:10px;
+
+  font-size:10px;
+
+  font-weight:400;
+
+  color:var(--selection-color);
+
+}
+
+
+#selection-close{
+
+  border:0;
+
+  background:transparent;
+
+  color:#52667D;
+
+  font-size:20px;
+
+  padding:0 3px;
+
+  cursor:pointer;
+
+}
+
+
+/* HORIZONTAL COIN SELECTOR */
+
+#overlaySelection .selection-coins{
+
+  display:flex;
+
+  align-items:flex-start;
+
+  gap:12px;
+
+  overflow-x:auto;
+
+  padding:12px 2px;
+
+  scrollbar-width:thin;
+
+}
+
+
+#overlaySelection .selection-coin-item{
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  flex:0 0 auto;
+
+  gap:5px;
+
+  background:transparent;
+
+  border:0;
+
+  padding:0;
+
+  cursor:pointer;
+
+}
+
+
+#overlaySelection .selection-coin-item:first-child{
+
+  margin-left:auto;
+
+}
+
+
+#overlaySelection .selection-coin-item:last-child{
+
+  margin-right:auto;
+
+}
+
+
+/* COINS */
+
+#overlaySelection .selection-coin{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  width:40px;
+
+  height:40px;
+
+  flex-shrink:0;
+
+  border:1px solid var(--selection-color);
+
+  border-radius:50%;
+
+  background:#fff;
+
+  color:var(--selection-color);
+
+  font-size:10px;
+
+  font-weight:400;
+
+  white-space:nowrap;
+
+}
+
+
+#overlaySelection .selection-coin-item.active
+.selection-coin{
+
+  background:var(--selection-color);
+
+  color:#fff;
+
+}
+
+
+#overlaySelection .selection-coin-item small{
+
+  font-size:10px;
+
+  color:#52667D;
+
+}
+
+
+/* CURRENT INSTRUMENT */
+
+#overlaySelection .selection-current{
+
+  background:#EDF1F5;
+
+  padding:12px;
+
+  margin-bottom:10px;
+
+}
+
+
+#overlaySelection .selection-current-head{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:8px;
+
+  margin-bottom:7px;
+
+}
+
+
+#selection-current-label{
+
+  font-size:10px;
+
+  color:#52667D;
+
+}
+
+
+#selection-current-name{
+
+  font-size:15px;
+
+  font-weight:400;
+
+  margin-bottom:5px;
+
+}
+
+
+#selection-current-weight{
+
+  font-size:11px;
+
+  color:#52667D;
+
+}
+
+
+#selection-remove{
+
+  border:0;
+
+  background:transparent;
+
+  color:#A47773;
+
+  font-size:10px;
+
+  padding:0;
+
+  cursor:pointer;
+
+}
+
+
+/* SEARCH */
+
+#overlaySelection .selection-search{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:8px;
+
+  background:#EDF1F5;
+
+  padding:10px;
+
+  margin-bottom:12px;
+
+}
+
+
+#overlaySelection .selection-search svg{
+
+  width:16px;
+
+  height:16px;
+
+  flex-shrink:0;
+
+  color:#8296B1;
+
+}
+
+
+#selection-search{
+
+  width:100%;
+
+  min-width:0;
+
+  border:0;
+
+  outline:0;
+
+  background:transparent;
+
+  color:#17385C;
+
+  font-size:13px;
+
+  padding:5px 0;
+
+}
+
+
+/* ALTERNATIVES */
+
+#overlaySelection .selection-alternatives-head{
+
+  font-size:10px;
+
+  color:#52667D;
+
+  margin-bottom:3px;
+
+}
+
+
+#overlaySelection .selection-alternative{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:12px;
+
+  width:100%;
+
+  min-height:60px;
+
+  padding:10px 0;
+
+  border:0;
+
+  border-bottom:1px solid #E8EDF3;
+
+  background:transparent;
+
+  text-align:left;
+
+  cursor:pointer;
+
+}
+
+
+#overlaySelection .selection-instrument{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:3px;
+
+  min-width:0;
+
+}
+
+
+#overlaySelection .selection-instrument span{
+
+  font-size:12px;
+
+  font-weight:400;
+
+  color:#17385C;
+
+}
+
+
+#overlaySelection .selection-instrument small{
+
+  font-size:10px;
+
+  color:#52667D;
+
+}
+
+
+#overlaySelection .selection-alternative
+.selection-coin{
+
+  width:34px;
+
+  height:34px;
+
+  font-size:9px;
+
+}
+
+
+/* RETURN BUTTON */
+
+#selection-return{
+
+  width:100%;
+
+  margin-top:16px;
+
+  padding:10px;
+
+  border:1px solid #DCE4ED;
+
+  border-radius:0;
+
+  background:#fff;
+
+  color:#52667D;
+
+  font-size:12px;
+
+  font-weight:400;
+
+  cursor:pointer;
+
+}
 
 
 
@@ -1442,11 +1851,163 @@
 
 
 <!-- BUILD YOUR OWN · Setup -->
-<section id="setup" class="screen content" hidden><div class="center-hero build-hero"><p class="kicker">YOUR STARTING POINT</p><h1>Set your key assumptions.</h1><div class="rule"></div><p>Define your amount, savings and horizon before we create your portfolio.</p></div><article class="card assumption"><div class="assumption-head"><span class="class-icon">▤</span><b>Wealth today</b><output class="value-chip" id="wealth-value"></output></div><div class="range-wrap"><input id="wealth" type="range" min="10000" max="5000000" step="10000" value="100000" aria-label="Wealth today"><div class="range-ends"><span>10,000</span><span>5,000,000</span></div></div></article>
-<article class="card assumption"><div class="assumption-head"><span class="class-icon">♧</span><b>Monthly savings / dissavings</b><output class="value-chip" id="monthly-value"></output></div><div class="range-wrap"><input id="monthly" type="range" min="-10000" max="10000" step="500" value="2000" aria-label="Monthly savings / dissavings"><div class="range-ends"><span>−10,000</span><span>10,000</span></div></div></article>
-<article class="card assumption"><div class="assumption-head"><span class="class-icon">▦</span><b>Horizon</b><output class="value-chip" id="years-value"></output></div><div class="range-wrap"><input id="years" type="range" min="1" max="40" step="1" value="10" aria-label="Horizon"><div class="range-ends"><span>1</span><span>40</span></div></div></article>
-<article class="card assumption"><div class="assumption-head"><span class="class-icon">▥</span><b>MSCI World E(R) · first year</b><output class="value-chip" id="market-value"></output></div><div class="range-wrap"><input id="market" type="range" min="-5" max="15" step="0.5" value="7" aria-label="MSCI World E(R) · first year"><div class="range-ends"><span>−5.0%</span><span>15.0%</span></div></div><small>ⓘ Equilibrium thereafter.</small></article>
-<button class="primary" data-go="play">LET'S PLAY →</button><footer>Powered by Neptoon Wealth</footer></section>
+
+<!-- BUILD YOUR OWN · Setup -->
+
+<section id="setup" class="screen content" hidden>
+
+  <div class="center-hero build-hero">
+
+    <p class="kicker">YOUR STARTING POINT</p>
+
+    <h1>Set your key assumptions.</h1>
+
+    <div class="rule"></div>
+
+    <p>Define your amount, savings and horizon before we create your portfolio.</p>
+
+  </div>
+
+
+  <!-- WEALTH TODAY -->
+
+  <article class="card assumption">
+
+    <div class="assumption-head">
+      <span class="class-icon">▤</span>
+      <b>Wealth today</b>
+      <output class="value-chip" id="wealth-value"></output>
+    </div>
+
+<div class="range-wrap">
+
+  <input
+    id="wealth"
+    type="range"
+    min="100000"
+    max="10000000"
+    step="100000"
+    value="100000"
+    aria-label="Wealth today"
+  >
+
+  <div class="range-ends">
+    <span>100,000</span>
+    <span>10,000,000</span>
+  </div>
+
+</div>
+
+  </article>
+
+
+  <!-- MONTHLY SAVINGS -->
+
+  <article class="card assumption">
+
+    <div class="assumption-head">
+      <span class="class-icon">♧</span>
+      <b>Monthly savings / dissavings</b>
+      <output class="value-chip" id="monthly-value"></output>
+    </div>
+
+    <div class="range-wrap">
+
+      <input
+        id="monthly"
+        type="range"
+        min="-10000"
+        max="10000"
+        step="500"
+        value="2000"
+        aria-label="Monthly savings / dissavings"
+      >
+
+      <div class="range-ends">
+        <span>−10,000</span>
+        <span>10,000</span>
+      </div>
+
+    </div>
+
+  </article>
+
+
+  <!-- HORIZON -->
+
+  <article class="card assumption">
+
+    <div class="assumption-head">
+      <span class="class-icon">▦</span>
+      <b>Horizon</b>
+      <output class="value-chip" id="years-value"></output>
+    </div>
+
+    <div class="range-wrap">
+
+      <input
+        id="years"
+        type="range"
+        min="1"
+        max="40"
+        step="1"
+        value="10"
+        aria-label="Horizon"
+      >
+
+      <div class="range-ends">
+        <span>1</span>
+        <span>40</span>
+      </div>
+
+    </div>
+
+  </article>
+
+
+  <!-- MARKET OUTLOOK -->
+
+  <article class="card assumption">
+
+    <div class="assumption-head">
+      <span class="class-icon">▥</span>
+      <b>MSCI World E(R) · first year</b>
+      <output class="value-chip" id="market-value"></output>
+    </div>
+
+    <div class="range-wrap">
+
+      <input
+        id="market"
+        type="range"
+        min="-5"
+        max="15"
+        step="0.5"
+        value="7"
+        aria-label="MSCI World E(R) · first year"
+      >
+
+      <div class="range-ends">
+        <span>−5.0%</span>
+        <span>15.0%</span>
+      </div>
+
+    </div>
+
+    <small>ⓘ Equilibrium thereafter.</small>
+
+  </article>
+
+
+  <button class="primary" data-go="play">
+    LET'S PLAY →
+  </button>
+
+  <footer>Powered by Neptoon Wealth</footer>
+
+</section>
+
+
 
 <!-- BUILD YOUR OWN · Play -->
 
@@ -1544,6 +2105,13 @@
   </article>
 
 
+<!-- PLAY · ALLOCATION MODE -->
+
+<div id="playAllocation">
+
+
+
+
   <!-- PORTFOLIO PLAY CONTROLS -->
 
   <div class="play-controls">
@@ -1567,6 +2135,8 @@
       <button class="denom" data-denom="5">5%</button>
 
       <button class="denom active" data-denom="10">10%</button>
+
+<button class="denom" data-denom="20">20%</button>
 
     </div>
 
@@ -1754,6 +2324,213 @@
 <button class="primary" data-go="results">
   RUN SCENARIO →
 </button>
+
+
+</div>
+
+<!-- =====================================================
+     PLAY · INSTRUMENT SELECTION
+===================================================== -->
+
+<div id="overlaySelection" hidden>
+
+  <!-- COLUMN HEADER -->
+
+  <div class="selection-head">
+
+    <span id="selection-class">
+      US EQUITY · 20% ALLOCATION
+    </span>
+
+    <button
+      type="button"
+      id="selection-close"
+      aria-label="Close instrument selection">
+      ×
+    </button>
+
+  </div>
+
+
+  <!-- HORIZONTAL COIN SELECTOR -->
+
+  <div id="selection-coins" class="selection-coins">
+
+    <button class="selection-coin-item">
+
+      <span class="selection-coin">10K</span>
+
+      <small>VUSA</small>
+
+    </button>
+
+    <button class="selection-coin-item active">
+
+      <span class="selection-coin">10K</span>
+
+      <small>SPY5</small>
+
+    </button>
+
+  </div>
+
+
+  <!-- CURRENT INSTRUMENT -->
+
+  <div class="selection-current">
+
+    <div class="selection-current-head">
+
+      <small id="selection-current-label">
+        CURRENT INSTRUMENT · COIN 2
+      </small>
+
+      <button
+        type="button"
+        id="selection-remove">
+        Remove coin
+      </button>
+
+    </div>
+
+    <div id="selection-current-name">
+      SPDR S&amp;P 500
+    </div>
+
+    <small id="selection-current-weight">
+      DKK 10,000 · 10% of portfolio
+    </small>
+
+  </div>
+
+
+  <!-- INSTRUMENT SEARCH -->
+
+  <div class="selection-search">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.5">
+
+      <circle cx="10" cy="10" r="6"/>
+
+      <path d="M14.5 14.5L20 20"/>
+
+    </svg>
+
+    <input
+      type="search"
+      id="selection-search"
+      placeholder="Search US Equity..."
+      autocomplete="off"
+      aria-label="Search instruments"
+    >
+
+  </div>
+
+
+  <!-- SUGGESTED ALTERNATIVES -->
+
+  <div class="selection-alternatives-head"
+       id="selection-alternatives-label">
+
+    SUGGESTED ALTERNATIVES
+
+  </div>
+
+
+  <div id="selection-alternatives">
+
+
+    <button class="selection-alternative">
+
+      <div class="selection-instrument">
+
+        <span>iShares Core S&amp;P 500</span>
+
+        <small>SXR4</small>
+
+      </div>
+
+      <span class="selection-coin">10K</span>
+
+    </button>
+
+
+    <button class="selection-alternative">
+
+      <div class="selection-instrument">
+
+        <span>iShares S&amp;P 500</span>
+
+        <small>IUSA</small>
+
+      </div>
+
+      <span class="selection-coin">10K</span>
+
+    </button>
+
+
+    <button class="selection-alternative">
+
+      <div class="selection-instrument">
+
+        <span>Vanguard S&amp;P 500</span>
+
+        <small>VUAA</small>
+
+      </div>
+
+      <span class="selection-coin">10K</span>
+
+    </button>
+
+
+    <button class="selection-alternative">
+
+      <div class="selection-instrument">
+
+        <span>Vanguard S&amp;P 500 Dist.</span>
+
+        <small>VUSA</small>
+
+      </div>
+
+      <span class="selection-coin">10K</span>
+
+    </button>
+
+
+    <button class="selection-alternative">
+
+      <div class="selection-instrument">
+
+        <span>iShares MSCI USA</span>
+
+        <small>CSUS</small>
+
+      </div>
+
+      <span class="selection-coin">10K</span>
+
+    </button>
+
+  </div>
+
+
+  <!-- RETURN TO ALLOCATION MODE -->
+
+  <button
+    type="button"
+    id="selection-return">
+
+    Return to Play board
+
+  </button>
+
+</div>
 
 </section>
 
@@ -2098,6 +2875,23 @@ function getColumnWeight(col){
   );
 
 }
+
+/* =====================================================
+   PLAY · INSTRUMENT SELECTION STATE
+===================================================== */
+
+const stateInstrumentSelection = {
+
+  open: false,
+
+  col: null,
+
+  coinIndex: null,
+
+  search: ""
+
+};
+
 
 
 /* =====================================================
@@ -4506,6 +5300,566 @@ async function getMetrics(holdingRows,alphaOverlay=0,costOverlay=0) {
   }
 }
 
+function formatCoinLabel(value){
+
+  if(unit === "%"){
+    return Number(value.toFixed(2)) + "%";
+  }
+
+  const amount =
+    Math.round(num("wealth") * value / 100);
+
+  if(amount >= 1000000){
+
+    return Number(
+      (amount / 1000000).toFixed(2)
+    ) + "mill";
+
+  }
+
+  if(amount >= 10000){
+
+    return Number(
+      (amount / 1000).toFixed(1)
+    ) + "K";
+
+  }
+
+  return fmt(amount);
+
+}
+
+/* =====================================================
+   PLAY · OPEN / CLOSE INSTRUMENT SELECTION
+===================================================== */
+
+function openInstrumentSelection(col, coinIndex){
+
+  const coin = coins[col]?.[coinIndex];
+
+  if(!coin) return;
+
+  stateInstrumentSelection.open = true;
+
+  stateInstrumentSelection.col = col;
+
+  stateInstrumentSelection.coinIndex = coinIndex;
+
+  stateInstrumentSelection.search = "";
+
+
+  $('selection-search').value = "";
+
+
+  $('playAllocation').hidden = true;
+
+  $('overlaySelection').hidden = false;
+
+
+  renderInstrumentSelection();
+
+}
+
+
+function closeInstrumentSelection(){
+
+  stateInstrumentSelection.open = false;
+
+  stateInstrumentSelection.col = null;
+
+  stateInstrumentSelection.coinIndex = null;
+
+  stateInstrumentSelection.search = "";
+
+
+  $('overlaySelection').hidden = true;
+
+  $('playAllocation').hidden = false;
+
+}
+
+/* =====================================================
+   PLAY · RENDER INSTRUMENT SELECTION
+===================================================== */
+
+function renderInstrumentSelection(){
+
+  const {col, coinIndex} =
+    stateInstrumentSelection;
+
+  const config = DEFAULT_UNIVERSE[col];
+
+  const coin = coins[col]?.[coinIndex];
+
+  if(!config || !coin){
+
+    closeInstrumentSelection();
+
+    return;
+
+  }
+
+
+  const instrument = coin.instrument;
+
+  const amount =
+    num('wealth') * coin.value / 100;
+
+
+  // COLUMN COLOR
+
+  $('overlaySelection').style.setProperty(
+    '--selection-color',
+    config.color
+  );
+
+
+  // COLUMN HEADER
+
+  $('selection-class').textContent =
+
+    config.label_en.toUpperCase() +
+
+    ' · ' +
+
+    getColumnWeight(col) +
+
+    '% ALLOCATION';
+
+
+  // CURRENT INSTRUMENT
+
+  $('selection-current-label').textContent =
+
+    'CURRENT INSTRUMENT · COIN ' +
+
+    (coinIndex + 1);
+
+
+  $('selection-current-name').textContent =
+
+    instrument.instrumentName ||
+
+    instrument.name ||
+
+    instrument.tickerExchange;
+
+
+  $('selection-current-weight').textContent =
+
+    'DKK ' + fmt(amount) +
+
+    ' · ' + coin.value +
+
+    '% of portfolio';
+
+
+  // SEARCH PLACEHOLDER
+
+  $('selection-search').placeholder =
+
+    'Search ' + config.label_en + '...';
+
+
+  // RENDER COMPONENTS
+
+  renderSelectionCoins();
+
+  renderSelectionAlternatives();
+
+}
+
+/* =====================================================
+   PLAY · HORIZONTAL COIN SELECTOR
+===================================================== */
+
+function renderSelectionCoins(){
+
+  const {col, coinIndex} =
+    stateInstrumentSelection;
+
+  const container = $('selection-coins');
+
+  container.replaceChildren();
+
+
+  coins[col].forEach((coin, index) => {
+
+    const button =
+      document.createElement('button');
+
+    button.type = 'button';
+
+    button.className = 'selection-coin-item';
+
+    button.classList.toggle(
+      'active',
+      index === coinIndex
+    );
+
+
+    const circle =
+      document.createElement('span');
+
+    circle.className = 'selection-coin';
+
+    circle.textContent =
+      formatCoinLabel(coin.value);
+
+
+    const ticker =
+      document.createElement('small');
+
+    ticker.textContent =
+
+      (coin.instrument.tickerExchange || '')
+        .split('.')[0];
+
+
+    button.append(circle, ticker);
+
+
+    button.onclick = () => {
+
+      stateInstrumentSelection.coinIndex = index;
+
+      stateInstrumentSelection.search = "";
+
+      $('selection-search').value = "";
+
+      renderInstrumentSelection();
+
+    };
+
+
+    container.appendChild(button);
+
+  });
+
+}
+
+/* =====================================================
+   PLAY · INSTRUMENT ALTERNATIVES
+===================================================== */
+
+function getSelectionAlternatives(){
+
+  const {col, coinIndex, search} =
+    stateInstrumentSelection;
+
+  const coin = coins[col]?.[coinIndex];
+
+  if(!coin) return [];
+
+
+  const currentTicker =
+    coin.instrument.tickerExchange;
+
+
+  const query =
+    search.trim().toLowerCase();
+
+
+  let pool = getColumnInstruments(col)
+
+    .filter(instrument =>
+
+      instrument.tickerExchange &&
+
+      instrument.tickerExchange !== currentTicker
+
+    );
+
+
+  // SEARCH
+
+  if(query){
+
+    pool = pool.filter(instrument => {
+
+      const searchable = [
+
+        instrument.instrumentName,
+
+        instrument.name,
+
+        instrument.tickerExchange,
+
+        instrument.isin
+
+      ]
+
+      .filter(Boolean)
+
+      .join(' ')
+
+      .toLowerCase();
+
+
+      return searchable.includes(query);
+
+    });
+
+  }
+
+
+  // SORTING
+
+  if(DEFAULT_UNIVERSE[col].classNo === 100){
+
+    pool.sort((a,b) =>
+
+      (Number(b.marketValueDKK) || 0) -
+
+      (Number(a.marketValueDKK) || 0)
+
+    );
+
+  }else{
+
+    pool.sort((a,b) =>
+
+      String(a.instrumentName || a.name || '')
+
+        .localeCompare(
+
+          String(b.instrumentName || b.name || '')
+
+        )
+
+    );
+
+  }
+
+
+  return pool.slice(0,10);
+
+}
+
+/* =====================================================
+   PLAY · RENDER ALTERNATIVES
+===================================================== */
+
+function renderSelectionAlternatives(){
+
+  const {col, coinIndex, search} =
+    stateInstrumentSelection;
+
+  const coin = coins[col]?.[coinIndex];
+
+  if(!coin) return;
+
+
+  const container =
+    $('selection-alternatives');
+
+  container.replaceChildren();
+
+
+  $('selection-alternatives-label').textContent =
+
+    search.trim()
+
+      ? 'SEARCH RESULTS'
+
+      : 'SUGGESTED ALTERNATIVES';
+
+
+  const alternatives =
+    getSelectionAlternatives();
+
+
+  if(!alternatives.length){
+
+    const message =
+      document.createElement('small');
+
+    message.textContent =
+      'No matching instruments.';
+
+    container.appendChild(message);
+
+    return;
+
+  }
+
+
+  alternatives.forEach(instrument => {
+
+    const button =
+      document.createElement('button');
+
+    button.type = 'button';
+
+    button.className = 'selection-alternative';
+
+
+    // INSTRUMENT META
+
+    const meta =
+      document.createElement('div');
+
+    meta.className = 'selection-instrument';
+
+
+    const name =
+      document.createElement('span');
+
+    name.textContent =
+
+      instrument.instrumentName ||
+
+      instrument.name ||
+
+      instrument.tickerExchange;
+
+
+    const ticker =
+      document.createElement('small');
+
+    ticker.textContent =
+      instrument.tickerExchange;
+
+
+    meta.append(name, ticker);
+
+
+    // REPLACEMENT COIN
+
+    const circle =
+      document.createElement('span');
+
+    circle.className = 'selection-coin';
+
+    circle.textContent =
+      formatCoinLabel(coin.value);
+
+
+    button.append(meta, circle);
+
+
+    button.onclick = () => {
+
+      replaceSelectedInstrument(instrument);
+
+    };
+
+
+    container.appendChild(button);
+
+  });
+
+}
+
+/* =====================================================
+   PLAY · REPLACE SELECTED INSTRUMENT
+===================================================== */
+
+function replaceSelectedInstrument(instrument){
+
+  const {col, coinIndex} =
+    stateInstrumentSelection;
+
+  const coin = coins[col]?.[coinIndex];
+
+  if(!coin || !instrument) return;
+
+
+  if(
+
+    coin.instrument.tickerExchange ===
+    instrument.tickerExchange
+
+  ) return;
+
+
+  // SAVE UNDO STATE
+
+  rememberBoard();
+
+
+  // REPLACE INSTRUMENT ONLY
+
+  coin.instrument = {
+
+    ...instrument,
+
+    instrumentName:
+
+      instrument.instrumentName ||
+
+      instrument.name
+
+  };
+
+
+  // CLEAR SEARCH
+
+  stateInstrumentSelection.search = "";
+
+  $('selection-search').value = "";
+
+
+  // UPDATE SELECTION PANEL
+
+  renderInstrumentSelection();
+
+
+  // RECALCULATE PORTFOLIO
+
+  updatePlayPortfolio();
+
+}
+
+/* =====================================================
+   PLAY · REMOVE SELECTED COIN
+===================================================== */
+
+function removeSelectedCoin(){
+
+  const {col, coinIndex} =
+    stateInstrumentSelection;
+
+  if(!coins[col]?.[coinIndex]) return;
+
+
+  rememberBoard();
+
+
+  coins[col].splice(coinIndex,1);
+
+
+  if(!coins[col].length){
+
+    closeInstrumentSelection();
+
+  }else{
+
+    stateInstrumentSelection.coinIndex =
+
+      Math.min(
+
+        coinIndex,
+
+        coins[col].length - 1
+
+      );
+
+
+    stateInstrumentSelection.search = "";
+
+    $('selection-search').value = "";
+
+
+    renderInstrumentSelection();
+
+  }
+
+
+  updatePlayPortfolio();
+
+}
+
 async function calculatePortfolioCore(input, opts = {}) {
   
   let trace=[];
@@ -4914,7 +6268,6 @@ function buildAllocationTop(rows = []) {
 /* =====================================================
    EQUILIBRIUM CACHE · APP ENDPOINT
 ===================================================== */
-
 
 
 /* =====================================================
@@ -6586,7 +7939,7 @@ function normalizePortfolioKey(value){
 function show(id){
   if(id==='welcome') track=0;
   if(id==='providers') configureProviders();
-  if(id==='play') paintBoard();
+if(id === "play") updatePlayPortfolio();
   if(id==='results') paintHoldings();
 if(id === "delivery") fillBasket();
   const navOn=track===1&&['universe','setup','play','results','providers','delivery','preview'].includes(id);
@@ -7057,6 +8410,39 @@ function renderPlayScenarios(){
 
 }
 
+function refreshInstrumentSelection(){
+
+  if(!stateInstrumentSelection.open) return;
+
+
+  const {col, coinIndex} =
+    stateInstrumentSelection;
+
+
+  if(!coins[col]?.length){
+
+    closeInstrumentSelection();
+
+    return;
+
+  }
+
+
+  stateInstrumentSelection.coinIndex =
+
+    Math.min(
+
+      coinIndex,
+
+      coins[col].length - 1
+
+    );
+
+
+  renderInstrumentSelection();
+
+}
+
 function fillBasket(){
 
   const names = boxes()
@@ -7218,88 +8604,365 @@ for(const id of ['wealth','monthly','years','market'])$(id).oninput=updateSlider
 function rememberBoard(){undoStack.push(JSON.stringify(coins));redoStack=[];}
 
 
+async function updatePlayPortfolio(){
+
+  paintBoard();
+
+  const scenarios =
+    await calculateCustomPortfolio();
+
+  if(!scenarios) return;
+
+  renderPlayScenarios();
+
+}
 
 
 
+/* =====================================================
+   PLAY · BOARD INTERACTION
+===================================================== */
+
+document.querySelector('#play .board')
+
+  .addEventListener('click', event => {
+
+    const button =
+      event.target.closest('[data-slot]');
+
+    if(!button) return;
 
 
+    const [col, row] =
 
-document.querySelectorAll('[data-slot]')
-  .forEach(b => {
+      button.dataset.slot
 
-    // DROP COIN
+        .split(':')
 
-    b.onclick = () => {
+        .map(Number);
 
-      const [i,j] =
-        b.dataset.slot.split(':').map(Number);
 
-      if(coins[i][3-j] != null) return;
+    const rowCount =
 
-      if(coins[i].length >= 4) return;
+      button.closest('.board-col')
 
-      const remaining = 100 - allocated();
+        .querySelectorAll('[data-slot]')
 
-      if(remaining <= 0) return;
+        .length;
 
-      const coin = createCoin(
-        i,
-        Math.min(denom, remaining)
+
+    const coinIndex =
+      rowCount - 1 - row;
+
+
+    const existingCoin =
+      coins[col]?.[coinIndex];
+
+
+    // OCCUPIED SLOT · OPEN SELECTION
+
+    if(existingCoin){
+
+      openInstrumentSelection(
+        col,
+        coinIndex
       );
 
-      if(!coin) return;
+      return;
 
-      rememberBoard();
-
-      coins[i].push(coin);
-
-      paintBoard();
-
-    };
+    }
 
 
-    // REMOVE COIN
+    // EMPTY SLOT · DROP COIN
 
-    b.ondblclick = () => {
+    const remaining =
+      100 - allocated();
 
-      const [i,j] =
-        b.dataset.slot.split(':').map(Number);
+    if(remaining <= 0) return;
 
-      if(coins[i][3-j] == null) return;
 
-      rememberBoard();
+    const coin = createCoin(
 
-      coins[i].splice(3-j,1);
+      col,
 
-      paintBoard();
+      Math.min(denom,remaining)
 
-    };
+    );
+
+    if(!coin) return;
+
+
+    rememberBoard();
+
+
+    coins[col].push(coin);
+
+
+    updatePlayPortfolio();
 
   });
 
 
 
+/* =====================================================
+   PLAY · BOARD CONTROLS
+===================================================== */
+
+// UNDO
+
+$('undo').onclick = () => {
+
+  if(!undoStack.length) return;
+
+  redoStack.push(JSON.stringify(coins));
+
+  coins = JSON.parse(undoStack.pop());
+
+  updatePlayPortfolio();
+
+  refreshInstrumentSelection();
+
+};
+
+
+// REDO
+
+$('redo').onclick = () => {
+
+  if(!redoStack.length) return;
+
+  undoStack.push(JSON.stringify(coins));
+
+  coins = JSON.parse(redoStack.pop());
+
+  updatePlayPortfolio();
+
+  refreshInstrumentSelection();
+
+};
+
+
+// RESET
+
+$('reset').onclick = () => {
+
+  rememberBoard();
+
+  coins = DEFAULT_UNIVERSE.map(() => []);
+
+  closeInstrumentSelection();
+
+  resetBoardRows();
+
+  updatePlayPortfolio();
+
+};
+
+
+// UNIT TOGGLE · DKK / %
+
+$('unit').onclick = () => {
+
+  unit = unit === 'DKK' ? '%' : 'DKK';
+
+  paintBoard();
+
+  refreshInstrumentSelection();
+
+};
 
 
 
 
 
-$('undo').onclick=()=>{if(!undoStack.length)return;redoStack.push(JSON.stringify(coins));coins=JSON.parse(undoStack.pop());paintBoard();};$('redo').onclick=()=>{if(!redoStack.length)return;undoStack.push(JSON.stringify(coins));coins=JSON.parse(redoStack.pop());paintBoard();};$('reset').onclick=()=>{rememberBoard();coins=Array.from({length:5},()=>[]);paintBoard();};$('unit').onclick=()=>{unit=unit==='DKK'?'%':'DKK';paintBoard();};document.querySelectorAll('[data-denom]').forEach(b=>b.onclick=()=>{denom=+b.dataset.denom;paintBoard();});$('optimize').onclick=()=>alert('Production optimization will be connected later.');$('signup').onclick=()=>alert('Free account registration will be connected later.');
+
+	
+
+
+// COIN DENOMINATION
+
+document.querySelectorAll('[data-denom]').forEach(b => {
+
+  b.onclick = () => {
+
+    denom = Number(b.dataset.denom);
+
+    paintBoard();
+
+  };
+
+});
+
+
+// PORTFOLIO OPTIMIZATION
+
+$('optimize').onclick = () => {
+
+  alert('Production optimization will be connected later.');
+
+};
+
+
+// FREE ACCOUNT SIGNUP
+
+$('signup').onclick = () => {
+
+  alert('Free account registration will be connected later.');
+
+};
+
+
+
+
+
+
 function paintHoldings(){const weights=coins.map(c=>c.reduce((a,b)=>a+b,0));weights.push(100-allocated());const names=[...classNames,'Cash'],colors=[...classColors,'#b9c4d2'];$('allocated').textContent='DKK '+fmt(num('wealth')*allocated()/100);let start=0;const stops=weights.map((v,i)=>{const a=start;start+=v;return colors[i]+' '+a+'% '+start+'%';});$('donut').style.background='conic-gradient('+stops.join(',')+')';$('allocation-legend').replaceChildren();$('holdings-body').replaceChildren();weights.forEach((v,i)=>{const li=document.createElement('li');const name=document.createElement('span');const dot=document.createElement('i');dot.style.setProperty('--c',colors[i]);name.append(dot,names[i]);li.append(name,document.createTextNode(v+'%'));$('allocation-legend').append(li);if(v||i===5){const row=$('holdings-body').insertRow();row.insertCell().textContent=names[i]+(i===5?'':' · class proxy')+' · DKK '+fmt(num('wealth')*v/100);row.insertCell().textContent=v+'%';}});}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.result-view').forEach(x=>x.hidden=x.id!==b.dataset.view);});document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x===b));});$('outlook-horizon').oninput=()=>{$('outlook-year').textContent=num('outlook-horizon')+' years';};updateSliders();
 
+/* =====================================================
+   PLAY · DYNAMIC BOARD EXPANSION
+===================================================== */
+
+/* =====================================================
+   PLAY · RESTORE ORIGINAL BOARD SIZE
+===================================================== */
+
+function resetBoardRows(){
+
+  document.querySelectorAll('#play .board-col')
+    .forEach(column => {
+
+      const col = Number(column.dataset.col);
+
+      const cells = Array.from(
+        column.querySelectorAll('.slot-cell')
+      );
+
+
+      // REMOVE ADDITIONAL TOP ROWS
+
+      const excess = Math.max(0, cells.length - 4);
+
+      cells.slice(0, excess)
+        .forEach(cell => cell.remove());
+
+
+      // RESTORE ORIGINAL SLOT INDEXES
+
+      column.querySelectorAll('[data-slot]')
+        .forEach((button, j) => {
+
+          button.dataset.slot = `${col}:${j}`;
+
+          button.classList.remove('filled');
+
+          button.textContent = '+';
+
+          button.setAttribute(
+            'aria-label',
+            `Column ${col + 1}, row ${j + 1}`
+          );
+
+        });
+
+    });
+
+}
+
+function syncBoardRows(){
+
+  const columns =
+    document.querySelectorAll('.board-col');
+
+  if(!columns.length) return;
+
+  const currentRows =
+    columns[0].querySelectorAll('[data-slot]').length;
+
+  const maxOccupied =
+    Math.max(0, ...coins.map(column => column.length));
+
+  const requiredRows =
+    Math.max(4, currentRows, maxOccupied + 1);
+
+  const rowsToAdd =
+    requiredRows - currentRows;
+
+  if(rowsToAdd <= 0) return;
+
+
+  columns.forEach(column => {
+
+    const col = Number(column.dataset.col);
+
+    for(let r = 0; r < rowsToAdd; r++){
+
+      const firstCell =
+        column.querySelector('.slot-cell');
+
+      const newCell =
+        firstCell.cloneNode(true);
+
+      const button =
+        newCell.querySelector('[data-slot]');
+
+      button.classList.remove('filled');
+
+      button.textContent = '+';
+
+      firstCell.before(newCell);
+
+    }
+
+
+    // REINDEX VISUAL SLOTS
+
+    column.querySelectorAll('[data-slot]')
+      .forEach((button, j) => {
+
+        button.dataset.slot = `${col}:${j}`;
+
+        button.setAttribute(
+          'aria-label',
+          `Column ${col + 1}, row ${j + 1}`
+        );
+
+      });
+
+  });
+
+}
+
+
 function paintBoard(){
 
+  // EXPAND BOARD IF REQUIRED
+
+  syncBoardRows();
+
+  const rowCount =
+    document.querySelector('.board-col')
+      .querySelectorAll('[data-slot]').length;
+
+
   const w = num('wealth');
+
+  const remaining = 100 - allocated();
+
+
+  // STARTING ASSUMPTIONS
 
   $('play-assumptions').textContent =
     'DKK ' + fmt(w) +
     ' · ' + num('years') + ' years';
 
+
+  // AVAILABLE CAPITAL
+
   $('available').textContent =
     unit === 'DKK'
-      ? 'DKK ' + fmt(w * (100 - allocated()) / 100)
-      : (100 - allocated()) + '%';
+      ? 'DKK ' + fmt(w * remaining / 100)
+      : remaining + '%';
 
   $('unit').textContent = unit;
 
@@ -7316,10 +8979,7 @@ function paintBoard(){
         d === denom
       );
 
-      b.textContent =
-        unit === 'DKK'
-          ? fmt(w * d / 100)
-          : d + '%';
+      b.textContent = formatCoinLabel(d);
 
     });
 
@@ -7332,7 +8992,11 @@ function paintBoard(){
       const [i,j] =
         b.dataset.slot.split(':').map(Number);
 
-      const coin = coins[i][3-j];
+      const coinIndex =
+        rowCount - 1 - j;
+
+      const coin =
+        coins[i][coinIndex];
 
       b.classList.toggle(
         'filled',
@@ -7342,14 +9006,12 @@ function paintBoard(){
       b.textContent =
         coin == null
           ? '+'
-          : unit === 'DKK'
-            ? fmt(w * coin.value / 100)
-            : coin.value + '%';
+          : formatCoinLabel(coin.value);
 
     });
 
 
-  // COLUMN ALLOCATION
+  // COLUMN WEIGHTS
 
   document.querySelectorAll('[data-col]')
     .forEach(b => {
@@ -7362,13 +9024,13 @@ function paintBoard(){
     });
 
 
-  // HISTORY CONTROLS
+  // UNDO / REDO STATE
 
   $('undo').disabled = !undoStack.length;
+
   $('redo').disabled = !redoStack.length;
 
 }
-
 
 /* =====================================================
    APP INITIALIZATION
@@ -7410,6 +9072,33 @@ document.getElementById("brand-home")
     }
 
   });
+
+/* =====================================================
+   PLAY · SELECTION CONTROLS
+===================================================== */
+
+$('selection-close').onclick =
+  closeInstrumentSelection;
+
+
+$('selection-return').onclick =
+  closeInstrumentSelection;
+
+
+$('selection-remove').onclick =
+  removeSelectedCoin;
+
+
+$('selection-search').oninput = () => {
+
+  stateInstrumentSelection.search =
+
+    $('selection-search').value;
+
+
+  renderSelectionAlternatives();
+
+};
 
 /* =====================================================
    INITIALIZE DATA SOURCES
