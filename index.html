@@ -10401,6 +10401,28 @@ if(id === "delivery") fillBasket();
   document.querySelectorAll('#app .screen').forEach(s=>s.hidden=s.id!==id);
   window.scrollTo(0,0);
 
+/* INITIALIZE PORTFOLIO HISTORY */
+
+if(id === "results"){
+
+  const historyView =
+    document.getElementById("history");
+
+  if(historyView && !historyView.hidden){
+
+    initCustomHistory().catch(err => {
+
+      console.error(
+        "SNAP · HISTORY INIT FAILED",
+        err
+      );
+
+    });
+
+  }
+
+}
+
 if(id === "preview"){
 
   renderWealthPlanPreview();
@@ -11460,10 +11482,15 @@ holdings.forEach(instrument => {
 /* =====================================================
    SNAP · RESULTS · VIEW SELECTOR
 ===================================================== */
+/* =====================================================
+   SNAP · RESULTS · VIEW SELECTOR
+===================================================== */
 
 function selectResultView(viewId){
 
-  document.querySelectorAll('[data-view]')
+  /* UPDATE ACTIVE BUTTON */
+
+  document.querySelectorAll('#results [data-view]')
     .forEach(button => {
 
       button.classList.toggle(
@@ -11474,7 +11501,9 @@ function selectResultView(viewId){
     });
 
 
-  document.querySelectorAll('.result-view')
+  /* DISPLAY SELECTED VIEW */
+
+  document.querySelectorAll('#results .result-view')
     .forEach(view => {
 
       view.hidden =
@@ -11482,10 +11511,37 @@ function selectResultView(viewId){
 
     });
 
+
+  /* INITIALIZE HISTORY */
+
+  if(viewId === "history"){
+
+    initCustomHistory().catch(err => {
+
+      console.error(
+        "SNAP · HISTORY INIT FAILED",
+        err
+      );
+
+    });
+
+  }
+
+
+  /* REFRESH HOLDINGS */
+
+  if(viewId === "holdings"){
+
+    paintHoldings();
+
+  }
+
 }
 
 
-document.querySelectorAll('[data-view]')
+/* BIND RESULT NAVIGATION */
+
+document.querySelectorAll('#results [data-view]')
   .forEach(button => {
 
     button.onclick = () => {
@@ -11498,6 +11554,10 @@ document.querySelectorAll('[data-view]')
 
   });
 
+
+/* =====================================================
+   SNAP · RESULTS · HISTORY PERIOD SELECTOR
+===================================================== */
 
 /* =====================================================
    SNAP · RESULTS · HISTORY PERIOD SELECTOR
