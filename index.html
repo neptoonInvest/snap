@@ -5669,18 +5669,15 @@ async function calculateCustomPortfolio(){
 
   /* TEMPORARY GUARD · EQUILIBRIUM INSTRUMENTS ONLY */
 
-  if(
-    !arrayHoldings.length ||
-    arrayHoldings.some(x => x.classNo === 100)
-  ){
+/* GUARD · EMPTY PORTFOLIO */
 
-    console.warn(
-      "Select Equilibrium instruments only"
-    );
+if(!arrayHoldings.length){
 
-    return null;
+  console.warn("Portfolio is empty");
 
-  }
+  return null;
+
+}
 
 
   /* STEP 1 · PORTFOLIO METRICS */
