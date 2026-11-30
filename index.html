@@ -1577,7 +1577,64 @@
 }
 
 
+/* =====================================================
+   PLAY · NEPTOON RISK SCORE
+===================================================== */
 
+.play-risk-indicator{
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  margin-top:16px;
+  padding-top:12px;
+
+  border-top:1px solid #E8EDF3;
+
+  font-size:11px;
+  font-weight:400;
+  color:#8296B1;
+
+}
+
+#play-risk-dots{
+
+  display:flex;
+  align-items:center;
+  gap:5px;
+
+  margin-left:auto;
+
+}
+
+.play-risk-dot{
+
+  width:9px;
+  height:9px;
+
+  border-radius:50%;
+
+  background:#E8EDF3;
+
+}
+
+.play-risk-dot.active{
+
+  background:#B86B68;
+
+}
+
+#play-risk-score{
+
+  font-size:11px;
+  font-weight:400;
+  color:#52667D;
+
+  min-width:28px;
+  text-align:right;
+
+}
 
 
 
@@ -2281,9 +2338,15 @@
 
     </div>
 
-    <small class="design-label">
-      Scenario calculator not connected.
-    </small>
+<div class="play-risk-indicator">
+
+  <span>NEPTOON RISK SCORE</span>
+
+  <div id="play-risk-dots"></div>
+
+  <output id="play-risk-score">—</output>
+
+</div>
 
   </article>
 
@@ -2965,8 +3028,8 @@ const DEFAULT_UNIVERSE = [
   {
     col: 3,
     key: "globalBonds",
-    label_en: "Global Bonds",
-    label_da: "Globale obl.",
+    label_en: "Bonds",
+    label_da: "Obli",
     classNos: [0,1,2,3,4],
     color: "#D6B66B"
   },
@@ -5899,6 +5962,46 @@ function renderInstrumentSelection(){
    PLAY · HORIZONTAL COIN SELECTOR
 ===================================================== */
 
+/* =====================================================
+   PLAY · RENDER RISK SCORE
+===================================================== */
+
+function renderPlayRisk(){
+
+  const score = Number(
+    CUSTOM_PORTFOLIO.objKeyFigures?.neptoonRiskScore
+  );
+
+  const valid =
+
+    allocated() > 0 &&
+
+    Number.isInteger(score) &&
+
+    score >= 1 &&
+
+    score <= 7;
+
+
+  $('play-risk-dots').innerHTML =
+
+    Array.from({length:7}, (_,i) =>
+
+      `<span class="play-risk-dot ${
+        valid && i < score ? 'active' : ''
+      }"></span>`
+
+    ).join("");
+
+
+  $('play-risk-score').textContent =
+
+    valid
+      ? `${score} / 7`
+      : "—";
+
+}
+
 function renderSelectionCoins(){
 
   const {col, coinIndex} =
@@ -6027,7 +6130,41 @@ function renderPlayHeaders(){
 
       labelEl.textContent = label;
 
-      header.append(iconEl, labelEl);
+      // MAJOR ASSET CLASS
+
+const majorEl =
+  document.createElement('small');
+
+majorEl.className = "board-major";
+
+if(config.classNos.includes(100)){
+
+  majorEl.textContent =
+    lang === "da" ? "Aktier" : "Equity";
+
+}else{
+
+  const eqInstrument =
+    stateGeneralEquilibriumData?.instruments.find(
+
+      x => config.classNos.includes(
+        Number(x.classNo)
+      )
+
+    );
+
+  majorEl.textContent =
+
+    lang === "da"
+
+      ? eqInstrument?.classMajorTop || ""
+
+      : eqInstrument?.class_major_top_eng || "";
+
+}
+
+
+header.append(iconEl, labelEl, majorEl);
 
 
       // COLUMN COLOR
@@ -9206,6 +9343,8 @@ async function updatePlayPortfolio(){
 
   const scenarios =
     await calculateCustomPortfolio();
+
+  renderPlayRisk();
 
   if(!scenarios) return;
 
