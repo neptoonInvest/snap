@@ -1938,6 +1938,503 @@
   padding-bottom:11px;
 }
 
+/* =====================================================
+   SNAP · PROVIDERS · COMPACT PDF INTRO
+===================================================== */
+
+#providers .progress{
+  margin-bottom:18px;
+}
+
+#providers .section-line{
+  margin-top:0;
+  margin-bottom:12px;
+}
+
+#providers .section-line b{
+  font-size:11px;
+  font-weight:400;
+}
+
+.provider-pdf-intro{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 0 14px;
+  margin-bottom:14px;
+  border-bottom:1px solid #D5DFEB;
+}
+
+.provider-pdf-intro svg{
+  flex-shrink:0;
+}
+
+.provider-pdf-copy{
+  flex:1;
+}
+
+.provider-pdf-title{
+  font-size:14px;
+  font-weight:400;
+  color:#52667D;
+}
+
+.provider-pdf-subtitle{
+  font-size:10px;
+  font-weight:400;
+  color:#8296B1;
+  margin-top:3px;
+}
+
+.provider-pdf-format{
+  font-size:10px;
+  color:#8296B1;
+  letter-spacing:1px;
+}
+
+/* =====================================================
+   SNAP · PDF DELIVERY & PREVIEW · COMPACT LAYOUT
+===================================================== */
+
+
+/* SCREEN SPACING */
+
+#delivery .progress{
+  margin-bottom:18px;
+}
+
+#delivery .summary{
+  margin-top:0;
+}
+
+#delivery .card{
+  box-shadow:none;
+}
+
+
+/* LIGHTER HEADINGS */
+
+#delivery h3,
+#preview h3{
+  font-size:13px;
+  font-weight:400;
+}
+
+#delivery .summary-heading b{
+  font-weight:400;
+}
+
+
+/* COMPACT BUTTONS */
+
+#delivery .primary,
+#delivery .outline,
+#preview .primary,
+#preview .outline{
+  height:30px;
+  min-height:30px;
+  padding:0 10px;
+  font-size:11px;
+  font-weight:400;
+  box-shadow:none;
+  border-radius:0;
+}
+
+
+/* SOFTER PRIMARY BUTTONS */
+
+#delivery .primary,
+#preview .primary{
+  background:#739BCD;
+  border-color:#739BCD;
+  color:#FFFFFF;
+}
+
+
+/* DISCRETE OUTLINE BUTTONS */
+
+#delivery .outline,
+#preview .outline{
+  background:#FFFFFF;
+  border-color:#CBD8E8;
+  color:#4E79BD;
+}
+
+
+/* SECONDARY FINISH BUTTON */
+
+#delivery .delivery-actions .primary{
+  background:#DCE5F0;
+  border-color:#DCE5F0;
+  color:#52667D;
+}
+
+
+/* DELIVERY ACTIONS */
+
+#delivery .delivery-actions{
+  gap:8px;
+  margin-top:12px;
+}
+
+
+/* PDF PREVIEW */
+
+#preview .pdf-preview-info h2{
+  font-size:20px;
+  font-weight:400;
+}
+
+#preview .pdf-preview-info .kicker{
+  font-weight:400;
+}
+
+
+/* =====================================================
+   SNAP · PROVIDERS · DISCRETE CHECKBOXES
+===================================================== */
+
+#providers input[type="checkbox"]{
+
+  appearance:none;
+  -webkit-appearance:none;
+
+  width:12px;
+  height:12px;
+
+  min-width:12px;
+  min-height:12px;
+
+  padding:0;
+  border:1px solid #CBD5E1;
+  border-radius:0;
+
+  background:transparent;
+
+  display:grid;
+  place-content:center;
+  flex-shrink:0;
+
+  box-shadow:none;
+  cursor:pointer;
+
+  transition:border-color .15s;
+
+}
+
+
+#providers input[type="checkbox"]:checked{
+
+  background:transparent;
+  border-color:#9BB3D0;
+
+}
+
+
+#providers input[type="checkbox"]::before{
+
+  content:"";
+
+  width:6px;
+  height:3px;
+
+  border-left:1.2px solid #4E79BD;
+  border-bottom:1.2px solid #4E79BD;
+
+  transform:translateY(-1px) rotate(-45deg);
+
+  opacity:0;
+
+}
+
+
+#providers input[type="checkbox"]:checked::before{
+
+  opacity:1;
+
+}
+
+
+#providers input[type="checkbox"]:focus-visible{
+
+  outline:2px solid #739BCD;
+  outline-offset:3px;
+
+}
+
+
+#providers input[type="checkbox"]:disabled{
+
+  opacity:.45;
+  cursor:default;
+
+}
+
+
+
+/* =====================================================
+   SNAP · WEALTH OBJECTIVE · CARD LAYOUT
+===================================================== */
+
+#objective .progress{
+  margin-bottom:18px;
+}
+
+
+/* OBJECTIVE CARDS */
+
+#objective .objective-card{
+  padding:16px;
+  margin-top:0;
+  margin-bottom:18px;
+  border:none;
+  box-shadow:none;
+}
+
+#objective .objective-body{
+  display:grid;
+  grid-template-columns:115px 1fr;
+  align-items:center;
+  min-height:156px;
+  gap:16px;
+}
+
+
+/* IDENTICAL BLUE ILLUSTRATIONS */
+
+#objective .objective-body .art{
+  width:100%;
+  height:140px;
+  min-height:0;
+  background:#E4ECF6;
+}
+
+
+/* LIGHTER TYPOGRAPHY */
+
+#objective .objective-body h2{
+  font-size:22px;
+  font-weight:400;
+  margin:6px 0 8px;
+}
+
+#objective .objective-body .kicker{
+  font-size:9px;
+  font-weight:400;
+  letter-spacing:1px;
+  color:#4E79BD;
+}
+
+#objective .objective-body p:not(.kicker){
+  font-size:12px;
+  line-height:1.5;
+  margin:0;
+}
+
+
+/* DISCRETE ACTION BUTTONS */
+
+#objective .objective-card .primary{
+  height:30px;
+  min-height:30px;
+
+  margin-top:16px;
+  padding:0 10px;
+
+  background:#E8EDF3;
+  border:1px solid #D5DFEB;
+  color:#4E79BD;
+
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:.6px;
+
+  border-radius:0;
+  box-shadow:none;
+}
+
+/* =====================================================
+   SNAP · WELCOME · LIGHT EDITORIAL DESIGN
+===================================================== */
+
+
+/* MARKET STRIP */
+
+#welcome .market-strip{
+  padding-top:10px;
+  padding-bottom:10px;
+}
+
+#welcome .market-strip > div{
+  font-size:8px;
+  font-weight:400;
+}
+
+#welcome .market-strip strong{
+  font-size:13px;
+  font-weight:400;
+}
+
+#welcome .market-label{
+  background:#DCE5F0;
+  color:#4E79BD;
+  font-size:8px;
+  font-weight:400;
+}
+
+
+/* WELCOME HERO */
+
+#welcome .welcome-hero .kicker{
+  color:#4E79BD;
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:1px;
+}
+
+#welcome .welcome-hero h1{
+  font-size:27px;
+  font-weight:400;
+  line-height:1.15;
+}
+
+#welcome .welcome-hero p:not(.kicker){
+  font-size:12px;
+  font-weight:400;
+  line-height:1.5;
+}
+
+
+/* WELCOME CARDS */
+
+#welcome .welcome-cards .card{
+  box-shadow:none;
+}
+
+#welcome .welcome-cards h2{
+  font-size:19px;
+  font-weight:400;
+}
+
+#welcome .welcome-cards p{
+  font-size:11px;
+  font-weight:400;
+  line-height:1.5;
+}
+
+
+/* DISCRETE ACTION BUTTONS */
+
+#welcome .welcome-cards .primary{
+  height:28px;
+  min-height:28px;
+
+  background:#E8EDF3;
+  border:1px solid #D5DFEB;
+  color:#4E79BD;
+
+  font-size:14px;
+  font-weight:400;
+
+  border-radius:0;
+  box-shadow:none;
+}
+
+
+/* QUICK LINKS */
+
+#welcome .quick-links b{
+  font-size:14px;
+  font-weight:400;
+}
+
+#welcome .quick-links small{
+  font-size:10px;
+  font-weight:400;
+  color:#8296B1;
+}
+
+
+
+
+/* =====================================================
+   SNAP · HEADER · SOUND & LANGUAGE
+===================================================== */
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+
+/* SOUND */
+
+#sound{
+  font-size:15px;
+  font-weight:400;
+  line-height:1;
+  padding:4px;
+}
+
+
+/* LANGUAGE */
+
+#language{
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  padding:4px 0;
+
+  background:transparent;
+  border:none;
+  box-shadow:none;
+}
+
+
+/* FLAGS */
+
+#language .language-flag{
+  display:block;
+
+  width:19px;
+  height:13px;
+
+  object-fit:cover;
+
+  border-radius:0;
+  opacity:.85;
+
+  transition:opacity .15s;
+}
+
+#language:hover .language-flag{
+  opacity:1;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2160,44 +2657,66 @@
 
   <!-- APPLICATION HEADER -->
 
-  <header class="app-header">
+<!-- APPLICATION HEADER -->
 
-    <button
-      type="button"
-      class="brand"
-      id="brand-home"
-      data-go="welcome"
-      aria-label="Return to home"
-    >
+<header class="app-header">
 
-      <svg class="mark" aria-hidden="true">
-        <use href="#logo"/>
-      </svg>
+  <button
+    type="button"
+    class="brand"
+    id="brand-home"
+    data-go="welcome"
+    aria-label="Return to home"
+  >
 
-      <div class="brand-text">
+    <svg class="mark" aria-hidden="true">
+      <use href="#logo"/>
+    </svg>
 
-        <strong>NEPTOON</strong>
+    <div class="brand-text">
 
-        <span>MY WEALTH</span>
+      <strong>NEPTOON</strong>
 
-      </div>
-
-    </button>
-
-
-    <div class="header-actions">
-
-      <button id="sound" aria-label="Toggle sound">
-        ♪
-      </button>
-
-      <button id="language">
-        EN / DA
-      </button>
+      <span>MY WEALTH</span>
 
     </div>
 
-  </header>
+  </button>
+
+
+  <div class="header-actions">
+
+    <button
+      type="button"
+      id="sound"
+      aria-label="Toggle sound"
+    >
+      ♪
+    </button>
+
+    <button
+      type="button"
+      id="language"
+      aria-label="Switch language"
+    >
+
+      <img
+        src="https://static.wixstatic.com/media/ebacf4_b5e2d57d4d14473eb663e6e44e9292de~mv2.png"
+        alt="English"
+        class="language-flag"
+      >
+
+      <img
+        src="https://static.wixstatic.com/media/ebacf4_b9f4191365ce4a0d8daef9d273c39c64~mv2.png"
+        alt="Dansk"
+        class="language-flag"
+      >
+
+    </button>
+
+  </div>
+
+</header>
 
 
 
@@ -3533,15 +4052,44 @@
     <i></i>
   </div>
 
-  <div class="center-hero">
 
-    <p class="kicker">INVESTMENT UNIVERSE</p>
+  <!-- PDF WEALTH PLAN INTRO -->
 
-    <h1>Choose your Wealth Plan.</h1>
+  <div class="provider-pdf-intro">
 
-    <div class="rule"></div>
+    <svg
+      width="28"
+      height="32"
+      viewBox="0 0 24 28"
+      fill="none"
+      stroke="#4E79BD"
+      stroke-width="1.2"
+      aria-hidden="true"
+    >
+      <path d="M3 1H15L21 7V27H3Z"/>
+      <path d="M15 1V7H21"/>
+      <path d="M7 12H17M7 16H17M7 20H14"/>
+    </svg>
 
-    <p>Select one or more plans to include.</p>
+    <div class="provider-pdf-copy">
+
+      <div
+        class="provider-pdf-title"
+        data-lang="providerPdfTitle"
+      >
+        Your Wealth Plan
+      </div>
+
+      <div
+        class="provider-pdf-subtitle"
+        data-lang="providerPdfSubtitle"
+      >
+        Personalized PDF report
+      </div>
+
+    </div>
+
+    <span class="provider-pdf-format">PDF</span>
 
   </div>
 
@@ -3605,13 +4153,182 @@
 
 
 
+<!-- =====================================================
+     04 · PDF DELIVERY
+===================================================== -->
 
-<!-- 04 · PDF delivery -->
-<section id="delivery" class="screen content" hidden><div class="step"><button data-go="providers">←</button><span>03 / 04</span></div><div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="delivery-hero"><div><p class="kicker">YOUR RESULTS</p><h1>Your plan summary.</h1><div class="rule"></div><p>Review your selected plans, preview the PDF, and then send it to your email.</p></div><svg><use href="#report"/></svg></div>
-<article class="card summary"><div class="summary-heading"><svg><use href="#layers"/></svg><div><h3>Selected plans</h3><small>Your wealth plan comparison</small></div><b id="basket-count"></b></div><div id="basket"></div></article>
-<article class="card delivery-card"><div class="preview-line"><span class="pdf-icon">PDF</span><div><h3>PDF preview</h3><small>See exactly what you will receive.</small></div><button class="outline" data-go="preview">Preview PDF</button></div><div class="email-area"><div class="report-cover"><small>NEPTOON<br>MY WEALTH</small><h2>Wealth Plan Summary</h2><svg viewBox="0 0 100 65" preserveAspectRatio="none"><path d="M0 48Q40 10 100 24V65H0Z" fill="#d6e3f6"/><path d="M0 55Q55 20 100 48V65H0Z" fill="#9bbbe5"/><path d="M0 60Q45 35 100 56V65H0Z" fill="#6f9bd4"/></svg></div><form id="email-form"><h3>✉ Send to your email</h3><p>Get the PDF summary of your selected plans.</p><input type="email" id="email" placeholder="Your email address" required autocomplete="email"><button class="primary" type="submit">Send PDF →</button><small id="email-status" role="status"></small></form></div></article><div class="delivery-actions"><button class="outline" data-go="providers">← Back</button><button class="primary" data-go="welcome">Finish →</button></div><footer>Powered by Neptoon Wealth</footer></section>
-<!-- Optional preview screen, deliberately not a generated PDF -->
+<section id="delivery" class="screen content" hidden>
 
+  <div class="step">
+
+    <button data-go="providers">←</button>
+
+    <span>03 / 04</span>
+
+  </div>
+
+
+  <div class="progress">
+
+    <i class="on"></i>
+    <i class="on"></i>
+    <i class="on"></i>
+    <i></i>
+
+  </div>
+
+
+  <!-- SELECTED PLANS -->
+
+  <article class="card summary">
+
+    <div class="summary-heading">
+
+      <svg>
+        <use href="#layers"/>
+      </svg>
+
+      <div>
+
+        <h3>Selected plans</h3>
+
+        <small>Your wealth plan comparison</small>
+
+      </div>
+
+      <b id="basket-count"></b>
+
+    </div>
+
+    <div id="basket"></div>
+
+  </article>
+
+
+  <!-- PDF DELIVERY -->
+
+  <article class="card delivery-card">
+
+    <!-- PDF PREVIEW -->
+
+    <div class="preview-line">
+
+      <span class="pdf-icon">PDF</span>
+
+      <div>
+
+        <h3>PDF preview</h3>
+
+        <small>See exactly what you will receive.</small>
+
+      </div>
+
+      <button class="outline" data-go="preview">
+
+        Preview PDF
+
+      </button>
+
+    </div>
+
+
+    <!-- EMAIL DELIVERY -->
+
+    <div class="email-area">
+
+      <!-- REPORT COVER -->
+
+      <div class="report-cover">
+
+        <small>
+          NEPTOON<br>MY WEALTH
+        </small>
+
+        <h2>Wealth Plan Summary</h2>
+
+        <svg
+          viewBox="0 0 100 65"
+          preserveAspectRatio="none"
+        >
+
+          <path
+            d="M0 48Q40 10 100 24V65H0Z"
+            fill="#d6e3f6"
+          />
+
+          <path
+            d="M0 55Q55 20 100 48V65H0Z"
+            fill="#9bbbe5"
+          />
+
+          <path
+            d="M0 60Q45 35 100 56V65H0Z"
+            fill="#6f9bd4"
+          />
+
+        </svg>
+
+      </div>
+
+
+      <!-- EMAIL FORM -->
+
+      <form id="email-form">
+
+        <h3>✉ Send to your email</h3>
+
+        <p>Get the PDF summary of your selected plans.</p>
+
+        <input
+          type="email"
+          id="email"
+          placeholder="Your email address"
+          required
+          autocomplete="email"
+        >
+
+        <button class="primary" type="submit">
+
+          Send PDF →
+
+        </button>
+
+        <small id="email-status" role="status"></small>
+
+      </form>
+
+    </div>
+
+  </article>
+
+
+  <!-- DELIVERY NAVIGATION -->
+
+  <div class="delivery-actions">
+
+    <button class="outline" data-go="providers">
+
+      ← Back
+
+    </button>
+
+    <button class="primary" data-go="welcome">
+
+      Finish →
+
+    </button>
+
+  </div>
+
+
+  <footer>Powered by Neptoon Wealth</footer>
+
+</section>
+
+
+<!-- =====================================================
+     WEALTH PLAN · PDF PREVIEW
+===================================================== -->
 
 <!-- =====================================================
      WEALTH PLAN · PDF PREVIEW
@@ -3623,27 +4340,6 @@
     <button data-go="delivery">← Back</button>
   </div>
 
-  <div class="delivery-hero">
-
-    <div>
-
-      <p class="kicker">YOUR PERSONAL REPORT</p>
-
-      <h1>Your PDF preview.</h1>
-
-      <div class="rule"></div>
-
-      <p>
-        A preview of your selected investment portfolios.
-      </p>
-
-    </div>
-
-    <svg>
-      <use href="#report"/>
-    </svg>
-
-  </div>
 
 
   <!-- Actual rendered PDF pages -->
