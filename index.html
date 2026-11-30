@@ -4408,31 +4408,38 @@ function bindProviderSelection(){
 
 function syncCustomPortfolioHoldings(){
 
-  if(stateDefaultEqInstruments.length !== 5) return;
+  const holdingsMap = new Map();
 
-  CUSTOM_PORTFOLIO.arrayHoldings =
+  coins.flat().forEach(coin => {
 
-    stateDefaultEqInstruments
+    const instrument = coin.instrument;
 
-      .map((instrument, col) => ({
+    const ticker = instrument.tickerExchange;
+
+    const weight = coin.value / 100;
+
+    if(holdingsMap.has(ticker)){
+
+      holdingsMap.get(ticker).weight += weight;
+
+    }else{
+
+      holdingsMap.set(ticker, {
 
         ...instrument,
 
-        weight:
-          coins[col].reduce((a,b) => a+b, 0) / 100
+        weight
 
-      }))
+      });
 
-      .filter(x => x.weight > 0);
+    }
+
+  });
+
+  CUSTOM_PORTFOLIO.arrayHoldings =
+    Array.from(holdingsMap.values());
 
 }
-
-
-
-
-
-
-
 
 
 
@@ -6368,15 +6375,24 @@ function createCoin(col, value){
 
   return {
 
-    value: value,
+    value,
 
     instrument: {
-      ...instrument
+
+      ...instrument,
+
+      instrumentName:
+        instrument.instrumentName ||
+        instrument.name
+
     }
 
   };
 
 }
+
+
+
 
 async function loadPortfolioDatabase(){
 
@@ -7211,8 +7227,66 @@ function rememberBoard(){undoStack.push(JSON.stringify(coins));redoStack=[];}
 
 
 
+document.querySelectorAll('[data-slot]')
+  .forEach(b => {
 
-let pendingTap;document.querySelectorAll('[data-slot]').forEach(b=>{b.onclick=()=>{const [i,j]=b.dataset.slot.split(':').map(Number);if(coins[i][3-j]!=null)return;if(coins[i].length>=4||allocated()>=100)return;rememberBoard();coins[i].push(Math.min(denom,100-allocated()));paintBoard();};b.ondblclick=()=>{const [i,j]=b.dataset.slot.split(':').map(Number);if(coins[i][3-j]==null)return;rememberBoard();coins[i].splice(3-j,1);paintBoard();};});
+    // DROP COIN
+
+    b.onclick = () => {
+
+      const [i,j] =
+        b.dataset.slot.split(':').map(Number);
+
+      if(coins[i][3-j] != null) return;
+
+      if(coins[i].length >= 4) return;
+
+      const remaining = 100 - allocated();
+
+      if(remaining <= 0) return;
+
+      const coin = createCoin(
+        i,
+        Math.min(denom, remaining)
+      );
+
+      if(!coin) return;
+
+      rememberBoard();
+
+      coins[i].push(coin);
+
+      paintBoard();
+
+    };
+
+
+    // REMOVE COIN
+
+    b.ondblclick = () => {
+
+      const [i,j] =
+        b.dataset.slot.split(':').map(Number);
+
+      if(coins[i][3-j] == null) return;
+
+      rememberBoard();
+
+      coins[i].splice(3-j,1);
+
+      paintBoard();
+
+    };
+
+  });
+
+
+
+
+
+
+
+
 $('undo').onclick=()=>{if(!undoStack.length)return;redoStack.push(JSON.stringify(coins));coins=JSON.parse(undoStack.pop());paintBoard();};$('redo').onclick=()=>{if(!redoStack.length)return;undoStack.push(JSON.stringify(coins));coins=JSON.parse(redoStack.pop());paintBoard();};$('reset').onclick=()=>{rememberBoard();coins=Array.from({length:5},()=>[]);paintBoard();};$('unit').onclick=()=>{unit=unit==='DKK'?'%':'DKK';paintBoard();};document.querySelectorAll('[data-denom]').forEach(b=>b.onclick=()=>{denom=+b.dataset.denom;paintBoard();});$('optimize').onclick=()=>alert('Production optimization will be connected later.');$('signup').onclick=()=>alert('Free account registration will be connected later.');
 function paintHoldings(){const weights=coins.map(c=>c.reduce((a,b)=>a+b,0));weights.push(100-allocated());const names=[...classNames,'Cash'],colors=[...classColors,'#b9c4d2'];$('allocated').textContent='DKK '+fmt(num('wealth')*allocated()/100);let start=0;const stops=weights.map((v,i)=>{const a=start;start+=v;return colors[i]+' '+a+'% '+start+'%';});$('donut').style.background='conic-gradient('+stops.join(',')+')';$('allocation-legend').replaceChildren();$('holdings-body').replaceChildren();weights.forEach((v,i)=>{const li=document.createElement('li');const name=document.createElement('span');const dot=document.createElement('i');dot.style.setProperty('--c',colors[i]);name.append(dot,names[i]);li.append(name,document.createTextNode(v+'%'));$('allocation-legend').append(li);if(v||i===5){const row=$('holdings-body').insertRow();row.insertCell().textContent=names[i]+(i===5?'':' · class proxy')+' · DKK '+fmt(num('wealth')*v/100);row.insertCell().textContent=v+'%';}});}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.result-view').forEach(x=>x.hidden=x.id!==b.dataset.view);});document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x===b));});$('outlook-horizon').oninput=()=>{$('outlook-year').textContent=num('outlook-horizon')+' years';};updateSliders();
