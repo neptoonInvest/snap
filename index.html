@@ -2769,7 +2769,65 @@
 
 
 
+/* =====================================================
+   SNAP · WELCOME · PWA INSTALLATION BUTTON
+===================================================== */
 
+#welcome .hero-install{
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+
+  margin-top:14px;
+  padding:7px 12px;
+
+  min-height:30px;
+
+  background:transparent;
+  color:#4E79BD;
+
+  border:1px solid #B9C9DE;
+  border-radius:0;
+
+  font-size:11px;
+  font-weight:400;
+  letter-spacing:.3px;
+
+  box-shadow:none;
+  cursor:pointer;
+
+  transition:background .15s ease;
+
+}
+
+
+#welcome .hero-install svg{
+
+  width:14px;
+  height:14px;
+
+  flex-shrink:0;
+
+}
+
+
+#welcome .hero-install:hover{
+
+  background:#DCE4EE;
+  border-color:#4E79BD;
+
+}
+
+
+/* HIDE WHEN INSTALLED */
+
+#welcome .hero-install[hidden]{
+
+  display:none !important;
+
+}
 
 
 
@@ -2778,7 +2836,187 @@
 
 
 </style>
-</head><body>
+<!-- =====================================================
+     NEPTOON SNAP · SEO
+===================================================== -->
+<!-- =====================================================
+     NEPTOON SNAP · SEO
+===================================================== -->
+
+<title>Neptoon SNAP – Wealth Plans, Savings &amp; Retirement</title>
+
+<meta
+  name="description"
+  content="Compare European bank Wealth Plans and investment strategies. Plan your savings, retirement and wealth drawdown with free financial models and personalized PDF Wealth Plans."
+>
+
+<meta name="robots" content="index, follow">
+
+<meta name="author" content="Neptoon Wealth">
+
+<link
+  rel="canonical"
+  href="https://snap.neptoonwealth.com/"
+>
+
+
+<!-- =====================================================
+     OPEN GRAPH · SOCIAL MEDIA
+===================================================== -->
+
+<meta property="og:type" content="website">
+
+<meta property="og:site_name" content="Neptoon Wealth">
+
+<meta
+  property="og:title"
+  content="Neptoon SNAP – Your Money. Your Decisions."
+>
+
+<meta
+  property="og:description"
+  content="Compare European bank investment strategies, build your own portfolio and plan your savings, retirement and future wealth."
+>
+
+<meta
+  property="og:url"
+  content="https://snap.neptoonwealth.com/"
+>
+
+<meta
+  property="og:image"
+  content="https://snap.neptoonwealth.com/icons/icon-512.png"
+>
+
+<meta property="og:locale" content="en_GB">
+
+<meta property="og:locale:alternate" content="da_DK">
+
+
+<!-- =====================================================
+     SOCIAL MEDIA · X
+===================================================== -->
+
+<meta name="twitter:card" content="summary">
+
+<meta
+  name="twitter:title"
+  content="Neptoon SNAP – Wealth Plans, Savings &amp; Retirement"
+>
+
+<meta
+  name="twitter:description"
+  content="Compare European bank Wealth Plans. Understand investment risk, costs and future wealth during savings and retirement."
+>
+
+<meta
+  name="twitter:image"
+  content="https://snap.neptoonwealth.com/icons/icon-512.png"
+>
+
+
+<!-- =====================================================
+     PWA · APPLICATION METADATA
+===================================================== -->
+
+<meta name="theme-color" content="#E8EDF3">
+
+<meta name="application-name" content="Neptoon SNAP">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-title" content="SNAP">
+
+<meta
+  name="apple-mobile-web-app-status-bar-style"
+  content="default"
+>
+
+<link rel="manifest" href="./manifest.webmanifest">
+
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+
+<!-- =====================================================
+     SNAP · STRUCTURED DATA · JSON-LD
+===================================================== -->
+
+
+<!-- =====================================================
+     SNAP · STRUCTURED DATA · JSON-LD
+===================================================== -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Neptoon SNAP",
+  "alternateName": "Neptoon My Wealth",
+  "url": "https://snap.neptoonwealth.com/",
+  "description": "A free European wealth planning application for comparing bank investment strategies, planning long-term savings, retirement and wealth decumulation, constructing investment portfolios and generating personalized PDF Wealth Plans.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web, iOS, Android, Windows, macOS",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": ["en", "da"],
+  "image": "https://snap.neptoonwealth.com/icons/icon-512.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Neptoon Wealth",
+    "url": "https://www.neptoonwealth.com/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "featureList": [
+    "European bank investment strategy comparison",
+    "Personalized PDF Wealth Plans",
+    "Long-term savings planning",
+    "Retirement planning",
+    "Wealth accumulation and decumulation",
+    "Monthly savings and withdrawals",
+    "Investment portfolio construction",
+    "Historical performance analysis",
+    "Expected investment returns",
+    "Investment risk and cost analysis",
+    "Future wealth scenarios",
+    "Live market data"
+  ]
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+
+
+
+
+
+<body>
+
+
+
+
+
 <!-- Shared vector artwork: editable, no external image dependencies -->
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="logo" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="3" fill="none"><circle cx="13" cy="13" r="9"/><circle cx="35" cy="13" r="9" fill="currentColor"/><circle cx="13" cy="35" r="9"/><circle cx="35" cy="35" r="9"/></g></symbol>
@@ -3049,7 +3287,63 @@
 <!-- 01 · Welcome -->
 <section id="welcome" class="screen" hidden>
 <div class="market-strip"><span class="market-label">● MARKET DATA</span><div>MSCI WORLD<strong id="quote-world">—</strong></div><div>S&amp;P 500<strong id="quote-sp">—</strong></div><div>STOXX 600<strong id="quote-europe">—</strong></div></div>
-<div class="welcome-hero"><div><p class="kicker gold">YOUR MONEY. YOUR DECISIONS.</p><h1>Turn market moves into better decisions.</h1><p>Build, test and compare investment portfolios with professional financial models.</p></div><svg class="hero-art"><use href="#coins"/></svg></div>
+
+
+
+<div class="welcome-hero">
+
+  <div>
+
+    <p class="kicker">
+      YOUR MONEY. YOUR DECISIONS.
+    </p>
+
+    <h1>Turn market moves into better decisions.</h1>
+
+    <p>
+      Build, test and compare investment portfolios
+      with professional financial models.
+    </p>
+
+
+    <!-- SNAP · PWA INSTALLATION -->
+
+    <button
+      type="button"
+      class="hero-install"
+      onclick="installSnapApp()"
+      aria-label="Install Neptoon SNAP">
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        aria-hidden="true">
+
+        <path d="M12 3v12"/>
+        <path d="m7 10 5 5 5-5"/>
+        <path d="M5 16v5h14v-5"/>
+
+      </svg>
+
+      <span>Install SNAP</span>
+
+    </button>
+
+  </div>
+
+  <svg class="hero-art">
+    <use href="#coins"/>
+  </svg>
+
+</div>
+
+
+
+
+
+
 <div class="welcome-cards"><article class="card"><svg class="tile-art"><use href="#growth"/></svg><h2>Build my own</h2><p>Create, personalize and understand your own investment portfolio.</p><button class="primary" id="build">→</button></article><article class="card"><svg class="tile-art"><use href="#report"/></svg><h2>Get a Wealth Plan</h2><p>Receive professional Wealth Plans from selected providers.</p><button class="primary" data-go="objective">→</button></article></div>
 <div class="quick-links"><button data-placeholder><span>ϟ</span><b>Market ideas</b><small>Current themes</small></button><button data-placeholder><span>▥</span><b>Compare</b><small>Portfolios &amp; plans</small></button><button data-placeholder><svg><use href="#layers"/></svg><b>Discover</b><small>Assets &amp; insights</small></button></div>
 <footer>Powered by Neptoon Wealth</footer></section>
@@ -4800,6 +5094,151 @@
 
 <!-- JavaScript · App behaviour -->
 <script>
+
+/* =====================================================
+   SNAP · PWA INSTALLATION
+===================================================== */
+
+let deferredInstallPrompt = null;
+
+
+window.addEventListener("beforeinstallprompt", event => {
+
+  event.preventDefault();
+
+  deferredInstallPrompt = event;
+
+  console.log("SNAP · PWA INSTALL AVAILABLE");
+
+});
+
+
+window.addEventListener("appinstalled", () => {
+
+  deferredInstallPrompt = null;
+
+  document.querySelectorAll(".hero-install")
+    .forEach(el => el.hidden = true);
+
+  console.log("SNAP · PWA INSTALLED");
+
+});
+
+
+window.installSnapApp = async function(){
+
+  const isDA = lang === "da";
+
+
+  /* =====================================
+     NATIVE INSTALLATION
+  ===================================== */
+
+  if(deferredInstallPrompt){
+
+    await deferredInstallPrompt.prompt();
+
+    const result =
+      await deferredInstallPrompt.userChoice;
+
+    console.log(
+      "SNAP · PWA INSTALL RESULT",
+      result.outcome
+    );
+
+    deferredInstallPrompt = null;
+
+    return;
+
+  }
+
+
+  /* =====================================
+     APPLE INSTALLATION
+  ===================================== */
+
+  const isIOS =
+
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+
+    (
+      navigator.platform === "MacIntel" &&
+      navigator.maxTouchPoints > 1
+    );
+
+
+  if(isIOS){
+
+    alert(
+
+      isDA
+
+        ? "Tillad hentning af installationsprofilen. Åbn derefter Indstillinger → Profil hentet → Installer. Neptoon SNAP vises nu på din hjemmeskærm."
+
+        : "Allow the installation profile to download. Then open Settings → Profile Downloaded → Install. Neptoon SNAP will appear on your Home Screen."
+
+    );
+
+
+    window.location.href =
+      "./neptoon-snap_ios.mobileconfig";
+
+    return;
+
+  }
+
+
+  /* =====================================
+     BROWSER FALLBACK
+  ===================================== */
+
+  alert(
+
+    isDA
+
+      ? "Installér SNAP via browserens menu, hvis installation er tilgængelig."
+
+      : "Install SNAP from your browser menu if installation is available."
+
+  );
+
+};
+
+
+/* =====================================================
+   SNAP · HIDE INSTALL BUTTON IN STANDALONE MODE
+===================================================== */
+
+function updateInstallVisibility(){
+
+  const isStandalone =
+
+    window.matchMedia(
+      "(display-mode: standalone)"
+    ).matches ||
+
+    navigator.standalone === true;
+
+
+  if(isStandalone){
+
+    document.querySelectorAll(".hero-install")
+      .forEach(el => el.hidden = true);
+
+  }
+
+}
+
+document.addEventListener(
+  "DOMContentLoaded",
+  updateInstallVisibility
+);
+
+
+
+
+
+
 'use strict';
 // Navigation only. All page markup lives in index.html.
 
@@ -14566,7 +15005,129 @@ loadEquilibrium()
 ]);
 
 
+<script>
 
+/* =====================================================
+   NEPTOON SNAP · PWA SERVICE WORKER REGISTRATION
+===================================================== */
+
+if ("serviceWorker" in navigator) {
+
+  window.addEventListener("load", async () => {
+
+    try {
+
+      const reg = await navigator.serviceWorker.register("./sw.js", {
+        scope: "./",
+        updateViaCache: "none"
+      });
+
+      console.log(
+        "SNAP · PWA SERVICE WORKER READY",
+        reg.scope
+      );
+
+
+      /* =====================================
+         UPDATE CHECK
+      ===================================== */
+
+      let lastUpdateCheck = 0;
+
+      async function checkForUpdate(){
+
+        const now = Date.now();
+
+        // Avoid repeated checks within 60 seconds.
+
+        if(now - lastUpdateCheck < 60000) return;
+
+        lastUpdateCheck = now;
+
+        try {
+
+          await reg.update();
+
+          console.log(
+            "SNAP · PWA UPDATE CHECK OK"
+          );
+
+        } catch(err){
+
+          console.warn(
+            "SNAP · PWA UPDATE CHECK FAILED",
+            err
+          );
+
+        }
+
+      }
+
+
+      /* =====================================
+         INITIAL PAGE LOAD
+      ===================================== */
+
+      checkForUpdate();
+
+
+      /* =====================================
+         MOBILE PWA · RETURN TO APP
+      ===================================== */
+
+      document.addEventListener("visibilitychange", () => {
+
+        if(document.visibilityState === "visible"){
+
+          checkForUpdate();
+
+        }
+
+      });
+
+
+      /* =====================================
+         CONNECTION RESTORED
+      ===================================== */
+
+      window.addEventListener("online", () => {
+
+        lastUpdateCheck = 0;
+
+        checkForUpdate();
+
+      });
+
+
+      /* =====================================
+         NEW SERVICE WORKER ACTIVATED
+      ===================================== */
+
+      navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        () => {
+
+          console.log(
+            "SNAP · NEW SERVICE WORKER ACTIVE"
+          );
+
+        }
+      );
+
+    } catch(err){
+
+      console.error(
+        "SNAP · PWA SERVICE WORKER FAILED",
+        err
+      );
+
+    }
+
+  });
+
+}
+
+</script>
 
 </script>
 </body></html>
