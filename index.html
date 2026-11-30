@@ -1749,10 +1749,52 @@
 
 
 
+/* =====================================================
+   SNAP · RESULTS · COMPACT LAYOUT
+===================================================== */
+
+#results{
+  padding-top:12px;
+}
+
+#results .result-tabs{
+  gap:6px;
+  margin-top:0;
+  margin-bottom:12px;
+}
+
+#results .result-tabs button{
+  height:28px;
+  min-height:28px;
+  padding:0 6px;
+  font-size:11px;
+  font-weight:400;
+  box-shadow:none;
+}
+
+#results .result-tabs button.active{
+  background:#4E79BD;
+  border-color:#4E79BD;
+}
+
+#history .chart-head h3{
+  font-size:14px;
+  font-weight:400;
+}
 
 
+#custom-history-chart{
+  display:block;
+  width:100%;
+  height:280px;
+  margin:12px 0 8px;
+  cursor:crosshair;
+  touch-action:pan-y;
+}
 
-
+#history .history-benchmark-name{
+  margin-bottom:0;
+}
 
 
 
@@ -7932,6 +7974,191 @@ header.append(iconEl, labelEl, majorEl);
 
 }
 
+/* =====================================================
+   SNAP · HISTORY · MAXIMUM DRAWDOWN
+===================================================== */
+
+function calcMaxDrawdown(rows){
+
+  let peak = 0;
+  let maxDrawdown = 0;
+
+  for(const row of rows){
+
+    const nav = Number(row.accPortIndex);
+
+    if(!Number.isFinite(nav) || nav <= 0) continue;
+
+    peak = Math.max(peak, nav);
+
+    const drawdown = nav / peak - 1;
+
+    maxDrawdown = Math.min(
+      maxDrawdown,
+      drawdown
+    );
+
+  }
+
+  return peak > 0 ? maxDrawdown : null;
+
+}
+
+/* =====================================================
+   SNAP · HISTORY · COMPARISON TABLE
+===================================================== */
+
+function renderCustomHistoryTable(){
+
+  const history =
+    CUSTOM_PORTFOLIO.arrayHistory || [];
+
+  if(history.length < 2) return;
+
+
+  /* PORTFOLIO STATISTICS */
+
+  const portStats =
+    getSummaryReturnStats(history);
+
+
+  /* BENCHMARK HISTORY */
+
+  const benchmarkHistory =
+    history.map(row => ({
+
+      ...row,
+
+      accPortIndex: row.accBenchIndex,
+
+      totalRet: row.benchRet,
+
+      missingWeight: row.benchMissingWeight
+
+    }));
+
+
+  /* BENCHMARK STATISTICS */
+
+  const benchStats =
+    getSummaryReturnStats(
+      benchmarkHistory
+    );
+
+
+  /* MAXIMUM DRAWDOWN */
+
+  const portDrawdown =
+    calcMaxDrawdown(history);
+
+  const benchDrawdown =
+    calcMaxDrawdown(benchmarkHistory);
+
+
+  /* RISK-FREE RATE */
+
+  const rf =
+    CUSTOM_PORTFOLIO.objKeyFigures?.riskFreeRate;
+
+
+  /* HISTORICAL SHARPE RATIO */
+
+  const calcSharpe = stats =>
+
+    isFiniteNumber(stats.cagr) &&
+    isFiniteNumber(stats.risk) &&
+    isFiniteNumber(rf) &&
+    stats.risk > 0
+
+      ? (stats.cagr - rf) / stats.risk
+
+      : null;
+
+
+  const portSharpe =
+    calcSharpe(portStats);
+
+  const benchSharpe =
+    calcSharpe(benchStats);
+
+
+  /* FORMATTERS */
+
+  const pct = value =>
+
+    isFiniteNumber(value)
+
+      ? (Number(value) * 100).toFixed(2) + "%"
+
+      : "—";
+
+
+  const ratio = value =>
+
+    isFiniteNumber(value)
+
+      ? Number(value).toFixed(2)
+
+      : "—";
+
+
+  /* TABLE OUTPUT */
+
+  const outputs = {
+
+    "hist-port-return":
+      pct(portStats.returnMax),
+
+    "hist-bench-return":
+      pct(benchStats.returnMax),
+
+
+    "hist-port-cagr":
+      pct(portStats.cagr),
+
+    "hist-bench-cagr":
+      pct(benchStats.cagr),
+
+
+    "hist-port-risk":
+      pct(portStats.risk),
+
+    "hist-bench-risk":
+      pct(benchStats.risk),
+
+
+    "hist-port-drawdown":
+      pct(portDrawdown),
+
+    "hist-bench-drawdown":
+      pct(benchDrawdown),
+
+
+    "hist-port-sharpe":
+      ratio(portSharpe),
+
+    "hist-bench-sharpe":
+      ratio(benchSharpe)
+
+  };
+
+
+  Object.entries(outputs).forEach(([id,value]) => {
+
+    const el =
+      document.getElementById(id);
+
+    if(el) el.textContent = value;
+
+  });
+
+
+  console.log(
+    "SNAP · HISTORY TABLE RENDERED",
+    outputs
+  );
+
+}
 
 /* =====================================================
    SNAP · UNIVERSE · BIND PREFERENCES
@@ -10481,6 +10708,86 @@ function renderMarketStrip(){
     el.classList.toggle("negative", value < 0);
 
   });
+
+}
+
+/* =====================================================
+   SNAP · HISTORY · MASTER INITIALIZATION
+===================================================== */
+
+async function initCustomHistory(){
+
+  /* SYNCHRONIZE HOLDINGS */
+
+  syncCustomPortfolioHoldings();
+
+  const holdings =
+    CUSTOM_PORTFOLIO.arrayHoldings;
+
+  if(!holdings.length) return;
+
+
+  /* SELECT BENCHMARK */
+
+  const benchmark =
+    getBenchmark();
+
+  if(!benchmark){
+
+    console.warn("SNAP · BENCHMARK UNAVAILABLE");
+
+    return;
+
+  }
+
+
+  /* CALCULATE PORTFOLIO HISTORY */
+
+  const arrayHistory =
+    await getCustomPortfolioHistory(holdings);
+
+  if(!arrayHistory || arrayHistory.length < 2){
+
+    console.warn("SNAP · HISTORY UNAVAILABLE");
+
+    return;
+
+  }
+
+
+  /* UPDATE CANONICAL PORTFOLIO */
+
+  CUSTOM_PORTFOLIO.arrayHistory =
+    arrayHistory;
+
+  CUSTOM_PORTFOLIO.arrayBenchHoldings =
+    benchmark.arrayBenchHoldings;
+
+  CUSTOM_PORTFOLIO.objHistStatistics =
+    getSummaryReturnStats(arrayHistory);
+
+  CUSTOM_PORTFOLIO.arrayBuckets =
+    getReturnBuckets(arrayHistory);
+
+
+  /* RENDER HISTORY CANVAS */
+
+  renderCustomHistoryChart();
+
+
+  /* RENDER COMPARISON TABLE */
+
+  renderCustomHistoryTable();
+
+
+  console.log(
+    "SNAP · HISTORY INITIALIZED",
+    {
+      observations: arrayHistory.length,
+      benchmark: benchmark.benchmarkName,
+      statistics: CUSTOM_PORTFOLIO.objHistStatistics
+    }
+  );
 
 }
 
