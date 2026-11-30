@@ -1852,82 +1852,87 @@
   </div>
 
 
-  <!-- ASSET CLASS PREFERENCES -->
+<!-- ASSET CLASS PREFERENCES -->
 
-  <article class="card build-card">
+<article class="card build-card">
 
-    <h3>Your 5 asset classes</h3>
+  <h3>Your 5 asset classes</h3>
 
-    <small>
-      Five building blocks for your personal portfolio.
-    </small>
-
-
-    <!-- GLOBAL -->
-
-    <div class="class-row" style="--c:#4E79BD">
-
-      <span class="class-icon">◎</span>
-
-      <select disabled aria-label="Global asset class">
-        <option>Global</option>
-      </select>
-
-    </div>
+  <small>
+    Five building blocks for your personal portfolio.
+  </small>
 
 
-    <!-- REGIONAL -->
+  <!-- SLOT 1 -->
 
-    <div class="class-row" style="--c:#739BCD">
+  <div class="class-row" style="--c:#4E79BD">
 
-      <span class="class-icon">♧</span>
+    <span class="class-icon">◎</span>
 
-      <select disabled aria-label="Regional asset class">
-        <option>Regional</option>
-      </select>
+    <select
+      data-universe-slot="0"
+      aria-label="Asset class 1">
+    </select>
 
-    </div>
-
-
-    <!-- BONDS -->
-
-    <div class="class-row" style="--c:#8296B1">
-
-      <span class="class-icon">▤</span>
-
-      <select disabled aria-label="Bonds asset class">
-        <option>Bonds</option>
-      </select>
-
-    </div>
+  </div>
 
 
-    <!-- ALTERNATIVES -->
+  <!-- SLOT 2 -->
 
-    <div class="class-row" style="--c:#9BBBE5">
+  <div class="class-row" style="--c:#46A6A0">
 
-      <span class="class-icon">◇</span>
+    <span class="class-icon">◎</span>
 
-      <select disabled aria-label="Alternatives asset class">
-        <option>Alternatives</option>
-      </select>
+    <select
+      data-universe-slot="1"
+      aria-label="Asset class 2">
+    </select>
 
-    </div>
+  </div>
 
 
-    <!-- STOCKS -->
+  <!-- SLOT 3 -->
 
-    <div class="class-row" style="--c:#6288B8">
+  <div class="class-row" style="--c:#8296B1">
 
-      <span class="class-icon">▥</span>
+    <span class="class-icon">◎</span>
 
-      <select disabled aria-label="Stocks asset class">
-        <option>Stocks</option>
-      </select>
+    <select
+      data-universe-slot="2"
+      aria-label="Asset class 3">
+    </select>
 
-    </div>
+  </div>
 
-  </article>
+
+  <!-- SLOT 4 -->
+
+  <div class="class-row" style="--c:#D6B66B">
+
+    <span class="class-icon">▤</span>
+
+    <select
+      data-universe-slot="3"
+      aria-label="Asset class 4">
+    </select>
+
+  </div>
+
+
+  <!-- SLOT 5 -->
+
+  <div class="class-row" style="--c:#A080C5">
+
+    <span class="class-icon">▥</span>
+
+    <select
+      data-universe-slot="4"
+      aria-label="Asset class 5">
+    </select>
+
+  </div>
+
+</article>
 
 
   <!-- OPTIONAL FREE ACCOUNT -->
@@ -5681,6 +5686,59 @@ function closeInstrumentSelection(){
   $('overlaySelection').hidden = true;
 
   $('playAllocation').hidden = false;
+
+}
+
+
+/* =====================================================
+   SNAP · UNIVERSE · RENDER DROPDOWNS
+===================================================== */
+
+function renderUniversePreferences(){
+
+  document.querySelectorAll('[data-universe-slot]')
+    .forEach(select => {
+
+      const col =
+        Number(select.dataset.universeSlot);
+
+      const config =
+        ACTIVE_UNIVERSE[col];
+
+      if(!config) return;
+
+
+      select.replaceChildren();
+
+
+      UNIVERSE_CATEGORIES.forEach(category => {
+
+        const option =
+          document.createElement('option');
+
+        option.value =
+          category.key;
+
+        option.textContent =
+          lang === "da"
+            ? category.label_da
+            : category.label_en;
+
+        select.appendChild(option);
+
+      });
+
+
+      // CURRENT CATEGORY
+
+      select.value = config.key;
+
+
+      // TEMPORARY DEVELOPMENT UNLOCK
+
+      select.disabled = false;
+
+    });
 
 }
 
