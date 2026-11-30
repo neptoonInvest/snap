@@ -1552,7 +1552,29 @@
 
 }
 
+/* =====================================================
+   PLAY · DYNAMIC COLUMN HEADERS
+===================================================== */
 
+#play .board-head span:first-child{
+
+  font-size:15px !important;
+
+  font-weight:400 !important;
+
+}
+
+#play .board-head span:last-child{
+
+  font-size:13px !important;
+
+  font-weight:400 !important;
+
+  line-height:1.2 !important;
+
+  text-align:center;
+
+}
 
 
 
@@ -9102,6 +9124,33 @@ function configureProviders(){
 
 
 
+function createCoin(col, value){
+
+  const instrument =
+    getRandomCoinInstrument(col);
+
+  if(!instrument) return null;
+
+  return {
+
+    value,
+
+    instrument: {
+
+      ...instrument,
+
+      instrumentName:
+        instrument.instrumentName ||
+        instrument.name
+
+    }
+
+  };
+
+}
+
+
+
 
 
 
@@ -9450,7 +9499,7 @@ function syncBoardRows(){
 function paintBoard(){
 
   // EXPAND BOARD IF REQUIRED
-
+  renderPlayHeaders();
   syncBoardRows();
 
   const rowCount =
