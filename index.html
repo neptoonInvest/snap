@@ -1796,7 +1796,147 @@
   margin-bottom:0;
 }
 
+/* =====================================================
+   SNAP · RESULTS · OUTLOOK
+===================================================== */
 
+#outlook .outlook-panel{
+  padding:14px 12px;
+  border:none;
+  box-shadow:none;
+}
+
+#outlook .chart-head h3{
+  font-size:14px;
+  font-weight:400;
+}
+
+#outlook .chart-head b{
+  font-size:13px;
+  font-weight:400;
+}
+
+#outlook-year{
+  color:#4E79BD;
+}
+
+#outlook .outlook-range{
+  width:100%;
+  accent-color:#739BCD;
+  color-scheme:light;
+}
+
+
+/* EXPECTED WEALTH */
+
+.outlook-wealth-hero{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:6px;
+  padding:26px 0;
+  margin:8px 0 18px;
+  border-bottom:1px solid #E8EDF3;
+}
+
+.outlook-wealth-hero small{
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:1px;
+  color:#8296B1;
+}
+
+#outlook-net-wealth{
+  font-family:Georgia,serif;
+  font-size:32px;
+  font-weight:400;
+  line-height:1.2;
+  color:#4E79BD;
+}
+
+.outlook-wealth-hero span{
+  font-size:10px;
+  color:#8296B1;
+}
+
+
+/* COST COMPARISON */
+
+.outlook-cost-comparison .chart-head{
+  margin:12px 0 6px;
+}
+
+.outlook-cost-comparison .chart-head span{
+  font-size:12px;
+  font-weight:400;
+  color:#52667D;
+}
+
+.outlook-wealth-bar{
+  display:flex;
+  width:100%;
+  height:14px;
+  background:#E8EDF3;
+  overflow:hidden;
+}
+
+.outlook-wealth-bar i{
+  display:block;
+  height:100%;
+  flex-shrink:0;
+  transition:width .2s ease;
+}
+
+
+/* ACCUMULATED COST IMPACT */
+
+.outlook-cost-impact{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:16px 0 4px;
+}
+
+.outlook-cost-impact span{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  color:#52667D;
+}
+
+.outlook-cost-impact span i{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  background:#D6B66B;
+}
+
+#outlook-cost-value{
+  font-size:14px;
+  font-weight:400;
+  color:#A68B50;
+}
+
+
+/* PORTFOLIO CHARACTERISTICS */
+
+#outlook .outlook-table{
+  margin-top:14px;
+}
+
+#outlook .outlook-table th:last-child,
+#outlook .outlook-table td:last-child{
+  text-align:right;
+}
+
+#outlook .outlook-table td{
+  font-weight:400;
+  padding-top:11px;
+  padding-bottom:11px;
+}
 
 
 
@@ -3196,126 +3336,174 @@
   </div>
 
 
-  <!-- =================================================
-       OUTLOOK
-  ================================================== -->
+<!-- =================================================
+     OUTLOOK
+================================================== -->
 
-  <div id="outlook" class="result-view" hidden>
+<div id="outlook" class="result-view" hidden>
 
-    <article class="card result-panel">
+  <article class="card result-panel outlook-panel">
+
+    <!-- INVESTMENT HORIZON -->
+
+    <div class="chart-head">
+
+      <h3>Investment horizon</h3>
+
+      <b id="outlook-year">10 years</b>
+
+    </div>
+
+
+    <input
+      class="outlook-range"
+      id="outlook-horizon"
+      type="range"
+      min="1"
+      max="40"
+      value="10"
+      aria-label="Projection horizon"
+    >
+
+
+    <div class="range-ends">
+
+      <span>1 year</span>
+
+      <span>40 years</span>
+
+    </div>
+
+
+    <!-- EXPECTED NET WEALTH -->
+
+    <div class="outlook-wealth-hero">
+
+      <small>EXPECTED NET WEALTH</small>
+
+      <output id="outlook-net-wealth">—</output>
+
+      <span>After investment costs</span>
+
+    </div>
+
+
+    <!-- COST COMPARISON -->
+
+    <div class="outlook-cost-comparison">
+
+      <div class="chart-head">
+
+        <span>Gross wealth</span>
+
+        <b id="outlook-gross-value">—</b>
+
+      </div>
+
+      <div class="outlook-wealth-bar">
+
+        <i
+          id="outlook-gross-bar"
+          style="background:#4E79BD;width:100%"
+        ></i>
+
+      </div>
+
 
       <div class="chart-head">
 
-        <h3>Future wealth</h3>
+        <span>Net wealth</span>
 
-        <b id="outlook-year">10 years</b>
+        <b id="outlook-net-value">—</b>
+
+      </div>
+
+      <div class="outlook-wealth-bar">
+
+        <i
+          id="outlook-net-bar"
+          style="background:#4E79BD;width:0%"
+        ></i>
+
+        <i
+          id="outlook-cost-bar"
+          style="background:#D6B66B;width:0%"
+        ></i>
 
       </div>
 
 
-      <input
-        class="outlook-range"
-        id="outlook-horizon"
-        type="range"
-        min="0"
-        max="40"
-        value="10"
-        aria-label="Projection horizon"
-      >
+      <div class="outlook-cost-impact">
 
+        <span>
+          <i></i>
+          Accumulated cost impact
+        </span>
 
-      <div class="range-ends">
+        <b id="outlook-cost-value">—</b>
 
-        <span>0 years</span>
-
-        <span>40 years</span>
-
-      </div>
-
-
-      <p class="design-label">
-        Illustrative layout · production calculator pending.
-      </p>
-
-
-      <div class="chart-head">
-        <b>Gross wealth</b>
-        <span>—</span>
-      </div>
-
-      <div class="wealth-bar">
-        <i style="--c:#4e79bd;width:100%"></i>
-      </div>
-
-
-      <div class="chart-head">
-        <b>Net wealth</b>
-        <span>—</span>
-      </div>
-
-      <div class="wealth-bar">
-        <i style="--c:#46a6a0;width:83%"></i>
-      </div>
-
-
-      <div class="chart-head">
-        <b>Cost impact</b>
-        <span>—</span>
-      </div>
-
-      <div class="wealth-bar">
-        <i style="--c:#d6b66b;width:17%"></i>
-      </div>
-
-    </article>
-
-
-    <h3>Annualized metrics</h3>
-
-
-    <div class="annual-grid">
-
-      <div>
-        <small>Expected net return</small>
-        <b>—</b>
-      </div>
-
-      <div>
-        <small>Volatility</small>
-        <b>—</b>
-      </div>
-
-      <div>
-        <small>Sharpe ratio</small>
-        <b>—</b>
-      </div>
-
-      <div>
-        <small>Annual costs</small>
-        <b>—</b>
-      </div>
-
-      <div>
-        <small>Year 1 net return</small>
-        <b>—</b>
-      </div>
-
-      <div>
-        <small>Year 1 volatility</small>
-        <b>—</b>
       </div>
 
     </div>
 
-  </div>
+  </article>
 
 
-  <footer>Powered by Neptoon Wealth</footer>
+  <!-- =================================================
+       PORTFOLIO CHARACTERISTICS
+  ================================================== -->
+
+  <table class="result-table outlook-table">
+
+    <thead>
+
+      <tr>
+
+        <th>Portfolio characteristics</th>
+
+        <th>Annualized</th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>Expected gross return</td>
+        <td id="outlook-exp-gross">—</td>
+      </tr>
+
+      <tr>
+        <td>Expected net return</td>
+        <td id="outlook-exp-net">—</td>
+      </tr>
+
+      <tr>
+        <td>Annual costs</td>
+        <td id="outlook-costs">—</td>
+      </tr>
+
+      <tr>
+        <td>Volatility</td>
+        <td id="outlook-risk">—</td>
+      </tr>
+
+      <tr>
+        <td>Sharpe ratio</td>
+        <td id="outlook-sharpe">—</td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+
+<footer>Powered by Neptoon Wealth</footer>
 
 </section>
-
-
-
 
 
 
