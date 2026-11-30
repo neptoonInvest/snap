@@ -9550,11 +9550,221 @@ $('signup').onclick = () => {
 
 
 
+/* =====================================================
+   SNAP · RESULTS · HOLDINGS
+===================================================== */
+
+function paintHoldings(){
+
+  syncCustomPortfolioHoldings();
+
+
+  /* PORTFOLIO STATE */
+
+  const holdings =
+    CUSTOM_PORTFOLIO.arrayHoldings;
+
+  const wealth =
+    num('wealth');
+
+  const weights =
+    ACTIVE_UNIVERSE.map((config,col) =>
+      getColumnWeight(col)
+    );
+
+  const names =
+    ACTIVE_UNIVERSE.map(config =>
+
+      lang === "da"
+        ? config.label_da
+        : config.label_en
+
+    );
+
+  const colors =
+    getClassColors();
+
+
+  /* ALLOCATED CAPITAL */
+
+  $('allocated').textContent =
+    'DKK ' + fmt(wealth * allocated() / 100);
+
+
+  /* DONUT CHART */
+
+  let start = 0;
+
+  const stops = weights.map((weight,i) => {
+
+    const from = start;
+
+    start += weight;
+
+    return `${colors[i]} ${from}% ${start}%`;
+
+  });
+
+  $('donut').style.background =
+    'conic-gradient(' + stops.join(',') + ')';
+
+
+  /* RESET CONTAINERS */
+
+  $('allocation-legend').replaceChildren();
+
+  $('holdings-body').replaceChildren();
+
+
+  /* ALLOCATION LEGEND */
+
+  weights.forEach((weight,i) => {
+
+    if(weight <= 0) return;
+
+    const li =
+      document.createElement('li');
+
+    const name =
+      document.createElement('span');
+
+    const dot =
+      document.createElement('i');
+
+    dot.style.setProperty(
+      '--c',
+      colors[i]
+    );
+
+    name.append(dot, names[i]);
+
+    li.append(
+      name,
+      document.createTextNode(weight + '%')
+    );
+
+    $('allocation-legend').append(li);
+
+  });
+
+
+  /* ACTUAL PORTFOLIO HOLDINGS */
+
+  holdings.forEach(instrument => {
+
+    const row =
+      $('holdings-body').insertRow();
+
+    const name =
+      instrument.instrumentName ||
+      instrument.name ||
+      instrument.tickerExchange;
+
+    row.insertCell().textContent =
+      name;
+
+    row.insertCell().textContent =
+      Number(
+        (instrument.weight * 100).toFixed(2)
+      ) + '%';
+
+  });
+
+}
+
+
+/* =====================================================
+   SNAP · RESULTS · VIEW SELECTOR
+===================================================== */
+
+function selectResultView(viewId){
+
+  document.querySelectorAll('[data-view]')
+    .forEach(button => {
+
+      button.classList.toggle(
+        'active',
+        button.dataset.view === viewId
+      );
+
+    });
+
+
+  document.querySelectorAll('.result-view')
+    .forEach(view => {
+
+      view.hidden =
+        view.id !== viewId;
+
+    });
+
+}
+
+
+document.querySelectorAll('[data-view]')
+  .forEach(button => {
+
+    button.onclick = () => {
+
+      selectResultView(
+        button.dataset.view
+      );
+
+    };
+
+  });
+
+
+/* =====================================================
+   SNAP · RESULTS · HISTORY PERIOD SELECTOR
+===================================================== */
+
+document.querySelectorAll('[data-period]')
+  .forEach(button => {
+
+    button.onclick = () => {
+
+      document.querySelectorAll('[data-period]')
+        .forEach(x => {
+
+          x.classList.toggle(
+            'active',
+            x === button
+          );
+
+        });
+
+    };
+
+  });
+
+
+/* =====================================================
+   SNAP · RESULTS · OUTLOOK HORIZON
+===================================================== */
+
+$('outlook-horizon').oninput = () => {
+
+  $('outlook-year').textContent =
+    num('outlook-horizon') + ' years';
+
+};
+
+
+/* =====================================================
+   INITIALIZE SLIDERS
+===================================================== */
+
+updateSliders();
 
 
 
-function paintHoldings(){const weights=coins.map(c=>c.reduce((a,b)=>a+b,0));weights.push(100-allocated());const names=[...classNames,'Cash'],colors=[...classColors,'#b9c4d2'];$('allocated').textContent='DKK '+fmt(num('wealth')*allocated()/100);let start=0;const stops=weights.map((v,i)=>{const a=start;start+=v;return colors[i]+' '+a+'% '+start+'%';});$('donut').style.background='conic-gradient('+stops.join(',')+')';$('allocation-legend').replaceChildren();$('holdings-body').replaceChildren();weights.forEach((v,i)=>{const li=document.createElement('li');const name=document.createElement('span');const dot=document.createElement('i');dot.style.setProperty('--c',colors[i]);name.append(dot,names[i]);li.append(name,document.createTextNode(v+'%'));$('allocation-legend').append(li);if(v||i===5){const row=$('holdings-body').insertRow();row.insertCell().textContent=names[i]+(i===5?'':' · class proxy')+' · DKK '+fmt(num('wealth')*v/100);row.insertCell().textContent=v+'%';}});}
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.result-view').forEach(x=>x.hidden=x.id!==b.dataset.view);});document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x===b));});$('outlook-horizon').oninput=()=>{$('outlook-year').textContent=num('outlook-horizon')+' years';};updateSliders();
+
+
+
+
+
+
 
 /* =====================================================
    PLAY · DYNAMIC BOARD EXPANSION
