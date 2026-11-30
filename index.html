@@ -3817,37 +3817,89 @@ async function getCustomPortfolioHistory(holdings){
 
   /* PREPARE INSTRUMENT HISTORY LOOKUP */
 
-  const instruments = holdings.map(holding => {
 
-    const instrument =
-      INSTRUMENT_HISTORY_STATE.byTicker.get(
-        holding.tickerExchange
-      );
+/* PREPARE INSTRUMENT HISTORY LOOKUP */
 
-    const returnsByDate = new Map(
+const instruments = holdings.map(holding => {
 
-      (instrument?.arrayHistory || []).map(row => [
-
-        row.date,
-
-        row.totalRet
-
-      ])
-
+  const instrument =
+    INSTRUMENT_HISTORY_STATE.byTicker.get(
+      holding.tickerExchange
     );
 
-    return {
+  const history =
+    instrument?.arrayHistory || [];
 
-      tickerExchange: holding.tickerExchange,
 
-      weight: Number(holding.weight),
+  const navByDate = new Map(
 
-      returnsByDate
+    history.map(row => [
 
-    };
+      row.date,
 
-  });
+      row.accIndexTotal
 
+    ])
+
+  );
+
+
+  const returnsByDate = new Map();
+
+
+  /* DERIVE MONTHLY RETURNS FROM NAV */
+
+  for(let i = 1; i < benchmark.arrayHistory.length; i++){
+
+    const date =
+      benchmark.arrayHistory[i].date;
+
+    const prevDate =
+      benchmark.arrayHistory[i - 1].date;
+
+
+    const nav =
+      navByDate.get(date);
+
+    const prevNav =
+      navByDate.get(prevDate);
+
+
+    if(
+      !isFiniteNumber(nav) ||
+      !isFiniteNumber(prevNav) ||
+      Number(prevNav) <= 0 ||
+      Number(nav) < 0
+    ){
+
+      continue;
+
+    }
+
+
+    const assetRet =
+      Number(nav) / Number(prevNav) - 1;
+
+
+    returnsByDate.set(
+      date,
+      assetRet
+    );
+
+  }
+
+
+  return {
+
+    tickerExchange: holding.tickerExchange,
+
+    weight: Number(holding.weight),
+
+    returnsByDate
+
+  };
+
+});
 
   /* INITIALIZE PORTFOLIO NAV */
 
