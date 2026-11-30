@@ -3079,7 +3079,28 @@
 /* =====================================================
    SNAP · DEFAULT INVESTMENT UNIVERSE
 ===================================================== */
+/* =====================================================
+   SNAP · INSTRUMENT HISTORY · GLOBAL STATE
+===================================================== */
 
+const INSTRUMENT_HISTORY_URL =
+  "https://neptooninvest.github.io/neptoon-data/instrument_history_v1.json";
+
+const INSTRUMENT_HISTORY_STATE = {
+
+  loaded: false,
+
+  loading: false,
+
+  promise: null,
+
+  updatedAt: null,
+
+  all: [],
+
+  byTicker: new Map()
+
+};
 /* =====================================================
    DEFAULT INVESTMENT UNIVERSE
 ===================================================== */
@@ -3674,6 +3695,269 @@ function boxes(){
 let objective = 'build';
 
 let track = 0;
+
+/* =====================================================
+   SNAP · INSTRUMENT HISTORY · LOAD DATABASE
+===================================================== */
+
+async function loadInstrumentHistory(){
+
+  const state =
+    INSTRUMENT_HISTORY_STATE;
+
+  if(state.loaded) return state;
+
+  if(state.promise) return state.promise;
+
+  state.loading = true;
+
+  state.promise = (async () => {
+
+    const t0 = performance.now();
+
+    try {
+
+      const res = await fetch(
+        INSTRUMENT_HISTORY_URL
+      );
+
+      if(!res.ok){
+
+        throw new Error(`History HTTP ${res.status}`);
+
+      }
+
+      const data = await res.json();
+
+      if(!Array.isArray(data.instruments)){
+
+        throw new Error("Invalid instrument history JSON");
+
+      }
+
+      state.all = data.instruments;
+
+      state.updatedAt = data.updatedAt;
+
+      state.byTicker = new Map(
+
+        state.all.map(instrument => [
+
+          instrument.tickerExchange,
+
+          instrument
+
+        ])
+
+      );
+
+      state.loaded = true;
+
+
+      console.log(
+        "SNAP · INSTRUMENT HISTORY LOADED",
+        {
+          count: state.all.length,
+          indexed: state.byTicker.size,
+          updatedAt: state.updatedAt,
+          loadTime: Math.round(performance.now() - t0)
+        }
+      );
+
+      return state;
+
+    } catch(err){
+
+      console.error(
+        "INSTRUMENT HISTORY LOAD FAILED",
+        err
+      );
+
+      throw err;
+
+    } finally {
+
+      state.loading = false;
+
+      state.promise = null;
+
+    }
+
+  })();
+
+  return state.promise;
+
+}
+
+/* =====================================================
+   SNAP · CUSTOM PORTFOLIO · HISTORY & NAV BUILDER
+===================================================== */
+
+async function getCustomPortfolioHistory(holdings){
+
+  if(!holdings?.length) return [];
+
+
+  /* LOAD HISTORY DATABASE */
+
+  await loadInstrumentHistory();
+
+
+  /* GET BENCHMARK */
+
+  const benchmark =
+    getBenchmark();
+
+  if(!benchmark?.arrayHistory?.length){
+
+    return [];
+
+  }
+
+
+  /* PREPARE INSTRUMENT HISTORY LOOKUP */
+
+  const instruments = holdings.map(holding => {
+
+    const instrument =
+      INSTRUMENT_HISTORY_STATE.byTicker.get(
+        holding.tickerExchange
+      );
+
+    const returnsByDate = new Map(
+
+      (instrument?.arrayHistory || []).map(row => [
+
+        row.date,
+
+        row.totalRet
+
+      ])
+
+    );
+
+    return {
+
+      tickerExchange: holding.tickerExchange,
+
+      weight: Number(holding.weight),
+
+      returnsByDate
+
+    };
+
+  });
+
+
+  /* INITIALIZE PORTFOLIO NAV */
+
+  const arrayHistory = [];
+
+  let accPortIndex = 100;
+
+
+  /* LOOP CANONICAL MONTHLY DATES */
+
+  for(const benchRow of benchmark.arrayHistory){
+
+    const date =
+      benchRow.date;
+
+
+    /* BASE ROW · 31 DECEMBER 2014 */
+
+    if(date === "2014-12-31"){
+
+      arrayHistory.push({
+
+        date,
+
+        isBaseRow: true,
+
+        totalRet: 0,
+
+        benchRet: 0,
+
+        accPortIndex: 100,
+
+        accBenchIndex: 100,
+
+        missingWeight: 0,
+
+        benchMissingWeight: 0
+
+      });
+
+      continue;
+
+    }
+
+
+    /* CALCULATE WEIGHTED MONTHLY RETURN */
+
+    let totalRet = 0;
+
+    let missingWeight = 0;
+
+
+    for(const instrument of instruments){
+
+      const assetRet =
+        instrument.returnsByDate.get(date);
+
+
+      if(!isFiniteNumber(assetRet)){
+
+        missingWeight += instrument.weight;
+
+        continue;
+
+      }
+
+
+      totalRet +=
+
+        instrument.weight *
+
+        Number(assetRet);
+
+    }
+
+
+    /* COMPOUND PORTFOLIO NAV */
+
+    accPortIndex *= (1 + totalRet);
+
+
+    /* CANONICAL HISTORY ROW */
+
+    arrayHistory.push({
+
+      date,
+
+      isBaseRow: false,
+
+      totalRet,
+
+      benchRet: benchRow.benchRet,
+
+      accPortIndex,
+
+      accBenchIndex: benchRow.accBenchIndex,
+
+      missingWeight,
+
+      benchMissingWeight:
+        benchRow.benchMissingWeight
+
+    });
+
+  }
+
+
+  return arrayHistory;
+
+}
 
 
 /* =====================================================
