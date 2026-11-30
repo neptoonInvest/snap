@@ -6068,7 +6068,33 @@ function syncCustomPortfolioHoldings(){
 
 
 
+/* =====================================================
+   SNAP · BENCHMARK · WEIGHT SELECTION
+===================================================== */
 
+function benchmarkWeight(){
+
+  const equityWeight =
+    CUSTOM_PORTFOLIO.objKeyFigures?.equityWeight;
+
+  if(
+    equityWeight == null ||
+    !Number.isFinite(Number(equityWeight))
+  ){
+
+    return null;
+
+  }
+
+  return Math.max(
+    0,
+    Math.min(
+      100,
+      Math.round(Number(equityWeight) * 4) * 25
+    )
+  );
+
+}
 
 
 
