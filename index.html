@@ -5907,6 +5907,65 @@ function renderSelectionCoins(){
 }
 
 /* =====================================================
+   SNAP · UNIVERSE · BIND PREFERENCES
+===================================================== */
+
+function bindUniversePreferences(){
+
+  document.querySelectorAll('[data-universe-slot]')
+    .forEach(select => {
+
+      select.onchange = () => {
+
+        const col =
+          Number(select.dataset.universeSlot);
+
+        const category =
+          UNIVERSE_CATEGORIES.find(
+            c => c.key === select.value
+          );
+
+        if(!category) return;
+
+
+        // PROTECT EXISTING COINS
+
+        if(coins[col]?.length){
+
+          select.value = ACTIVE_UNIVERSE[col].key;
+
+          alert("Remove the coins in this column before changing its asset class.");
+
+          return;
+
+        }
+
+
+        // UPDATE ACTIVE CATEGORY
+
+        ACTIVE_UNIVERSE[col] = {
+
+          ...ACTIVE_UNIVERSE[col],
+
+          ...category,
+
+          classNos: [...category.classNos]
+
+        };
+
+
+        console.log(
+          "ACTIVE UNIVERSE UPDATED",
+          ACTIVE_UNIVERSE[col]
+        );
+
+      };
+
+    });
+
+}
+
+/* =====================================================
    PLAY · INSTRUMENT ALTERNATIVES
 ===================================================== */
 
@@ -9451,6 +9510,7 @@ setTimeout(() => {
 updateSelection();
 bindWealthPlanEmail();
 bindProviderSelection();
+ bindUniversePreferences();
 
 $("pdf-preview-receive").onclick = () => {
 
