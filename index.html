@@ -2829,9 +2829,62 @@
 
 }
 
+.signup-row .signup-unlock{
+
+  color:#B89B50;
+  stroke:#B89B50;
+
+}
+
+/* =====================================================
+   SNAP · MOBILE PWA · TOUCH & VIEWPORT LOCK
+===================================================== */
+
+@media (max-width:768px){
+
+  html,
+  body{
+
+    overflow-x:hidden !important;
+
+    overscroll-behavior:none !important;
+
+    touch-action:pan-y pinch-zoom;
+
+  }
 
 
+  body{
 
+    -webkit-user-select:none;
+    user-select:none;
+
+    -webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;
+
+  }
+
+
+  /* PRESERVE TEXT INPUT INTERACTION */
+
+  input,
+  textarea{
+
+    -webkit-user-select:auto;
+    user-select:auto;
+
+  }
+
+
+  /* PRESERVE SLIDER INTERACTION */
+
+  input[type="range"]{
+
+    touch-action:pan-x;
+
+  }
+
+}
 
 
 
@@ -3464,44 +3517,51 @@
 </article>
 
 
-  <!-- OPTIONAL FREE ACCOUNT -->
+<!-- =================================================
+     ADVANCED UNIVERSE CUSTOMIZATION
+================================================== -->
 
-  <div class="signup-row">
+<div class="signup-row">
 
-    <svg class="signup-unlock"
-         viewBox="0 0 24 24"
-         fill="none"
-         stroke="currentColor"
-         stroke-width="1.5"
-         stroke-linecap="round"
-         stroke-linejoin="round"
-         aria-hidden="true">
+  <svg class="signup-unlock"
+       viewBox="0 0 24 24"
+       fill="none"
+       stroke="#B89B50"
+       stroke-width="1.5"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       aria-hidden="true">
 
-      <rect x="4" y="11" width="16" height="10" rx="0"/>
+    <path
+      d="M2 6l5 4 5-7 5 7 5-4-3 12H5L2 6z"
+      fill="#D4AF37"
+      fill-opacity=".15"/>
 
-      <path d="M8 11V7a4 4 0 0 1 8 0"/>
+    <path d="M5 21h14"/>
 
-      <path d="M12 15v3"/>
+  </svg>
 
-    </svg>
+  <div>
 
-    <div>
+    <b>Customize your universe</b>
 
-      <b>Unlock customization</b>
-
-      <small>
-        Create a free account to personalize your
-        investment universe.
-      </small>
-
-    </div>
-
-    <button class="outline" id="signup">
-      SIGN UP FREE
-    </button>
+    <small>
+      Personalize your investment universe
+      beyond the default asset classes.
+    </small>
 
   </div>
 
+  <button
+    type="button"
+    class="outline"
+    id="signup">
+
+    CUSTOMIZE
+
+  </button>
+
+</div>
 
   <!-- CONTINUE WITH SELECTED UNIVERSE -->
 
@@ -4243,18 +4303,6 @@
 
 <section id="results" class="screen content" hidden>
 
-  <div class="center-hero build-hero">
-
-    <p class="kicker">MY PORTFOLIO</p>
-
-    <h1>Results and performance.</h1>
-
-    <div class="rule"></div>
-
-    <p>Historical development, key metrics and outlook.</p>
-
-  </div>
-
 
   <!-- RESULT NAVIGATION -->
 
@@ -4423,54 +4471,69 @@
   </div>
 
 
-  <!-- =================================================
-       HOLDINGS
-  ================================================== -->
+<!-- =================================================
+     HOLDINGS
+================================================== -->
 
-  <div id="holdings" class="result-view" hidden>
+<div id="holdings" class="result-view" hidden>
 
-    <article class="card result-panel">
+  <article class="card result-panel">
 
-      <div class="allocation">
+    <div class="allocation">
 
-        <div>
+      <div>
 
-          <small>Allocated</small>
+        <small>Allocated</small>
 
-          <b id="allocated"></b>
-
-        </div>
-
-        <div class="donut" id="donut">
-
-          <span>Allocation</span>
-
-        </div>
-
-        <ul id="allocation-legend"></ul>
+        <b id="allocated"></b>
 
       </div>
 
+      <div class="donut" id="donut">
 
-      <table class="result-table">
+        <span>Allocation</span>
 
-        <thead>
+      </div>
 
-          <tr>
-            <th>Instrument</th>
-            <th>Weight</th>
-          </tr>
+      <ul id="allocation-legend"></ul>
 
-        </thead>
+    </div>
 
-        <tbody id="holdings-body"></tbody>
+UNLOCK CUS
+    <table class="result-table">
 
-      </table>
+      <thead>
 
-    </article>
+        <tr>
 
-  </div>
+          <th>Instrument</th>
 
+          <th>
+
+            <button
+              type="button"
+              class="holdings-weight-toggle"
+              onclick="toggleHoldingsDisplay()">
+
+              <span id="holdings-weight-label">Weight</span>
+
+              <span aria-hidden="true">⇄</span>
+
+            </button>
+
+          </th>
+
+        </tr>
+
+      </thead>
+
+      <tbody id="holdings-body"></tbody>
+
+    </table>
+
+  </article>
+
+</div> 
 
 <!-- =================================================
      OUTLOOK
@@ -5651,6 +5714,7 @@ const UNIVERSE_CATEGORIES = [
 
 ];
 
+let holdingsDisplayMode = "weight";
 
 /* =====================================================
    SNAP · BENCHMARK · MODEL REFERENCES
@@ -10587,7 +10651,19 @@ function rhoAllBonds(riskFreeShare) {
 // TOTAL PORTFOLIO RISK
 // ============================================================
 
+function toggleHoldingsDisplay(){
 
+  holdingsDisplayMode =
+
+    holdingsDisplayMode === "weight"
+
+      ? "amount"
+
+      : "weight";
+
+  paintHoldings();
+
+}
 
 
 function sumWeights(rows = []) {
@@ -13277,7 +13353,193 @@ function configureProviders(){
 }
 
 
+/* =====================================================
+   SNAP · RESULTS · RENDER CUSTOM OUTLOOK
+===================================================== */
 
+function renderCustomOutlook(){
+
+  const metrics = CUSTOM_PORTFOLIO.objKeyFigures;
+
+  if(!metrics || !Number.isFinite(metrics.expRetNet)) return;
+
+  const inputs = getInputsUser();
+
+  const horizon = Number(
+    document.getElementById("outlook-horizon").value
+  );
+
+  const months = horizon * 12;
+
+
+  /* =====================================
+     WEALTH CALCULATION
+  ===================================== */
+
+  function futureWealth(annualReturn){
+
+    const r =
+      Math.pow(1 + annualReturn, 1/12) - 1;
+
+    const growth =
+      Math.pow(1 + r, months);
+
+    const initialWealth =
+      inputs.W0 * growth;
+
+    const savingsWealth =
+
+      Math.abs(r) < 1e-10
+
+        ? inputs.savingsMonthly * months
+
+        : inputs.savingsMonthly * (growth - 1) / r;
+
+    return initialWealth + savingsWealth;
+
+  }
+
+
+  const grossWealth =
+    futureWealth(metrics.expRetGross);
+
+  const netWealth =
+    futureWealth(metrics.expRetNet);
+
+  const costImpact =
+    grossWealth - netWealth;
+
+
+  /* =====================================
+     FORMATTERS
+  ===================================== */
+
+  const locale =
+    lang === "da" ? "da-DK" : "en-GB";
+
+  const money = value =>
+    Math.round(value).toLocaleString(locale);
+
+  const pct = value =>
+    (value * 100).toFixed(2) + "%";
+
+  const set = (id, value) => {
+
+    const el = document.getElementById(id);
+
+    if(el) el.textContent = value;
+
+  };
+
+
+  /* =====================================
+     WEALTH OUTPUT
+  ===================================== */
+
+  set(
+    "outlook-year",
+    horizon + (lang === "da" ? " år" : " years")
+  );
+
+  set(
+    "outlook-net-wealth",
+    money(netWealth)
+  );
+
+  set(
+    "outlook-gross-value",
+    money(grossWealth)
+  );
+
+  set(
+    "outlook-net-value",
+    money(netWealth)
+  );
+
+  set(
+    "outlook-cost-value",
+    money(costImpact)
+  );
+
+
+  /* =====================================
+     PORTFOLIO CHARACTERISTICS
+  ===================================== */
+
+  set(
+    "outlook-exp-gross",
+    pct(metrics.expRetGross)
+  );
+
+  set(
+    "outlook-exp-net",
+    pct(metrics.expRetNet)
+  );
+
+  set(
+    "outlook-costs",
+    pct(metrics.costs)
+  );
+
+  set(
+    "outlook-risk",
+    pct(metrics.risk)
+  );
+
+  set(
+    "outlook-sharpe",
+    Number.isFinite(metrics.sharpeRatioNet)
+      ? metrics.sharpeRatioNet.toFixed(2)
+      : "—"
+  );
+
+
+  /* =====================================
+     WEALTH BARS
+  ===================================== */
+
+  const base =
+    Math.max(grossWealth, netWealth, 1);
+
+  const bar = (id, value) => {
+
+    const el = document.getElementById(id);
+
+    if(!el) return;
+
+    el.style.width =
+
+      Math.max(
+        0,
+        Math.min(100, value / base * 100)
+      ) + "%";
+
+  };
+
+  bar("outlook-gross-bar", grossWealth);
+
+  bar("outlook-net-bar", netWealth);
+
+  bar("outlook-cost-bar", costImpact);
+
+
+  /* =====================================
+     DEBUG
+  ===================================== */
+
+  console.log("SNAP · OUTLOOK CALCULATED", {
+
+    horizon,
+
+    grossWealth,
+
+    netWealth,
+
+    costImpact
+
+  });
+
+}
 
 function createCoin(col, value){
 
@@ -13531,10 +13793,25 @@ $('signup').onclick = () => {
 };
 
 
-
 /* =====================================================
    SNAP · RESULTS · HOLDINGS
 ===================================================== */
+
+let holdingsDisplayMode = "weight";
+
+
+function toggleHoldingsDisplay(){
+
+  holdingsDisplayMode =
+
+    holdingsDisplayMode === "weight"
+      ? "amount"
+      : "weight";
+
+  paintHoldings();
+
+}
+
 
 function paintHoldings(){
 
@@ -13548,6 +13825,9 @@ function paintHoldings(){
 
   const wealth =
     num('wealth');
+
+  const currency =
+    lang === "da" ? "DKK" : "EUR";
 
   const weights =
     ACTIVE_UNIVERSE.map((config,col) =>
@@ -13567,10 +13847,29 @@ function paintHoldings(){
     getClassColors();
 
 
+  /* HOLDINGS DISPLAY MODE */
+
+  const showAmount =
+    holdingsDisplayMode === "amount";
+
+  const weightLabel =
+    document.getElementById("holdings-weight-label");
+
+  if(weightLabel){
+
+    weightLabel.textContent =
+
+      showAmount
+        ? currency
+        : lang === "da" ? "Vægt" : "Weight";
+
+  }
+
+
   /* ALLOCATED CAPITAL */
 
   $('allocated').textContent =
-    'DKK ' + fmt(wealth * allocated() / 100);
+    currency + ' ' + fmt(wealth * allocated() / 100);
 
 
   /* DONUT CHART */
@@ -13632,74 +13931,80 @@ function paintHoldings(){
 
   /* ACTUAL PORTFOLIO HOLDINGS */
 
-/* ACTUAL PORTFOLIO HOLDINGS */
+  holdings.forEach(instrument => {
 
-holdings.forEach(instrument => {
-
-  const row =
-    $('holdings-body').insertRow();
+    const row =
+      $('holdings-body').insertRow();
 
 
-  /* INSTRUMENT NAME */
+    /* INSTRUMENT NAME */
 
-  const nameCell =
-    row.insertCell();
+    const nameCell =
+      row.insertCell();
 
-  const name =
-    document.createElement('div');
+    const name =
+      document.createElement('div');
 
-  name.className = "holding-name";
+    name.className = "holding-name";
 
-  name.textContent =
-    instrument.instrumentName ||
-    instrument.name ||
-    instrument.tickerExchange;
-
-
-  /* INSTRUMENT METADATA */
-
-  const meta =
-    document.createElement('div');
-
-  meta.className = "holding-meta";
-
-  meta.textContent = [
-
-    lang === "da"
-      ? instrument.classMajorTop
-      : instrument.class_major_top_eng,
-
-    instrument.isin,
-
-    instrument.ccy,
-
-    lang === "da"
-      ? instrument.sector
-      : instrument.sector_eng
-
-  ]
-    .filter(x =>
-      x != null &&
-      String(x).trim() !== ""
-    )
-    .join(" · ");
+    name.textContent =
+      instrument.instrumentName ||
+      instrument.name ||
+      instrument.tickerExchange;
 
 
-  nameCell.append(name, meta);
+    /* INSTRUMENT METADATA */
+
+    const meta =
+      document.createElement('div');
+
+    meta.className = "holding-meta";
+
+    meta.textContent = [
+
+      lang === "da"
+        ? instrument.classMajorTop
+        : instrument.class_major_top_eng,
+
+      instrument.isin,
+
+      instrument.ccy,
+
+      lang === "da"
+        ? instrument.sector
+        : instrument.sector_eng
+
+    ]
+      .filter(x =>
+        x != null &&
+        String(x).trim() !== ""
+      )
+      .join(" · ");
 
 
-  /* PORTFOLIO WEIGHT */
+    nameCell.append(name, meta);
 
-  row.insertCell().textContent =
-    Number(
-      (instrument.weight * 100).toFixed(2)
-    ) + '%';
 
-});
+    /* PORTFOLIO WEIGHT / AMOUNT */
+
+    const valueCell =
+      row.insertCell();
+
+    valueCell.className = "holding-value";
+
+    valueCell.textContent =
+
+      showAmount
+
+        ? fmt(wealth * instrument.weight)
+
+        : Number(
+            (instrument.weight * 100).toFixed(2)
+          ) + '%';
+
+  });
 
 }
-
-
 /* =====================================================
    SNAP · RESULTS · VIEW SELECTOR
 ===================================================== */
@@ -13722,7 +14027,7 @@ function selectResultView(viewId){
     });
 
 
-  /* DISPLAY SELECTED VIEW */
+   /* DISPLAY SELECTED VIEW */
 
   document.querySelectorAll('#results .result-view')
     .forEach(view => {
@@ -13757,8 +14062,16 @@ function selectResultView(viewId){
 
   }
 
-}
 
+  /* REFRESH OUTLOOK */
+
+  if(viewId === "outlook"){
+
+    renderCustomOutlook();
+
+  }
+
+}
 
 /* BIND RESULT NAVIGATION */
 
@@ -15005,6 +15318,7 @@ loadEquilibrium()
 ]);
 
 </script>
+
 <script>
 
 /* =====================================================
