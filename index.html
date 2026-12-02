@@ -13737,26 +13737,44 @@ function getInputsUser(){
 
 async function calculateCustomPortfolio(){
 
-  syncCustomPortfolioHoldings();
+  /* STEP 0 · RESOLVE ACTIVE PLAY PORTFOLIO */
+
+  const portfolio = proPlanActive
+
+    ? PRO_PLAY_PORTFOLIO
+
+    : CUSTOM_PLAY_PORTFOLIO;
+
+
+  if(proPlanActive){
+
+    syncProPortfolioHoldings();
+
+  }else{
+
+    syncCustomPortfolioHoldings();
+
+  }
+
 
   const arrayHoldings =
-    CUSTOM_PORTFOLIO.arrayHoldings;
+    portfolio.arrayHoldings;
 
   const userInputs =
     getInputsUser();
 
 
-  /* TEMPORARY GUARD · EQUILIBRIUM INSTRUMENTS ONLY */
+  /* GUARD · EMPTY PORTFOLIO */
 
-/* GUARD · EMPTY PORTFOLIO */
+  if(!arrayHoldings.length){
 
-if(!arrayHoldings.length){
+    portfolio.objKeyFigures = null;
 
-  console.warn("Portfolio is empty");
+    console.warn("Portfolio is empty");
 
-  return null;
+    return null;
 
-}
+  }
 
 
   /* STEP 1 · PORTFOLIO METRICS */
@@ -13764,6 +13782,8 @@ if(!arrayHoldings.length){
   const metrics = await getMetrics(arrayHoldings);
 
   if(!metrics || metrics.ok === false){
+
+    portfolio.objKeyFigures = null;
 
     console.error("METRICS FAILED", metrics);
 
@@ -13787,6 +13807,8 @@ if(!arrayHoldings.length){
     !Object.values(scenarios).every(Number.isFinite)
   ){
 
+    portfolio.objKeyFigures = null;
+
     console.error("GBM FAILED", scenarios);
 
     return null;
@@ -13794,14 +13816,22 @@ if(!arrayHoldings.length){
   }
 
 
-  /* STEP 3 · UPDATE GLOBAL STATES */
+  /* STEP 3 · UPDATE ACTIVE PLAY STATES */
 
-  CUSTOM_PORTFOLIO.objKeyFigures = metrics;
+  portfolio.objKeyFigures = metrics;
 
   stateWealthScenarios = scenarios;
 
 
   /* CONTROL LOGS */
+
+  console.log(
+
+    "SNAP · PLAY CALCULATION",
+
+    proPlanActive ? "PRO" : "CUSTOM"
+
+  );
 
   console.log("USER INPUTS", userInputs);
 
@@ -13815,7 +13845,6 @@ if(!arrayHoldings.length){
   return scenarios;
 
 }
-
 
 /* =====================================================
    SNAP · PRO PLAN · UNIVERSE ELIGIBILITY
