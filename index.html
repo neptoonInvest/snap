@@ -3977,7 +3977,80 @@
   text-align:center;
 }
 
+/* =====================================================
+   PLAY BOARD · DISCREET INSTRUMENT TOOLTIP
+===================================================== */
 
+@media (hover:hover) and (pointer:fine){
+
+  [data-slot].filled{
+    position:relative;
+  }
+
+  [data-slot].filled:hover{
+    z-index:20;
+  }
+
+  [data-slot].filled[data-instrument]:hover::after{
+
+    content:attr(data-instrument);
+
+    position:absolute;
+
+    bottom:calc(100% + 6px);
+    left:50%;
+
+    transform:translateX(-50%);
+
+    background:#F5F7FA;
+    color:#52667D;
+
+    border:1px solid #CBD4E0;
+
+    padding:5px 8px;
+
+    font-size:10px;
+    font-weight:400;
+    line-height:1.4;
+
+    width:max-content;
+    max-width:180px;
+
+    white-space:normal;
+    text-align:center;
+
+    pointer-events:none;
+
+    border-radius:0;
+    box-shadow:none;
+
+  }
+
+
+  /* FIRST COLUMN · EDGE PROTECTION */
+
+  [data-slot^="0:"].filled[data-instrument]:hover::after{
+
+    left:0;
+    right:auto;
+
+    transform:none;
+
+  }
+
+
+  /* LAST COLUMN · EDGE PROTECTION */
+
+  [data-slot^="4:"].filled[data-instrument]:hover::after{
+
+    left:auto;
+    right:0;
+
+    transform:none;
+
+  }
+
+}
 
 
 
@@ -11572,13 +11645,23 @@ function renderInstrumentSelection(){
 
 function renderPlayRisk(){
 
+  const portfolio = proPlanActive
+
+    ? PRO_PLAY_PORTFOLIO
+
+    : CUSTOM_PLAY_PORTFOLIO;
+
+
   const score = Number(
-    CUSTOM_PORTFOLIO.objKeyFigures?.neptoonRiskScore
+
+    portfolio.objKeyFigures?.neptoonRiskScore
+
   );
+
 
   const valid =
 
-    allocated() > 0 &&
+    portfolio.arrayHoldings.length > 0 &&
 
     Number.isInteger(score) &&
 
@@ -11606,6 +11689,37 @@ function renderPlayRisk(){
 
 }
 
+function renderSavePlanState(){
+
+  const metrics =
+    CUSTOM_PLAY_PORTFOLIO.objKeyFigures;
+
+  const canSave =
+
+    !proPlanActive &&
+
+    !proPlanAnimating &&
+
+    Math.abs(allocated() - 100) < 0.000001 &&
+
+    !!metrics &&
+
+    metrics.ok !== false &&
+
+    Math.abs(metrics.totalWeight - 1) < 0.000001;
+
+
+  $("save-plan").disabled = !canSave;
+
+  $("save-plan-name").disabled = !canSave;
+
+  $("save-plan-hint").textContent = canSave
+
+    ? "Your portfolio is ready to save."
+
+    : "Allocate 100% to save your plan.";
+
+}
 function renderSelectionCoins(){
 
   const {col, coinIndex} =
@@ -16002,18 +16116,37 @@ async function updatePlayPortfolio(){
 
   paintBoard();
 
+
+  /* DISABLE SAVE WHILE CALCULATING */
+
+  $("save-plan").disabled = true;
+
+  $("save-plan-name").disabled = true;
+
+
+  /* CALCULATE ACTIVE PLAY PORTFOLIO */
+
   const scenarios =
     await calculateCustomPortfolio();
 
+
+  /* UPDATE RISK INDICATOR */
+
   renderPlayRisk();
+
+
+  /* UPDATE SAVE AVAILABILITY */
+
+  renderSavePlanState();
+
+
+  /* UPDATE WEALTH SCENARIOS */
 
   if(!scenarios) return;
 
   renderPlayScenarios();
 
 }
-
-
 
 /* =====================================================
    PLAY · BOARD INTERACTION
@@ -17886,18 +18019,29 @@ function paintBoard(){
 
       // INSTRUMENT TOOLTIP
 
-      if(coin){
 
-        b.title =
-          coin.instrument.instrumentName ||
-          coin.instrument.name ||
-          coin.instrument.tickerExchange;
+// INSTRUMENT TOOLTIP
 
-      }else{
+b.removeAttribute("title");
 
-        b.removeAttribute('title');
+if(coin){
 
-      }
+  b.dataset.instrument =
+
+    coin.instrument.instrumentName ||
+    coin.instrument.name ||
+    coin.instrument.tickerExchange ||
+    "";
+
+}else{
+
+  b.removeAttribute("data-instrument");
+
+}
+
+
+
+
 
     });
 
