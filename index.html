@@ -14974,33 +14974,42 @@ function normalizePortfolioKey(value){
 
 function show(id){
 
-  /* GUARD · REQUIRE FULL ALLOCATION */
+  /* GUARD · RESULTS ACCESS */
+
+  if(id === "results"){
+
+    const boardCoins =
+      proPlanActive ? proCoins : coins;
+
+    const boardAllocated = boardCoins.flat()
+
+      .reduce((sum, coin) => sum + coin.value, 0);
 
 
+    /* REQUIRE FULL ALLOCATION */
 
-/* GUARD · REQUIRE FULL ALLOCATION */
+    if(
+      proPlanAnimating ||
+      Math.abs(boardAllocated - 100) > 0.000001
+    ){
 
-if(id === "results"){
+      return;
 
-  const boardCoins =
-    proPlanActive ? proCoins : coins;
-
-  const boardAllocated = boardCoins.flat()
-
-    .reduce((sum, coin) => sum + coin.value, 0);
+    }
 
 
-  if(
-    proPlanAnimating ||
-    Math.abs(boardAllocated - 100) > 0.000001
-  ){
+    /* CUSTOM MODE · REQUIRE SAVED PLAN */
 
-    return;
+    if(
+      !proPlanActive &&
+      !CUSTOM_PORTFOLIO.arrayHoldings?.length
+    ){
+
+      return;
+
+    }
 
   }
-
-}
-
 
 
 
