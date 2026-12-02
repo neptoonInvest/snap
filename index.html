@@ -7129,7 +7129,7 @@ const UNIVERSE_CATEGORIES = [
 
 ];
 
-
+let snapAudioContext = null;
 
 /* =====================================================
    SNAP · BENCHMARK · MODEL REFERENCES
@@ -9822,6 +9822,81 @@ function updateProviderGroupCounts(){
 /* =====================================================
    SNAP · DYNAMIC PROVIDER BINDING
 ===================================================== */
+
+/* =====================================================
+   SNAP · COIN DROP SOUND
+===================================================== */
+
+function playCoinSound(){
+
+  if($('sound').textContent.trim() !== '♪') return;
+
+  try{
+
+    const AudioContext =
+      window.AudioContext || window.webkitAudioContext;
+
+    if(!AudioContext) return;
+
+    if(!snapAudioContext){
+
+      snapAudioContext = new AudioContext();
+
+    }
+
+    const ctx = snapAudioContext;
+
+    if(ctx.state === "suspended"){
+
+      ctx.resume().catch(() => {});
+
+    }
+
+    const now = ctx.currentTime;
+
+    const oscillator = ctx.createOscillator();
+
+    const gain = ctx.createGain();
+
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(1800, now);
+
+    oscillator.frequency.exponentialRampToValueAtTime(
+      850,
+      now + 0.065
+    );
+
+
+    gain.gain.setValueAtTime(0.0001, now);
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.07,
+      now + 0.005
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001,
+      now + 0.09
+    );
+
+
+    oscillator.connect(gain);
+
+    gain.connect(ctx.destination);
+
+    oscillator.start(now);
+
+    oscillator.stop(now + 0.10);
+
+  }catch(error){
+
+    console.warn("SNAP AUDIO", error);
+
+  }
+
+}
 
 function bindProviderSelection(){
 
