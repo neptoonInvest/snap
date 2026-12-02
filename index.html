@@ -9831,6 +9831,10 @@ function updateProviderGroupCounts(){
    SNAP · COIN DROP SOUND
 ===================================================== */
 
+/* =====================================================
+   SNAP · METALLIC COIN DROP SOUND
+===================================================== */
+
 function playCoinSound(){
 
   if($('sound').textContent.trim() !== '♪') return;
@@ -9858,41 +9862,81 @@ function playCoinSound(){
 
     const now = ctx.currentTime;
 
-    const oscillator = ctx.createOscillator();
 
-    const gain = ctx.createGain();
+    // METALLIC RESONANCE
+
+    const tones = [
+
+      { freq: 2400, volume: 0.045, decay: 0.075 },
+
+      { freq: 3850, volume: 0.025, decay: 0.045 },
+
+      { freq: 5700, volume: 0.015, decay: 0.025 }
+
+    ];
 
 
-    oscillator.type = "sine";
+    tones.forEach(tone => {
 
-    oscillator.frequency.setValueAtTime(1800, now);
+      const osc = ctx.createOscillator();
 
-    oscillator.frequency.exponentialRampToValueAtTime(
-      850,
-      now + 0.065
+      const gain = ctx.createGain();
+
+      osc.type = "sine";
+
+      osc.frequency.setValueAtTime(tone.freq, now);
+
+      gain.gain.setValueAtTime(tone.volume, now);
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        now + tone.decay
+      );
+
+      osc.connect(gain);
+
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+
+      osc.stop(now + tone.decay);
+
+    });
+
+
+    // SHARP PHYSICAL IMPACT
+
+    const duration = 0.018;
+
+    const buffer = ctx.createBuffer(
+      1,
+      Math.ceil(ctx.sampleRate * duration),
+      ctx.sampleRate
     );
 
+    const data = buffer.getChannelData(0);
 
-    gain.gain.setValueAtTime(0.0001, now);
+    for(let i = 0; i < data.length; i++){
 
-    gain.gain.exponentialRampToValueAtTime(
-      0.07,
-      now + 0.005
-    );
+      data[i] =
+        (Math.random() * 2 - 1) *
+        Math.exp(-i / (data.length * 0.15));
 
-    gain.gain.exponentialRampToValueAtTime(
-      0.0001,
-      now + 0.09
-    );
+    }
 
+    const impact = ctx.createBufferSource();
 
-    oscillator.connect(gain);
+    impact.buffer = buffer;
 
-    gain.connect(ctx.destination);
+    const impactGain = ctx.createGain();
 
-    oscillator.start(now);
+    impactGain.gain.value = 0.12;
 
-    oscillator.stop(now + 0.10);
+    impact.connect(impactGain);
+
+    impactGain.connect(ctx.destination);
+
+    impact.start(now);
 
   }catch(error){
 
@@ -9901,7 +9945,6 @@ function playCoinSound(){
   }
 
 }
-
 function bindProviderSelection(){
 
   const container = $("provider-list");
@@ -17232,6 +17275,7 @@ function syncBoardRows(
    SNAP · PRO PLAN · COIN CASCADE
 ===================================================== */
 
+
 async function dropProPlan(){
 
   if(
@@ -17282,6 +17326,8 @@ async function dropProPlan(){
   const targetCoins =
     buildProPlanCoins(model);
 
+  currentProModel = model;
+
 
   // ENTER PRO MODE
 
@@ -17327,16 +17373,25 @@ async function dropProPlan(){
 
   try{
 
-    // SHORT CINEMATIC PAUSE
+    // CINEMATIC ANTICIPATION
 
-    await wait(250);
+    await wait(500);
 
 
     // DROP COINS COLUMN BY COLUMN
 
     for(let col = 0; col < targetCoins.length; col++){
 
-      for(const coin of targetCoins[col]){
+      for(let i = 0; i < targetCoins[col].length; i++){
+
+        const coin =
+          targetCoins[col][i];
+
+        const nextCoin =
+          targetCoins[col][i + 1];
+
+
+        // DROP COIN
 
         proCoins[col].push(coin);
 
@@ -17346,7 +17401,23 @@ async function dropProPlan(){
 
         playCoinSound();
 
-        await wait(120);
+
+        // INSTRUMENT-AWARE TIMING
+
+        const sameInstrument =
+
+          nextCoin &&
+
+          coin.instrument.tickerExchange &&
+
+          nextCoin.instrument.tickerExchange ===
+          coin.instrument.tickerExchange;
+
+
+        // QUICK DROP FOR SAME INSTRUMENT
+        // RELAXED PAUSE BEFORE NEW INSTRUMENT
+
+        await wait(sameInstrument ? 250 : 1000);
 
       }
 
@@ -17363,6 +17434,7 @@ async function dropProPlan(){
   }
 
 }
+
 
 // PROFESSIONAL PLAN · SHUFFLE
 
@@ -17757,6 +17829,7 @@ if ("serviceWorker" in navigator) {
   });
 
 }
+
 </script>
 
 </script>
