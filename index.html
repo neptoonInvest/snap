@@ -3469,7 +3469,63 @@
 
 
 
+/* =====================================================
+   PLAY · AVAILABLE CAPITAL
+===================================================== */
 
+#play .play-controls{
+
+  padding-left:12px !important;
+  padding-right:4px !important;
+
+  align-items:center !important;
+
+  margin-bottom:10px !important;
+
+}
+
+#play .play-capital{
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+
+  gap:5px;
+
+}
+
+#play .play-capital small{
+
+  font-size:9px !important;
+  font-weight:400 !important;
+
+  text-transform:uppercase;
+  letter-spacing:0.8px;
+
+  color:#7089AA;
+
+}
+
+#play #available{
+
+  font-size:20px !important;
+  font-weight:400 !important;
+
+  line-height:1.2;
+
+  color:#19334F;
+
+}
+
+#play #unit{
+
+  font-size:10px !important;
+
+  color:#7089AA;
+
+}
 
 
 
@@ -3767,8 +3823,82 @@
   font-size:20px;
 
 }
+/* =====================================================
+   SETUP · PROFESSIONAL RISK PREFERENCE
+===================================================== */
 
+.pro-risk-selector button{
 
+  min-width:0;
+
+  height:32px;
+
+  padding:0 2px;
+
+  background:#ffffff !important;
+
+  border:1px solid #4E79BD !important;
+
+  border-radius:0;
+
+  color:#4E79BD !important;
+
+  font-size:10px;
+
+  font-weight:400;
+
+  cursor:pointer;
+
+}
+
+.pro-risk-selector button.active{
+
+  background:#4E79BD !important;
+
+  color:#ffffff !important;
+
+}
+
+.pro-risk-selector button:not(.active):not(:disabled):hover{
+
+  background:#E8EDF3 !important;
+
+}
+
+.pro-risk-selector button:disabled{
+
+  cursor:default;
+
+  pointer-events:none;
+
+}
+/* =====================================================
+   UNIVERSE · LOCKED DROPDOWNS
+===================================================== */
+
+#universe select:disabled{
+
+  background:#E8EDF3 !important;
+
+  color:#4E79BD !important;
+
+  border:1px solid #B5C9E5 !important;
+
+  opacity:1 !important;
+
+  cursor:default;
+
+}
+
+#universe select:not(:disabled){
+
+  background:#ffffff;
+
+  color:#344b68;
+
+  cursor:pointer;
+
+}
 
 
 
@@ -4870,13 +5000,35 @@
 
 <div class="play-instrument-panel">
 
-  <button
-    type="button"
-    class="icon-btn"
-    id="reset"
-    aria-label="Clear all"
-    title="Clear all"
-  >♜</button>
+<button
+  type="button"
+  class="icon-btn"
+  id="reset"
+  aria-label="Clear all"
+  title="Clear all"
+>
+
+  <svg
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+
+    <path d="M4 7h16"/>
+    <path d="M9 7V4h6v3"/>
+    <path d="M6 7l1 14h10l1-14"/>
+    <path d="M10 11v6"/>
+    <path d="M14 11v6"/>
+
+  </svg>
+
+</button>
 
 
   <div class="play-plan-identity">
@@ -12277,7 +12429,150 @@ function buildAllocationTop(rows = []) {
 /* =====================================================
    EQUILIBRIUM CACHE · APP ENDPOINT
 ===================================================== */
+/* =====================================================
+   SNAP · PRO PLAN · COIN ENGINE
+===================================================== */
 
+function getProPlanColumn(classNo){
+
+  return DEFAULT_UNIVERSE.findIndex(config =>
+
+    config.classNos.includes(Number(classNo))
+
+  );
+
+}
+
+
+/* =====================================================
+   PRO PLAN · COIN DENOMINATIONS
+===================================================== */
+
+function decomposeProWeight(weight){
+
+  const pct = Number(weight) * 100;
+
+  let remaining = Math.round(pct);
+
+
+  // VALIDATE PROFESSIONAL WEIGHT
+
+  if(
+    !Number.isFinite(pct) ||
+    remaining < 5 ||
+    remaining > 100 ||
+    Math.abs(pct - remaining) > 0.000001 ||
+    remaining % 5 !== 0
+  ){
+
+    throw new Error(
+      `Invalid PRO holding weight: ${weight}`
+    );
+
+  }
+
+
+  const values = [];
+
+  const denominations = [20,10,5];
+
+
+  denominations.forEach(value => {
+
+    while(remaining >= value){
+
+      values.push(value);
+
+      remaining -= value;
+
+    }
+
+  });
+
+
+  return values;
+
+}
+
+
+/* =====================================================
+   PRO PLAN · BUILD COIN ARRAY
+===================================================== */
+
+function buildProPlanCoins(model){
+
+  const proCoins =
+    DEFAULT_UNIVERSE.map(() => []);
+
+
+  // SORT BY CLASS NUMBER ASCENDING
+
+  const holdings =
+
+    [...model.arrayHoldings]
+
+      .sort((a,b) =>
+
+        Number(a.classNo) - Number(b.classNo)
+
+      );
+
+
+  // BUILD PROFESSIONAL COINS
+
+  holdings.forEach(instrument => {
+
+    const col =
+      getProPlanColumn(instrument.classNo);
+
+
+    if(col === -1){
+
+      throw new Error(
+        `Unsupported PRO classNo: ${instrument.classNo}`
+      );
+
+    }
+
+
+    const values =
+      decomposeProWeight(instrument.weight);
+
+
+    values.forEach(value => {
+
+      proCoins[col].push({
+
+        value,
+
+        instrument
+
+      });
+
+    });
+
+  });
+
+
+  // VALIDATE TOTAL ALLOCATION
+
+  const total = proCoins.flat()
+
+    .reduce((sum,coin) => sum + coin.value, 0);
+
+
+  if(total !== 100){
+
+    throw new Error(
+      `PRO model ${model.modelNo}: allocation ${total}%`
+    );
+
+  }
+
+
+  return proCoins;
+
+}
 
 /* =====================================================
    SNAP · EQUILIBRIUM CACHE ACCESS
