@@ -4182,7 +4182,333 @@
 
 }
 
+/* =====================================================
+   OBJECTIVE · COMPACT EDITORIAL LAYOUT
+===================================================== */
 
+#objective .objective-kicker{
+
+  margin:20px 0 12px;
+
+  text-align:left;
+
+}
+
+
+#objective .objective-mountain{
+
+  margin-bottom:18px;
+
+}
+
+#objective .objective-mountain h2{
+
+  margin:0 0 6px;
+
+  font-size:23px;
+  font-weight:400;
+
+  color:#142B48;
+
+}
+
+#objective .objective-mountain p{
+
+  margin:0 0 10px;
+
+  font-size:12px;
+  line-height:1.5;
+
+  color:#52667D;
+
+}
+
+#objective .objective-mountain svg{
+
+  display:block;
+
+  width:100%;
+  height:auto;
+
+}
+
+#objective .objective-mountain small{
+
+  display:block;
+
+  margin-top:2px;
+
+  font-size:9px;
+
+  color:#8296B1;
+
+  text-align:center;
+
+}
+
+
+/* =====================================================
+   OBJECTIVE · COMPACT SELECTION CARDS
+===================================================== */
+
+#objective .objective-compact{
+
+  display:block;
+
+  padding:16px;
+
+  margin-bottom:12px;
+
+}
+
+#objective .objective-compact .kicker{
+
+  margin:0 0 5px;
+
+}
+
+#objective .objective-compact h2{
+
+  margin:0 0 6px;
+
+  font-size:21px;
+  font-weight:400;
+
+}
+
+#objective .objective-compact p:not(.kicker){
+
+  margin:0 0 14px;
+
+  font-size:12px;
+  line-height:1.5;
+
+}
+
+#objective .objective-compact .primary{
+
+  width:100%;
+
+}
+
+
+/* =====================================================
+   OBJECTIVE · LIFE CYCLE BRIDGE
+===================================================== */
+
+#objective .objective-lifecycle{
+
+  margin-top:22px;
+
+  padding:16px;
+
+}
+
+#objective .objective-lifecycle h2{
+
+  margin:8px 0;
+
+  font-size:23px;
+  font-weight:400;
+
+  color:#142B48;
+
+}
+
+#objective .lifecycle-intro{
+
+  margin:0 0 20px;
+
+  font-size:12px;
+  line-height:1.6;
+
+  color:#52667D;
+
+}
+
+
+/* HOUSEHOLD GROUPS */
+
+#objective .lifecycle-groups{
+
+  display:grid;
+
+  grid-template-columns:repeat(3,minmax(0,1fr));
+
+  gap:10px;
+
+  padding:4px 0 18px;
+
+}
+
+#objective .lifecycle-group{
+
+  display:flex;
+  flex-direction:column;
+
+  gap:7px;
+
+}
+
+#objective .lifecycle-group + .lifecycle-group{
+
+  border-left:1px solid #DCE3ED;
+
+  padding-left:10px;
+
+}
+
+#objective .lifecycle-group svg{
+
+  width:23px;
+  height:23px;
+
+  color:#4E79BD;
+
+}
+
+#objective .lifecycle-group h3{
+
+  margin:3px 0;
+
+  font-size:17px;
+  font-weight:400;
+
+  color:#142B48;
+
+}
+
+#objective .lifecycle-group span{
+
+  font-size:10px;
+  line-height:1.4;
+
+  color:#52667D;
+
+}
+
+
+/* LIFETIME OBJECTIVES */
+
+#objective .lifecycle-objectives{
+
+  border-top:1px solid #CBD4E0;
+
+  padding-top:14px;
+
+  margin-bottom:18px;
+
+}
+
+#objective .lifecycle-targets{
+
+  display:grid;
+
+  grid-template-columns:repeat(3,minmax(0,1fr));
+
+  gap:6px;
+
+  margin-top:10px;
+
+}
+
+#objective .lifecycle-targets > div{
+
+  display:flex;
+  flex-direction:column;
+
+  align-items:center;
+  justify-content:center;
+
+  gap:8px;
+
+  min-height:76px;
+
+  padding:8px 4px;
+
+  background:#F0F3F8;
+
+  text-align:center;
+
+}
+
+#objective .lifecycle-targets svg{
+
+  width:22px;
+  height:22px;
+
+  color:#4E79BD;
+
+}
+
+#objective .lifecycle-targets span{
+
+  font-size:10px;
+  line-height:1.4;
+
+  color:#52667D;
+
+}
+
+
+/* LIFE CYCLE LINK */
+
+#objective .lifecycle-link{
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  position:relative;
+
+  min-height:34px;
+
+  padding:8px 24px;
+
+  background:#E3EAF4;
+
+  border:1px solid #C5D5E9;
+
+  color:#4E79BD;
+
+  font-size:11px;
+  font-weight:400;
+  letter-spacing:.6px;
+
+  text-decoration:none;
+
+}
+
+#objective .lifecycle-link span{
+
+  position:absolute;
+
+  right:12px;
+
+  font-size:14px;
+
+}
+
+#objective .lifecycle-link:hover{
+
+  background:#D6E2F2;
+
+}
+
+#objective .lifecycle-caption{
+
+  display:block;
+
+  margin-top:10px;
+
+  text-align:center;
+
+  font-size:9px;
+
+  color:#8296B1;
+
+}
 
 
 
@@ -6126,11 +6452,397 @@
 
 
 
+<!-- =====================================================
+     02 · WEALTH OBJECTIVE
+===================================================== -->
 
-<!-- 02 · Objective -->
-<section id="objective" class="screen content" hidden><div class="step"><button data-go="welcome" aria-label="Back">←</button><span>01 / 04</span></div><div class="progress"><i class="on"></i><i></i><i></i><i></i></div><div class="center-hero"><p class="kicker gold">YOUR WEALTH OBJECTIVE</p><h1>Choose your direction.</h1><div class="rule"></div><p>Two ways to build your financial future.</p></div>
-<article class="card objective-card"><div class="objective-body"><div class="art blue"><svg><use href="#growth"/></svg></div><div><p class="kicker">SAVINGS PLAN</p><h2>Building Wealth</h2><p>Accumulate and grow your wealth over time.</p></div></div><button class="primary" data-objective="build">BUILDING WEALTH <span>→</span></button></article>
-<article class="card objective-card"><div class="objective-body"><div class="art sand"><svg><use href="#decline"/></svg></div><div><p class="kicker">DISSAVINGS PLAN</p><h2>Using Wealth</h2><p>Fund your future spending and lifestyle.</p></div></div><button class="primary" data-objective="use">USING WEALTH <span>→</span></button></article><footer>Powered by Neptoon Wealth</footer></section>
+<section id="objective" class="screen content" hidden>
+
+  <div class="step">
+
+    <button data-go="welcome" aria-label="Back">←</button>
+
+    <span>01 / 04</span>
+
+  </div>
+
+  <div class="progress">
+
+    <i class="on"></i>
+    <i></i>
+    <i></i>
+    <i></i>
+
+  </div>
+
+
+  <!-- OBJECTIVE KICKER -->
+
+  <p class="kicker gold objective-kicker">
+    YOUR WEALTH OBJECTIVE
+  </p>
+
+
+  <!-- WEALTH LIFE CYCLE · MOUNTAIN -->
+
+  <div class="objective-mountain">
+
+    <h2>Two phases. One lifetime.</h2>
+
+    <p>
+      Choose professional wealth plans for your
+      financial journey.
+    </p>
+
+    <svg
+      viewBox="0 0 320 160"
+      role="img"
+      aria-label="Illustrative wealth life cycle"
+    >
+
+      <!-- GRID -->
+
+      <g stroke="#CBD4E0" stroke-width=".6">
+
+        <line x1="5" y1="40" x2="315" y2="40"/>
+        <line x1="5" y1="70" x2="315" y2="70"/>
+        <line x1="5" y1="100" x2="315" y2="100"/>
+        <line x1="5" y1="130" x2="315" y2="130"/>
+
+      </g>
+
+
+      <!-- FAVORABLE AREA -->
+
+      <path
+        d="M5 125 C65 120 115 70 160 10
+           C215 26 265 60 315 91
+           L315 130 L5 130 Z"
+        fill="#4E79BD"
+        opacity=".08"
+      />
+
+
+      <!-- EXPECTED AREA -->
+
+      <path
+        d="M5 125 C65 122 115 85 160 36
+           C215 53 265 92 315 116
+           L315 130 L5 130 Z"
+        fill="#4E79BD"
+        opacity=".17"
+      />
+
+
+      <!-- FAVORABLE PATH -->
+
+      <path
+        d="M5 125 C65 120 115 70 160 10
+           C215 26 265 60 315 91"
+        fill="none"
+        stroke="#8296B1"
+        stroke-width="1"
+        stroke-dasharray="3 3"
+      />
+
+
+      <!-- ADVERSE PATH -->
+
+      <path
+        d="M5 125 C65 124 115 104 160 65
+           C215 82 265 111 315 130"
+        fill="none"
+        stroke="#8296B1"
+        stroke-width="1"
+        stroke-dasharray="3 3"
+      />
+
+
+      <!-- EXPECTED PATH -->
+
+      <path
+        d="M5 125 C65 122 115 85 160 36
+           C215 53 265 92 315 116"
+        fill="none"
+        stroke="#4E79BD"
+        stroke-width="2.3"
+      />
+
+
+      <!-- FINANCIAL FREEDOM -->
+
+      <line
+        x1="160" y1="36"
+        x2="160" y2="130"
+        stroke="#4E79BD"
+        stroke-dasharray="3 3"
+      />
+
+      <circle
+        cx="160"
+        cy="36"
+        r="3.5"
+        fill="#4E79BD"
+      />
+
+      <text
+        x="160"
+        y="27"
+        text-anchor="middle"
+        font-size="10"
+        fill="#52667D"
+      >Financial freedom</text>
+
+
+      <!-- PHASE LABELS -->
+
+      <text
+        x="80"
+        y="147"
+        text-anchor="middle"
+        font-size="9"
+        fill="#4E79BD"
+      >BUILDING WEALTH</text>
+
+      <text
+        x="240"
+        y="147"
+        text-anchor="middle"
+        font-size="9"
+        fill="#4E79BD"
+      >USING WEALTH</text>
+
+    </svg>
+
+    <small>Illustrative wealth life cycle</small>
+
+  </div>
+
+
+  <!-- BUILDING WEALTH -->
+
+  <article class="card objective-card objective-compact">
+
+    <p class="kicker">SAVINGS PLAN</p>
+
+    <h2>Building Wealth</h2>
+
+    <p>
+      Compare professional investment strategies
+      for accumulating wealth over time.
+    </p>
+
+    <button class="primary" data-objective="build">
+
+      BUILDING WEALTH <span>→</span>
+
+    </button>
+
+  </article>
+
+
+  <!-- USING WEALTH -->
+
+  <article class="card objective-card objective-compact">
+
+    <p class="kicker">DISSAVINGS PLAN</p>
+
+    <h2>Using Wealth</h2>
+
+    <p>
+      Compare professional investment strategies
+      for funding your future spending and lifestyle.
+    </p>
+
+    <button class="primary" data-objective="use">
+
+      USING WEALTH <span>→</span>
+
+    </button>
+
+  </article>
+
+
+  <!-- =================================================
+       NEPTOON LIFE CYCLE · HOUSEHOLD ECONOMICS
+  ================================================== -->
+
+  <article class="card objective-lifecycle">
+
+    <p class="kicker gold">
+      BEYOND YOUR INVESTMENTS
+    </p>
+
+    <h2>Your complete financial life.</h2>
+
+    <p class="lifecycle-intro">
+
+      Connect your investment strategy with
+      your household economics.
+
+    </p>
+
+
+    <!-- HOUSEHOLD FINANCIAL GROUPS -->
+
+    <div class="lifecycle-groups">
+
+
+      <!-- INCOME -->
+
+      <div class="lifecycle-group">
+
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.3">
+
+          <rect x="3" y="6" width="18" height="14"/>
+          <path d="M3 9V5L17 2V6"/>
+          <path d="M15 11H21V16H15Z"/>
+
+        </svg>
+
+        <h3>Income</h3>
+
+        <span>Salary</span>
+        <span>Public pension</span>
+        <span>Other income</span>
+
+      </div>
+
+
+      <!-- ASSETS -->
+
+      <div class="lifecycle-group">
+
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.3">
+
+          <path d="M2 9L12 3L22 9Z"/>
+          <path d="M3 21H21M5 18H19"/>
+          <path d="M6 9V18M12 9V18M18 9V18"/>
+
+        </svg>
+
+        <h3>Assets</h3>
+
+        <span>Real estate</span>
+        <span>Private pension</span>
+        <span>Investments</span>
+        <span>Business equity</span>
+
+      </div>
+
+
+      <!-- LIABILITIES -->
+
+      <div class="lifecycle-group">
+
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.3">
+
+          <path d="M5 2H15L20 7V22H5Z"/>
+          <path d="M15 2V7H20"/>
+          <path d="M8 11H17M8 15H17M8 19H14"/>
+
+        </svg>
+
+        <h3>Liabilities</h3>
+
+        <span>Mortgage debt</span>
+        <span>Bank loans</span>
+        <span>Other debt</span>
+
+      </div>
+
+    </div>
+
+
+    <!-- LIFETIME OBJECTIVES -->
+
+    <div class="lifecycle-objectives">
+
+      <p class="kicker">
+        YOUR LIFETIME OBJECTIVES
+      </p>
+
+      <div class="lifecycle-targets">
+
+        <div>
+
+          <svg viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.3">
+
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 6V12L16 15"/>
+
+          </svg>
+
+          <span>Financial freedom</span>
+
+        </div>
+
+        <div>
+
+          <svg viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.3">
+
+            <rect x="3" y="5" width="18" height="15"/>
+            <path d="M15 10H21V15H15Z"/>
+
+          </svg>
+
+          <span>Lifetime consumption</span>
+
+        </div>
+
+        <div>
+
+          <svg viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.3">
+
+            <rect x="3" y="8" width="18" height="4"/>
+            <path d="M5 12V21H19V12M12 8V21"/>
+            <path d="M12 8C2 8 6 -1 12 8"/>
+            <path d="M12 8C22 8 18 -1 12 8"/>
+
+          </svg>
+
+          <span>Target legacy</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- LIFE CYCLE NAVIGATION -->
+
+    <a
+      class="lifecycle-link"
+      href="LIFECYCLE_URL"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+
+      NEPTOON LIFE CYCLE
+
+      <span>↗</span>
+
+    </a>
+
+    <small class="lifecycle-caption">
+
+      Free household financial planning · Web application
+
+    </small>
+
+  </article>
+
+
+  <footer>Powered by Neptoon Wealth</footer>
+
+</section>
 
 
 <!-- 03 · WEALTH PLAN PROVIDERS -->
