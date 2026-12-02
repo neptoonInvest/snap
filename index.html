@@ -17122,6 +17122,154 @@ function syncBoardRows(
 
 }
 
+/* =====================================================
+   SNAP · PRO PLAN · COIN CASCADE
+===================================================== */
+
+async function dropProPlan(){
+
+  if(
+    !proPlanEligible ||
+    allocated() > 0 ||
+    proPlanAnimating
+  ) return;
+
+
+  // FILTER PROFESSIONAL MODELS
+
+  const models = PORTFOLIO_STATE.all
+
+    .filter(model =>
+
+      PRO_RISK_MAPPING[customPreference]
+        .includes(model.anchorStrategyId)
+
+    )
+
+    .sort((a,b) => a.modelNo - b.modelNo);
+
+
+  if(!models.length) return;
+
+
+  // RESET LOOP IF RISK PREFERENCE CHANGED
+
+  if(proPlanLastPreference !== customPreference){
+
+    proPlanIndex = -1;
+
+    proPlanLastPreference = customPreference;
+
+  }
+
+
+  // NEXT MODEL
+
+  proPlanIndex =
+    (proPlanIndex + 1) % models.length;
+
+  const model = models[proPlanIndex];
+
+
+  // PREPARE COMPLETE PORTFOLIO
+
+  const targetCoins =
+    buildProPlanCoins(model);
+
+
+  // ENTER PRO MODE
+
+  proPlanActive = true;
+
+  proPlanAnimating = true;
+
+  proCoins = DEFAULT_UNIVERSE.map(() => []);
+
+
+  // PLAN IDENTITY
+
+  $('play-plan-mode').textContent =
+
+    `PRO PLAN · ${proPlanIndex + 1}/${models.length}`;
+
+  $('play-plan-name').hidden = false;
+
+  $('play-plan-name').textContent =
+
+    model.issuerName + " · " + model.modelLabel;
+
+
+  $('play-instrument-name').textContent =
+    "Preparing professional plan...";
+
+
+  // PREPARE FINAL GRID HEIGHT
+
+  syncBoardRows(targetCoins);
+
+  paintBoard();
+
+
+  // PREVENT RESET DURING CASCADE
+
+  $('reset').disabled = true;
+
+
+  const wait = ms =>
+    new Promise(resolve => setTimeout(resolve, ms));
+
+
+  try{
+
+    // SHORT CINEMATIC PAUSE
+
+    await wait(250);
+
+
+    // DROP COINS COLUMN BY COLUMN
+
+    for(let col = 0; col < targetCoins.length; col++){
+
+      for(const coin of targetCoins[col]){
+
+        proCoins[col].push(coin);
+
+        paintBoard();
+
+        renderDroppedInstrument(coin);
+
+        playCoinSound();
+
+        await wait(120);
+
+      }
+
+    }
+
+  }finally{
+
+    proPlanAnimating = false;
+
+    $('reset').disabled = false;
+
+    paintBoard();
+
+  }
+
+}
+
+// PROFESSIONAL PLAN · SHUFFLE
+
+$('optimize').onclick = () => {
+
+  dropProPlan().catch(error => {
+
+    console.error("PRO PLAN ERROR", error);
+
+  });
+
+};
+
 function paintBoard(){
 
   // SELECT ACTIVE VISUAL COIN SOURCE
