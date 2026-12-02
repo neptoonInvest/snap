@@ -2982,80 +2982,7 @@
 }
 
 
-/* =====================================================
-   HOW IT WORKS · SCROLL & CLOSE
-===================================================== */
 
-#how-it-works {
-
-  position:relative;
-
-  height:calc(100dvh - 60px);
-  min-height:0;
-
-  overflow-y:auto;
-  overflow-x:hidden;
-
-  touch-action:pan-y;
-  -webkit-overflow-scrolling:touch;
-  overscroll-behavior-y:contain;
-
-}
-
-
-/* CLOSE BUTTON */
-
-#snap-how-close {
-
-  position:absolute;
-
-  top:10px;
-  right:14px;
-
-  width:28px;
-  height:28px;
-
-  padding:0;
-
-  background:transparent;
-  border:0;
-  border-radius:0;
-  box-shadow:none;
-
-  color:#4E79BD;
-
-  font-size:24px;
-  font-weight:300;
-  line-height:1;
-
-  cursor:pointer;
-  z-index:10;
-
-}
-
-
-/* HERO TYPOGRAPHY */
-
-#how-it-works h1 {
-
-  font-size:24px;
-  font-weight:400;
-  line-height:1.15;
-
-}
-
-#how-it-works [data-lang="snapHowTitle"] {
-
-  margin-bottom:6px;
-
-}
-
-#how-it-works h2 {
-
-  font-size:21px;
-  font-weight:400;
-
-}
 
 
 
@@ -5260,24 +5187,7 @@ UNLOCK CUS
 <!-- =====================================================
      WEALTH PLAN · PDF PREVIEW
 ===================================================== --><section class="screen snap-how" id="how-it-works">
-
-  <button
-    type="button"
-    id="snap-how-close"
-    data-go="welcome"
-    aria-label="Close"
-  >
-    ×
-  </button>
-
-
-
  <div class="sh-intro">
-
-
-
-
-
   <div class="sh-kicker" data-lang="snapHowKicker" id="snapHowKicker">
    TRANSPARENCY &amp; PRIVACY
   </div>
@@ -7294,108 +7204,6 @@ function generateWealthPlanPDF(
   }
 
 
-/* =====================================================
-   MY WEALTH · PDF PREVIEW RENDERER
-===================================================== */
-
-let PDF_PREVIEW_RUN = 0;
-
-async function renderWealthPlanPreview(){
-
-  const run = ++PDF_PREVIEW_RUN;
-
-  const container = $("pdf-preview-pages");
-  const status = $("pdf-preview-status");
-
-  container.replaceChildren();
-
-  status.textContent = "Preparing your PDF preview...";
-
-  let doc = null;
-
-  try{
-
-    const pdfjs = window.pdfjsLib;
-
-    if(!pdfjs){
-      throw new Error("PDF.js not loaded");
-    }
-
-    pdfjs.GlobalWorkerOptions.workerSrc =
-      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
-    const plans = getWealthPlanBasket();
-
-    const buffer = generateWealthPlanPDF(
-      plans,
-      false,
-      "en",
-      true
-    );
-
-    if(!buffer){
-      throw new Error("PDF generation failed");
-    }
-
-    doc = await pdfjs.getDocument({
-      data: new Uint8Array(buffer)
-    }).promise;
-
-    for(let i = 1; i <= doc.numPages; i++){
-
-      if(run !== PDF_PREVIEW_RUN) return;
-
-      const page = await doc.getPage(i);
-
-      const viewport = page.getViewport({
-        scale: 1.5
-      });
-
-      const wrapper = document.createElement("div");
-
-      wrapper.className = "pdf-preview-page";
-
-      const canvas = document.createElement("canvas");
-
-      canvas.width = Math.ceil(viewport.width);
-      canvas.height = Math.ceil(viewport.height);
-
-      await page.render({
-        canvasContext: canvas.getContext("2d"),
-        viewport
-      }).promise;
-
-      if(run !== PDF_PREVIEW_RUN) return;
-
-      wrapper.appendChild(canvas);
-
-      container.appendChild(wrapper);
-
-    }
-
-    status.textContent = "";
-
-    console.log("MY WEALTH · PDF PREVIEW READY");
-
-  }catch(error){
-
-    if(run !== PDF_PREVIEW_RUN) return;
-
-    status.textContent =
-      "Unable to prepare your PDF preview.";
-
-    console.error("PDF PREVIEW ERROR", error);
-
-  }finally{
-
-    if(doc){
-      await doc.destroy();
-    }
-
-  }
-
-}
-
 
   /* =====================================================
      INTERIOR FOOTER
@@ -8793,6 +8601,108 @@ function renderProviders(lang = "en"){
 }
 
 
+
+/* =====================================================
+   MY WEALTH · PDF PREVIEW RENDERER
+===================================================== */
+
+let PDF_PREVIEW_RUN = 0;
+
+async function renderWealthPlanPreview(){
+
+  const run = ++PDF_PREVIEW_RUN;
+
+  const container = $("pdf-preview-pages");
+  const status = $("pdf-preview-status");
+
+  container.replaceChildren();
+
+  status.textContent = "Preparing your PDF preview...";
+
+  let doc = null;
+
+  try{
+
+    const pdfjs = window.pdfjsLib;
+
+    if(!pdfjs){
+      throw new Error("PDF.js not loaded");
+    }
+
+    pdfjs.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const plans = getWealthPlanBasket();
+
+    const buffer = generateWealthPlanPDF(
+      plans,
+      false,
+      "en",
+      true
+    );
+
+    if(!buffer){
+      throw new Error("PDF generation failed");
+    }
+
+    doc = await pdfjs.getDocument({
+      data: new Uint8Array(buffer)
+    }).promise;
+
+    for(let i = 1; i <= doc.numPages; i++){
+
+      if(run !== PDF_PREVIEW_RUN) return;
+
+      const page = await doc.getPage(i);
+
+      const viewport = page.getViewport({
+        scale: 1.5
+      });
+
+      const wrapper = document.createElement("div");
+
+      wrapper.className = "pdf-preview-page";
+
+      const canvas = document.createElement("canvas");
+
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+
+      await page.render({
+        canvasContext: canvas.getContext("2d"),
+        viewport
+      }).promise;
+
+      if(run !== PDF_PREVIEW_RUN) return;
+
+      wrapper.appendChild(canvas);
+
+      container.appendChild(wrapper);
+
+    }
+
+    status.textContent = "";
+
+    console.log("MY WEALTH · PDF PREVIEW READY");
+
+  }catch(error){
+
+    if(run !== PDF_PREVIEW_RUN) return;
+
+    status.textContent =
+      "Unable to prepare your PDF preview.";
+
+    console.error("PDF PREVIEW ERROR", error);
+
+  }finally{
+
+    if(doc){
+      await doc.destroy();
+    }
+
+  }
+
+}
 
 
 
