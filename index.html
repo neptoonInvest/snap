@@ -8352,36 +8352,39 @@ function boxes(){
 
 function fillBasket(){
 
-  const names = boxes()
-    .filter(x => x.checked)
-    .map(x => x.value);
+  const plans = getWealthPlanBasket();
 
   const count = $("basket-count");
+
   const basket = $("basket");
 
   if(!count || !basket) return;
 
+
+  /* ACTUAL PORTFOLIO COUNT */
+
   count.textContent =
-    `${names.length} ${
-      names.length === 1 ? "plan" : "plans"
-    }`;
+
+    `${plans.length} ${plans.length === 1 ? "plan" : "plans"}`;
+
 
   basket.replaceChildren();
 
-  for(const name of names){
 
-    const row =
-      $("basket-row").content.cloneNode(true);
+  /* RENDER SELECTED PORTFOLIOS */
+
+  for(const plan of plans){
+
+    const row = $("basket-row").content.cloneNode(true);
 
     row.querySelector("strong").textContent =
-      name;
+      plan.modelLabel;
 
     basket.append(row);
 
   }
 
 }
-
 
 let objective = 'build';
 
