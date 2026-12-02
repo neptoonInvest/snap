@@ -4052,9 +4052,95 @@
 
 }
 
+/* HISTORY · CHART HEADER */
 
+.history-chart-head{
 
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
 
+  gap:4px;
+
+  margin-bottom:16px;
+
+}
+
+.history-chart-head h3{
+
+  margin:0;
+
+  font-size:17px;
+  font-weight:400;
+
+  color:#142B48;
+
+}
+
+#history-period-label{
+
+  margin:0;
+
+  font-size:11px;
+  font-weight:400;
+
+  color:#7189A8;
+
+}
+
+/* =====================================================
+   HOLDINGS · WEIGHT / AMOUNT TOGGLE
+===================================================== */
+
+.holdings-weight-toggle{
+
+  appearance:none;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+
+  gap:6px;
+
+  background:transparent;
+
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+
+  padding:5px 3px;
+
+  font-size:11px;
+  font-weight:400;
+
+  color:#4E79BD;
+
+  cursor:pointer;
+
+  transition:color .15s ease;
+
+}
+
+.holdings-weight-toggle span:last-child{
+
+  font-size:14px;
+  font-weight:400;
+
+  color:#8296B1;
+
+}
+
+.holdings-weight-toggle:hover{
+
+  color:#142B48;
+
+}
+
+.holdings-weight-toggle:hover span:last-child{
+
+  color:#4E79BD;
+
+}
 
 
 
@@ -5665,24 +5751,13 @@
 
     <article class="card result-panel">
 
-      <div class="chart-head">
+<div class="chart-head history-chart-head">
 
-        <h3>Historical performance</h3>
+  <h3>Historical performance</h3>
 
-        <div>
+  <p id="history-period-label">—</p>
 
-          <button class="period" data-period="1">
-            1Y
-          </button>
-
-          <button class="period active" data-period="3">
-            3Y
-          </button>
-
-        </div>
-
-      </div>
-
+</div>
 
       <!-- HISTORY CANVAS -->
 
@@ -5694,14 +5769,14 @@
       ></canvas>
 
 
-      <!-- CHART LEGEND -->
+<!-- CHART LEGEND -->
 
-      <div class="legend">
+<div class="legend">
 
-        <span>
-          <i class="history-legend-port"></i>
-          My portfolio
-        </span>
+  <span>
+    <i class="history-legend-port"></i>
+    <span id="history-legend-name">My portfolio</span>
+  </span>
 
         <span>
           <i class="history-legend-bench"></i>
@@ -5833,7 +5908,7 @@
 
     </div>
 
-UNLOCK CUS
+
     <table class="result-table">
 
       <thead>
@@ -10346,6 +10421,41 @@ function saveCustomPortfolio(){
 /* =====================================================
    SNAP · AGGREGATE HOLDINGS FROM COINS
 ===================================================== */
+
+function renderHistoryPeriod(portfolio){
+
+  const stats = portfolio?.objHistStatistics;
+
+  const label = $("history-period-label");
+
+  if(!stats?.startDate || !stats?.endDate){
+
+    label.textContent = "—";
+
+    return;
+
+  }
+
+  const format = date =>
+
+    new Date(date).toLocaleDateString("en-GB",{
+
+      month:"long",
+      year:"numeric",
+      timeZone:"UTC"
+
+    });
+
+
+  label.textContent =
+
+    format(stats.startDate) +
+
+    " – " +
+
+    format(stats.endDate);
+
+}
 
 function getHoldingsFromCoins(boardCoins){
 
@@ -15060,12 +15170,11 @@ function renderMarketStrip(){
 
 async function initCustomHistory(){
 
-  /* SYNCHRONIZE HOLDINGS */
+  /* RESOLVE SAVED PORTFOLIO */
 
-  syncCustomPortfolioHoldings();
+  const portfolio = CUSTOM_PORTFOLIO;
 
-  const holdings =
-    CUSTOM_PORTFOLIO.arrayHoldings;
+  const holdings = portfolio.arrayHoldings;
 
   if(!holdings.length) return;
 
@@ -15100,17 +15209,28 @@ async function initCustomHistory(){
 
   /* UPDATE CANONICAL PORTFOLIO */
 
-  CUSTOM_PORTFOLIO.arrayHistory =
+  portfolio.arrayHistory =
     arrayHistory;
 
-  CUSTOM_PORTFOLIO.arrayBenchHoldings =
+  portfolio.arrayBenchHoldings =
     benchmark.arrayBenchHoldings;
 
-  CUSTOM_PORTFOLIO.objHistStatistics =
+  portfolio.objHistStatistics =
     getSummaryReturnStats(arrayHistory);
 
-  CUSTOM_PORTFOLIO.arrayBuckets =
+  portfolio.arrayBuckets =
     getReturnBuckets(arrayHistory);
+
+
+  /* RENDER CHART HEADER */
+
+  renderHistoryPeriod(portfolio);
+
+
+  /* RENDER PORTFOLIO LEGEND */
+
+  $("history-legend-name").textContent =
+    portfolio.modelLabel || "My portfolio";
 
 
   /* RENDER HISTORY CANVAS */
@@ -15123,17 +15243,29 @@ async function initCustomHistory(){
   renderCustomHistoryTable();
 
 
+  /* CONTROL LOG */
+
   console.log(
+
     "SNAP · HISTORY INITIALIZED",
+
     {
+
+      modelNo: portfolio.modelNo,
+
+      modelLabel: portfolio.modelLabel,
+
       observations: arrayHistory.length,
+
       benchmark: benchmark.benchmarkName,
-      statistics: CUSTOM_PORTFOLIO.objHistStatistics
+
+      statistics: portfolio.objHistStatistics
+
     }
+
   );
 
 }
-
 
 function updateSelection(){const n=boxes().filter(x=>x.checked).length;$('count').textContent=`${n} ${n===1?'plan':'plans'} selected`;$('continue').disabled=!n;$('select-all').textContent=n===boxes().length?'Clear all':'Select all';}
 
