@@ -3147,6 +3147,421 @@
 
 }
 
+/* =====================================================
+   SNAP · PLAY BOARD · ASSET CLASS LABEL
+===================================================== */
+
+#play .board-head > .board-label{
+
+  display:block;
+  visibility:visible;
+  opacity:1;
+
+  font-size:12px;
+  font-weight:500;
+  line-height:1.3;
+
+  color:#4E79BD;
+
+  width:100%;
+  height:auto;
+
+  text-align:center;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================================
+   SNAP · PLAY · INSTRUMENT FEEDBACK PANEL
+===================================================== */
+
+.play-instrument-panel{
+
+  display:grid;
+
+  grid-template-columns:28px minmax(0,1fr) 28px;
+
+  align-items:center;
+
+  gap:6px;
+
+  height:32px;
+
+  padding:0 4px;
+
+  margin-top:4px;
+  margin-bottom:5px;
+
+  background:#DCE5EF;
+
+  box-sizing:border-box;
+
+}
+
+
+/* INSTRUMENT NAME */
+
+#play-instrument-name{
+
+  display:block;
+
+  min-width:0;
+
+  font-size:11px;
+  font-weight:400;
+  line-height:1.3;
+
+  color:#344b68;
+
+  text-align:center;
+
+  white-space:nowrap;
+
+  overflow:hidden;
+  text-overflow:ellipsis;
+
+}
+
+
+/* PANEL CONTROLS */
+
+.play-instrument-panel .icon-btn{
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  width:28px;
+  height:28px;
+
+  padding:0;
+  margin:0;
+
+  background:transparent;
+
+  border:0;
+  border-radius:0;
+
+  box-shadow:none;
+
+  font-size:14px;
+
+  color:#4E79BD;
+
+}
+
+
+/* INACTIVE OPTIMIZER */
+
+.play-instrument-panel #optimize:disabled{
+
+  opacity:0.4;
+
+  cursor:default;
+
+}
+
+
+/* INTERACTION HINT BELOW BOARD */
+
+.play-interaction-hint{
+
+  text-align:center;
+
+  font-size:10px;
+  font-weight:400;
+
+  color:#52657d;
+
+  padding:8px 0;
+
+}
+
+
+
+
+
+
+
+
+/* =====================================================
+   SNAP · INSTRUMENT SELECTION CONTROLS
+===================================================== */
+
+/* REMOVE COIN */
+
+#selection-remove{
+
+  color:#a84b43;
+
+  font-size:11px;
+  font-weight:600;
+
+  background:transparent;
+
+  cursor:pointer;
+
+}
+
+
+/* SEARCH CONTAINER */
+
+.selection-search{
+
+  height:34px;
+  min-height:34px;
+
+  padding:0 10px;
+
+  box-sizing:border-box;
+
+  align-items:center;
+
+}
+
+
+/* SEARCH INPUT */
+
+#selection-search{
+
+  height:100%;
+  min-height:0;
+
+  padding:0;
+
+  font-size:12px;
+
+  box-sizing:border-box;
+
+}
+
+/* =====================================================
+   SNAP · SELECTION COINS · INSTRUMENT NAMES
+===================================================== */
+
+.selection-coin-item{
+
+  width:76px;
+  min-width:76px;
+
+}
+
+.selection-coin-item .selection-coin-name{
+
+  display:-webkit-box;
+
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+
+  white-space:normal;
+
+  overflow:hidden;
+
+  font-size:9px;
+  font-weight:400;
+  line-height:1.2;
+
+  text-align:center;
+
+  width:100%;
+  height:22px;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* SELECTION · INSTRUMENT METADATA */
+
+.selection-instrument-meta{
+
+  display:block;
+
+  font-size:9px;
+  font-weight:400;
+  line-height:1.5;
+
+  color:#52657d;
+
+  white-space:normal;
+
+  overflow-wrap:anywhere;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -4144,9 +4559,6 @@
 
 <div id="playAllocation">
 
-
-
-
   <!-- PORTFOLIO PLAY CONTROLS -->
 
   <div class="play-controls">
@@ -4171,203 +4583,234 @@
 
       <button class="denom active" data-denom="10">10%</button>
 
-<button class="denom" data-denom="20">20%</button>
+      <button class="denom" data-denom="20">20%</button>
 
     </div>
 
   </div>
 
 
+  <!-- =====================================================
+       PLAY · INSTRUMENT FEEDBACK PANEL
+  ===================================================== -->
 
-<!-- =====================================================
-     PLAY · ALLOCATION BOARD
-===================================================== -->
+  <div class="play-instrument-panel">
 
-<div class="board">
+    <button
+      type="button"
+      class="icon-btn"
+      id="reset"
+      aria-label="Clear all"
+      title="Clear all">
 
-  <!-- 0 · US EQUITY · CLASS 8 -->
+      ♜
 
-  <div class="board-col" data-col="0" style="--c:#4e79bd">
+    </button>
 
-    <div class="board-head">
-      <span>◎</span>
-      USA
-    </div>
+    <span
+      id="play-instrument-name"
+      role="status"
+      aria-live="polite">
 
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="0:0" aria-label="Add US Equity coin">+</button>
-    </div>
+      Tap to add an instrument
 
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="0:1" aria-label="Add US Equity coin">+</button>
-    </div>
+    </span>
 
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="0:2" aria-label="Add US Equity coin">+</button>
-    </div>
+    <button
+      type="button"
+      class="icon-btn"
+      id="optimize"
+      aria-label="Optimizer"
+      title="Optimizer"
+      disabled>
 
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="0:3" aria-label="Add US Equity coin">+</button>
-    </div>
+      ☷
 
-    <output>0%</output>
-
-  </div>
-
-
-  <!-- 1 · EUROPE EQUITY · CLASS 9 -->
-
-  <div class="board-col" data-col="1" style="--c:#46a6a0">
-
-    <div class="board-head">
-      <span>◎</span>
-      Europe
-    </div>
-
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="1:0" aria-label="Add Europe Equity coin">+</button>
-    </div>
-
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="1:1" aria-label="Add Europe Equity coin">+</button>
-    </div>
-
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="1:2" aria-label="Add Europe Equity coin">+</button>
-    </div>
-
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="1:3" aria-label="Add Europe Equity coin">+</button>
-    </div>
-
-    <output>0%</output>
+    </button>
 
   </div>
 
 
-  <!-- 2 · EM EQUITY · CLASS 18 -->
+  <!-- =====================================================
+       PLAY · ALLOCATION BOARD
+  ===================================================== -->
 
-  <div class="board-col" data-col="2" style="--c:#8296b1">
+  <div class="board">
 
-    <div class="board-head">
-      <span>◎</span>
-      EM
+    <!-- 0 · US EQUITY -->
+
+    <div class="board-col" data-col="0" style="--c:#4e79bd">
+
+      <div class="board-head">
+        <span>◎</span>
+        <span class="board-label">USA</span>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="0:0" aria-label="Add US Equity coin">+</button>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="0:1" aria-label="Add US Equity coin">+</button>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="0:2" aria-label="Add US Equity coin">+</button>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="0:3" aria-label="Add US Equity coin">+</button>
+      </div>
+
+      <output>0%</output>
+
     </div>
 
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="2:0" aria-label="Add EM Equity coin">+</button>
+
+    <!-- 1 · EUROPE EQUITY -->
+
+    <div class="board-col" data-col="1" style="--c:#46a6a0">
+
+      <div class="board-head">
+        <span>◎</span>
+        <span class="board-label">Europe</span>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="1:0" aria-label="Add Europe Equity coin">+</button>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="1:1" aria-label="Add Europe Equity coin">+</button>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="1:2" aria-label="Add Europe Equity coin">+</button>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="1:3" aria-label="Add Europe Equity coin">+</button>
+      </div>
+
+      <output>0%</output>
+
     </div>
 
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="2:1" aria-label="Add EM Equity coin">+</button>
+
+    <!-- 2 · EM EQUITY -->
+
+    <div class="board-col" data-col="2" style="--c:#8296b1">
+
+      <div class="board-head">
+        <span>◎</span>
+        <span class="board-label">EM</span>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="2:0" aria-label="Add EM Equity coin">+</button>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="2:1" aria-label="Add EM Equity coin">+</button>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="2:2" aria-label="Add EM Equity coin">+</button>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="2:3" aria-label="Add EM Equity coin">+</button>
+      </div>
+
+      <output>0%</output>
+
     </div>
 
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="2:2" aria-label="Add EM Equity coin">+</button>
+
+    <!-- 3 · BONDS -->
+
+    <div class="board-col" data-col="3" style="--c:#d6b66b">
+
+      <div class="board-head">
+        <span>▤</span>
+        <span class="board-label">Bonds</span>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="3:0" aria-label="Add Bonds coin">+</button>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="3:1" aria-label="Add Bonds coin">+</button>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="3:2" aria-label="Add Bonds coin">+</button>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="3:3" aria-label="Add Bonds coin">+</button>
+      </div>
+
+      <output>0%</output>
+
     </div>
 
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="2:3" aria-label="Add EM Equity coin">+</button>
-    </div>
 
-    <output>0%</output>
+    <!-- 4 · SINGLE STOCKS -->
+
+    <div class="board-col" data-col="4" style="--c:#a080c5">
+
+      <div class="board-head">
+        <span>▥</span>
+        <span class="board-label">Stocks</span>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="4:0" aria-label="Add Stocks coin">+</button>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="4:1" aria-label="Add Stocks coin">+</button>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="4:2" aria-label="Add Stocks coin">+</button>
+      </div>
+
+      <div class="slot-cell">
+        <button class="coin-slot" data-slot="4:3" aria-label="Add Stocks coin">+</button>
+      </div>
+
+      <output>0%</output>
+
+    </div>
 
   </div>
 
 
-  <!-- 3 · GOVERNMENT BONDS · CLASS 1 -->
+  <!-- PLAY · INTERACTION HINT -->
 
-  <div class="board-col" data-col="3" style="--c:#d6b66b">
+  <div class="play-interaction-hint">
 
-    <div class="board-head">
-      <span>▤</span>
-      Gov. Bonds
-    </div>
-
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="3:0" aria-label="Add Government Bonds coin">+</button>
-    </div>
-
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="3:1" aria-label="Add Government Bonds coin">+</button>
-    </div>
-
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="3:2" aria-label="Add Government Bonds coin">+</button>
-    </div>
-
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="3:3" aria-label="Add Government Bonds coin">+</button>
-    </div>
-
-    <output>0%</output>
+    Tap to add · double tap to remove.
 
   </div>
 
 
-  <!-- 4 · SINGLE STOCKS · CLASS 100 -->
+  <!-- PLAY · CONTINUE -->
 
-  <div class="board-col" data-col="4" style="--c:#a080c5">
+  <button
+    class="primary"
+    id="view-portfolio"
+    data-go="results"
+    disabled>
 
-    <div class="board-head">
-      <span>▥</span>
-      Stocks
-    </div>
+    VIEW PORTFOLIO →
 
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="4:0" aria-label="Add Stocks coin">+</button>
-    </div>
-
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="4:1" aria-label="Add Stocks coin">+</button>
-    </div>
-
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="4:2" aria-label="Add Stocks coin">+</button>
-    </div>
-
-    <div class="slot-cell">
-      <button class="coin-slot" data-slot="4:3" aria-label="Add Stocks coin">+</button>
-    </div>
-
-    <output>0%</output>
-
-  </div>
-
-</div>
-
-
-<!-- =====================================================
-     PLAY · INTERACTION CONTROLS
-===================================================== -->
-
-<div class="play-tools">
-
-  <button class="icon-btn" id="reset" aria-label="Reset">
-    ♜
   </button>
 
-  <span>Tap to add · double tap to remove.</span>
-
-  <button class="icon-btn" id="optimize" aria-label="Optimize">
-    ☷
-  </button>
-
 </div>
-
-
-<button
-  class="primary"
-  id="view-portfolio"
-  data-go="results"
-  disabled>
-
-  VIEW PORTFOLIO →
-
-</button>
-
-</div>
-
 <!-- =====================================================
      PLAY · INSTRUMENT SELECTION
 ===================================================== -->
@@ -10275,16 +10718,22 @@ function renderSelectionCoins(){
       formatCoinLabel(coin.value);
 
 
-    const ticker =
-      document.createElement('small');
+const label =
+  document.createElement('small');
 
-    ticker.textContent =
+label.className = "selection-coin-name";
 
-      (coin.instrument.tickerExchange || '')
-        .split('.')[0];
+const name =
+  coin.instrument.instrumentName ||
+  coin.instrument.name ||
+  coin.instrument.tickerExchange ||
+  "";
 
+label.textContent = name;
 
-    button.append(circle, ticker);
+label.title = name;
+
+button.append(circle, label);
 
 
     button.onclick = () => {
@@ -10364,11 +10813,12 @@ function renderPlayHeaders(){
 
       iconEl.textContent = icon;
 
-      const labelEl =
-        document.createElement('span');
+const labelEl =
+  document.createElement('span');
 
-      labelEl.textContent = label;
+labelEl.className = "board-label";
 
+labelEl.textContent = label;
       // MAJOR ASSET CLASS
 
 const majorEl =
@@ -10838,12 +11288,49 @@ function renderSelectionAlternatives(){
 
       instrument.tickerExchange;
 
+const details =
+  document.createElement('small');
 
-    const ticker =
-      document.createElement('small');
+details.className = "selection-instrument-meta";
 
-    ticker.textContent =
-      instrument.tickerExchange;
+
+const metaParts = [
+
+  instrument.typeLabel,
+
+  instrument.isin,
+
+  instrument.ccy,
+
+  typeof instrument.isAcc === "boolean"
+    ? (instrument.isAcc ? "Acc" : "Dist")
+    : "",
+
+  typeof instrument.isActive === "boolean"
+    ? (instrument.isActive ? "Active" : "Passive")
+    : "",
+
+  instrument.costs != null &&
+  instrument.costs !== "" &&
+  Number.isFinite(Number(instrument.costs))
+
+    ? Number(instrument.costs).toFixed(2) + "%"
+
+    : ""
+
+];
+
+
+details.textContent =
+
+  metaParts
+
+    .filter(v => v != null && v !== "")
+
+    .join(" · ");
+
+
+meta.append(name, details);
 
 
     meta.append(name, ticker);
@@ -14256,7 +14743,29 @@ function createCoin(col, value){
 
 
 
+/* =====================================================
+   PLAY · LATEST DROPPED INSTRUMENT
+===================================================== */
 
+function renderDroppedInstrument(coin){
+
+  const el =
+    document.getElementById("play-instrument-name");
+
+  if(!el) return;
+
+  const name =
+    coin?.instrument?.instrumentName || "";
+
+  el.textContent = name || (
+    lang === "da"
+      ? "Tryk for at tilføje et instrument"
+      : "Tap to add an instrument"
+  );
+
+  el.title = name;
+
+}
 
 
 
@@ -14363,7 +14872,7 @@ document.querySelector('#play .board')
 
 
     coins[col].push(coin);
-
+renderDroppedInstrument(coin);	
 
     updatePlayPortfolio();
 
@@ -14413,6 +14922,8 @@ $('redo').onclick = () => {
 
 // RESET
 
+// RESET
+
 $('reset').onclick = () => {
 
   rememberBoard();
@@ -14423,10 +14934,11 @@ $('reset').onclick = () => {
 
   resetBoardRows();
 
+  renderDroppedInstrument(null);
+
   updatePlayPortfolio();
 
 };
-
 
 // UNIT TOGGLE · DKK / %
 
