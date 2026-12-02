@@ -15823,41 +15823,158 @@ if(id === "setup"){
    WEALTH PLAN BASKET
 ===================================================== */
 
+/* =====================================================
+   WEALTH PLAN BASKET · RESOLVE SELECTED PORTFOLIOS
+===================================================== */
+
 function getWealthPlanBasket(){
 
-  return boxes()
-
-    .filter(box => box.checked)
-
-    .map(box => {
-
-      const modelNo =
-        Number(box.dataset.modelNo);
+  const normalize = value =>
+    String(value ?? "").trim().toLowerCase();
 
 
-      /* SAVED CUSTOM PLAN */
+  /* OBJECTIVE STRATEGY MAPPING */
 
-      if(modelNo === 100){
+  const strategyMapping = {
 
-        return CUSTOM_PORTFOLIO.arrayHoldings.length
+    build: [
+      "niAggressiv",
+      "niBalanceret",
+      "niTycho",
+      "niTuring",
+      "niOppenheimer"
+    ],
 
-          ? CUSTOM_PORTFOLIO
+    use: [
+      "niDefensiv",
+      "niBalanceret",
+      "niBohr",
+      "niOrsted",
+      "niTycho"
+    ]
 
-          : null;
-
-      }
+  };
 
 
-      /* PROFESSIONAL PLAN */
+  /* SELECTED PROVIDERS */
 
-      return PORTFOLIO_STATE.byModelNo.get(modelNo);
+  const selectedIssuers = new Set(
 
-    })
+    boxes()
 
-    .filter(Boolean);
+      .filter(b => b.checked)
+
+      .map(b => normalize(b.value))
+
+  );
+
+
+  /* RESOLVE PROFESSIONAL PORTFOLIOS */
+
+  const plans = PORTFOLIO_STATE.all.filter(p => {
+
+    const modelNo = Number(p.modelNo);
+
+    const issuer = normalize(p.anchorIssuerId);
+
+    let providerKey = issuer;
+
+
+    /* NEPTOON STRATEGIC */
+
+    if(issuer === "neptoon" && modelNo >= 0 && modelNo <= 2){
+
+      providerKey = "neptoonstrategic";
+
+    }
+
+
+    /* NEPTOON TACTICAL */
+
+    if(issuer === "neptoon" && modelNo >= 3 && modelNo <= 7){
+
+      providerKey = "neptoontactical";
+
+    }
+
+
+    /* PROVIDER SELECTION */
+
+    if(!selectedIssuers.has(providerKey)){
+
+      return false;
+
+    }
+
+
+    /* BUILD MY OWN · NO OBJECTIVE RESTRICTION */
+
+    if(track === 1){
+
+      return true;
+
+    }
+
+
+    /* PROFESSIONAL GATE · BUILD / USE */
+
+    return strategyMapping[objective]?.includes(
+
+      p.anchorStrategyId
+
+    ) ?? false;
+
+  });
+
+
+  /* SAVED CUSTOM PORTFOLIO */
+
+  if(
+
+    track === 1 &&
+
+    selectedIssuers.has("customized") &&
+
+    CUSTOM_PORTFOLIO.arrayHoldings?.length
+
+  ){
+
+    plans.push(CUSTOM_PORTFOLIO);
+
+  }
+
+
+  /* REMOVE DUPLICATES AND SORT */
+
+  const basket = Array.from(
+
+    new Map(
+
+      plans.map(p => [Number(p.modelNo), p])
+
+    ).values()
+
+  ).sort((a,b) => a.modelNo - b.modelNo);
+
+
+  /* CONTROL LOG */
+
+  console.table(basket.map(p => ({
+
+    modelNo: p.modelNo,
+
+    issuerName: p.issuerName,
+
+    modelLabel: p.modelLabel,
+
+    strategy: p.anchorStrategyId
+
+  })));
+
+
+  return basket;
 
 }
-
 
 function renderMarketStrip(){
 
