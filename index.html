@@ -12909,66 +12909,103 @@ function normalizePortfolioKey(value){
 }
 
 function show(id){
-  if(id==='welcome') track=0;
-  if(id==='providers') configureProviders();
-if(id === "play") updatePlayPortfolio();
-  if(id==='results') paintHoldings();
-if(id === "delivery") fillBasket();
-  const navOn=track===1&&['universe','setup','play','results','providers','delivery','preview'].includes(id);
-  $('bottom-nav').hidden=!navOn;$('app').classList.toggle('has-nav',navOn);
-  $('bottom-nav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.go===({universe:'setup',delivery:'providers',preview:'providers'}[id]||id)));
-  document.querySelectorAll('#app .screen').forEach(s=>s.hidden=s.id!==id);
-  window.scrollTo(0,0);
 
-/* INITIALIZE PORTFOLIO HISTORY */
+  /* GUARD · REQUIRE FULL ALLOCATION */
 
-if(id === "results"){
+  if(
+    id === "results" &&
+    Math.abs(allocated() - 100) > 0.000001
+  ){
+    return;
+  }
 
-  const historyView =
-    document.getElementById("history");
+  if(id === "welcome") track = 0;
+  if(id === "providers") configureProviders();
+  if(id === "play") updatePlayPortfolio();
+  if(id === "results") paintHoldings();
+  if(id === "delivery") fillBasket();
 
-  if(historyView && !historyView.hidden){
+  const navOn =
+    track === 1 &&
+    [
+      "universe",
+      "setup",
+      "play",
+      "results",
+      "providers",
+      "delivery",
+      "preview"
+    ].includes(id);
 
-    initCustomHistory().catch(err => {
+  $("bottom-nav").hidden = !navOn;
 
-      console.error(
-        "SNAP · HISTORY INIT FAILED",
-        err
-      );
+  $("app").classList.toggle("has-nav", navOn);
 
-    });
+  $("bottom-nav")
+    .querySelectorAll("button")
+    .forEach(b => b.classList.toggle(
+      "active",
+      b.dataset.go === ({
+        universe: "setup",
+        delivery: "providers",
+        preview: "providers"
+      }[id] || id)
+    ));
+
+  document
+    .querySelectorAll("#app .screen")
+    .forEach(s => s.hidden = s.id !== id);
+
+  window.scrollTo(0, 0);
+
+
+  /* INITIALIZE PORTFOLIO HISTORY */
+
+  if(id === "results"){
+
+    const historyView =
+      document.getElementById("history");
+
+    if(historyView && !historyView.hidden){
+
+      initCustomHistory().catch(err => {
+
+        console.error(
+          "SNAP · HISTORY INIT FAILED",
+          err
+        );
+
+      });
+
+    }
+
+  }
+
+
+  /* PDF PREVIEW */
+
+  if(id === "preview"){
+
+    renderWealthPlanPreview();
+
+  }else{
+
+    PDF_PREVIEW_RUN++;
 
   }
 
 }
 
-if(id === "preview"){
 
-  renderWealthPlanPreview();
-
-}else{
-
-  PDF_PREVIEW_RUN++;
-
-}
+/* =====================================================
+   WEALTH PLAN BASKET
+===================================================== */
 
 function getWealthPlanBasket(){
 
-  return PORTFOLIO_STATE.all.slice(0,3);
+  return PORTFOLIO_STATE.all.slice(0, 3);
 
 }
-
-if(
-  id === 'results' &&
-  Math.abs(allocated() - 100) > 0.000001
-){
-
-  return;
-
-}
-
-}
-
 function renderMarketStrip(){
 
   const bindings = [
