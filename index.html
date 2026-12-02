@@ -3571,6 +3571,212 @@
 
 
 
+/* =====================================================
+   UNIVERSE · LOCKED DROPDOWNS
+===================================================== */
+
+#universe select:disabled{
+
+  background:#E9E9E9 !important;
+
+  color:#8491A2 !important;
+
+  opacity:1 !important;
+
+  cursor:default;
+
+}
+
+#universe select:not(:disabled){
+
+  background:#ffffff;
+
+  color:#344b68;
+
+  cursor:pointer;
+
+}
+
+
+
+/* =====================================================
+   SETUP · PROFESSIONAL RISK PREFERENCE
+===================================================== */
+
+.pro-risk-selector{
+
+  display:grid;
+
+  grid-template-columns:repeat(5,minmax(0,1fr));
+
+  gap:4px;
+
+  margin:12px 0 8px;
+
+}
+
+.pro-risk-selector button{
+
+  min-width:0;
+
+  height:32px;
+
+  padding:0 2px;
+
+  background:#E9E9E9;
+
+  border:1px solid #D6DFEA;
+
+  border-radius:0;
+
+  color:#344b68;
+
+  font-size:10px;
+
+  font-weight:400;
+
+  cursor:pointer;
+
+}
+
+.pro-risk-selector button.active{
+
+  background:#4E79BD;
+
+  border-color:#4E79BD;
+
+  color:#ffffff;
+
+}
+
+.pro-risk-selector button:not(.active):hover{
+
+  background:#DCE5EF;
+
+}
+
+
+/* PRO PLAN · UNAVAILABLE STATE */
+
+#pro-risk-panel.unavailable{
+
+  opacity:0.45;
+
+}
+
+#pro-risk-panel button:disabled{
+
+  cursor:default;
+
+  pointer-events:none;
+
+}
+
+#optimize:disabled{
+
+  opacity:0.35;
+
+  cursor:default;
+
+}
+
+
+
+/* =====================================================
+   PLAY · CUSTOM / PRO PLAN IDENTITY
+===================================================== */
+
+.play-instrument-panel{
+
+  height:auto;
+
+  min-height:54px;
+
+  grid-template-columns:28px minmax(0,1fr) 28px;
+
+  grid-template-rows:auto auto;
+
+  gap:3px 6px;
+
+  padding:4px;
+
+}
+
+.play-plan-identity{
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  justify-content:center;
+
+  min-width:0;
+
+  gap:2px;
+
+}
+
+#play-plan-mode{
+
+  font-size:10px;
+
+  font-weight:500;
+
+  letter-spacing:0.8px;
+
+  color:#4E79BD;
+
+}
+
+#play-plan-name{
+
+  max-width:100%;
+
+  font-size:11px;
+
+  font-weight:500;
+
+  color:#344b68;
+
+  white-space:nowrap;
+
+  overflow:hidden;
+
+  text-overflow:ellipsis;
+
+}
+
+#play-instrument-name{
+
+  grid-column:1 / -1;
+
+  border-top:1px solid #C4CFDD;
+
+  padding:5px 4px 2px;
+
+  font-size:10px;
+
+  text-align:center;
+
+}
+
+#optimize{
+
+  font-size:20px;
+
+}
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -4302,12 +4508,6 @@
 
     <p class="kicker">YOUR STARTING POINT</p>
 
-    <h1>Set your key assumptions.</h1>
-
-    <div class="rule"></div>
-
-    <p>Define your amount, savings and horizon before we create your portfolio.</p>
-
   </div>
 
 
@@ -4406,6 +4606,55 @@
 
   </article>
 
+<!-- PROFESSIONAL PLANS · RISK PREFERENCE -->
+
+<article class="card assumption" id="pro-risk-panel">
+
+  <div class="assumption-head">
+
+    <span class="class-icon">◇</span>
+
+    <b>Risk preference</b>
+
+    <output
+      class="value-chip"
+      id="pro-risk-value"
+    >Medium</output>
+
+  </div>
+
+  <div
+    class="pro-risk-selector"
+    id="pro-risk-selector"
+    role="group"
+    aria-label="Professional plans risk preference"
+  >
+
+    <button type="button" data-pro-risk="1" aria-pressed="false">
+      Very low
+    </button>
+
+    <button type="button" data-pro-risk="2" aria-pressed="false">
+      Low
+    </button>
+
+    <button type="button" data-pro-risk="3" class="active" aria-pressed="true">
+      Medium
+    </button>
+
+    <button type="button" data-pro-risk="4" aria-pressed="false">
+      High
+    </button>
+
+    <button type="button" data-pro-risk="5" aria-pressed="false">
+      Very high
+    </button>
+
+  </div>
+
+  <small>ⓘ Applies to professional plans only.</small>
+
+</article>
 
   <!-- MARKET OUTLOOK -->
 
@@ -4617,42 +4866,47 @@
        PLAY · INSTRUMENT FEEDBACK PANEL
   ===================================================== -->
 
-  <div class="play-instrument-panel">
+<!-- PLAY · PLAN IDENTITY AND INSTRUMENT FEEDBACK -->
 
-    <button
-      type="button"
-      class="icon-btn"
-      id="reset"
-      aria-label="Clear all"
-      title="Clear all">
+<div class="play-instrument-panel">
 
-      ♜
+  <button
+    type="button"
+    class="icon-btn"
+    id="reset"
+    aria-label="Clear all"
+    title="Clear all"
+  >♜</button>
 
-    </button>
 
-    <span
-      id="play-instrument-name"
-      role="status"
-      aria-live="polite">
+  <div class="play-plan-identity">
 
-      Tap to add an instrument
-
+    <span id="play-plan-mode">
+      CUSTOM PLAN
     </span>
 
-    <button
-      type="button"
-      class="icon-btn"
-      id="optimize"
-      aria-label="Optimizer"
-      title="Optimizer"
-      disabled>
-
-      ☷
-
-    </button>
+    <span id="play-plan-name" hidden></span>
 
   </div>
 
+
+  <button
+    type="button"
+    class="icon-btn"
+    id="optimize"
+    aria-label="Next professional plan"
+    title="Next professional plan"
+    disabled
+  >↻</button>
+
+
+  <span
+    id="play-instrument-name"
+    role="status"
+    aria-live="polite"
+  >Tap to add an instrument</span>
+
+</div>
 
   <!-- =====================================================
        PLAY · ALLOCATION BOARD
@@ -6304,6 +6558,8 @@ document.addEventListener(
    SNAP · INSTRUMENT HISTORY · GLOBAL STATE
 ===================================================== */
 
+let proPlanEligible = true;
+
 const INSTRUMENT_HISTORY_URL =
   "https://neptooninvest.github.io/neptoon-data/instrument_history_v1.json";
 
@@ -6325,15 +6581,14 @@ const INSTRUMENT_HISTORY_STATE = {
 /* =====================================================
    DEFAULT INVESTMENT UNIVERSE
 ===================================================== */
-
 const DEFAULT_UNIVERSE = [
 
   {
     col: 0,
     key: "usEquity",
-    label_en: "USA",
-    label_da: "USA",
-    classNos: [8],
+    label_en: "USA/Global",
+    label_da: "USA/Global",
+    classNos: [8,17,19,25,26,27,28],
     color: "#4E79BD"
   },
 
@@ -6342,16 +6597,16 @@ const DEFAULT_UNIVERSE = [
     key: "europeEquity",
     label_en: "Europe",
     label_da: "Europa",
-    classNos: [9],
+    classNos: [5,6,7,9,10,11],
     color: "#46A6A0"
   },
 
   {
     col: 2,
     key: "emergingEquity",
-    label_en: "EM",
-    label_da: "EM",
-    classNos: [14,15,16,18],
+    label_en: "EM/Alt",
+    label_da: "EM/Alt",
+    classNos: [12,13,14,15,16,18,20,21,22,23,24],
     color: "#8296B1"
   },
 
@@ -6374,7 +6629,6 @@ const DEFAULT_UNIVERSE = [
   }
 
 ];
-
 /* =====================================================
    ACTIVE INVESTMENT UNIVERSE
 ===================================================== */
@@ -6419,7 +6673,23 @@ const DEFAULT_EQ_CLASS_NOS = [
 /* =====================================================
    SNAP · PLAY · UI STATE
 ===================================================== */
+/* =====================================================
+   PRO PLAN · STATIC RISK MAPPING
+===================================================== */
 
+const PRO_RISK_MAPPING = {
+
+  1: ["niBohr", "niØrsted"],
+
+  2: ["niDefensiv"],
+
+  3: ["niBalanceret"],
+
+  4: ["niAggressiv"],
+
+  5: ["niTuring", "niOppenheimer"]
+
+};
 /* =====================================================
    SNAP · PLAY · UI STATE
 ===================================================== */
@@ -6535,6 +6805,7 @@ let stateWealthScenarios = {
 };
 
 let lang = "en";
+let customPreference = 3;
 
 /* =====================================================
    SNAP · INVESTMENT CATEGORY DICTIONARY
@@ -6546,8 +6817,8 @@ const UNIVERSE_CATEGORIES = [
 
   {
     key: "usEquity",
-    label_en: "USA",
-    label_da: "USA",
+    label_en: "USA/Global",
+    label_da: "USA/Global",
     name_en: "US Equities",
     name_da: "USA Aktier",
     classNos: [8]
@@ -6602,8 +6873,8 @@ const UNIVERSE_CATEGORIES = [
     key: "emergingEquity",
     label_en: "EM",
     label_da: "EM",
-    name_en: "Emerging Market Equities",
-    name_da: "Emerging Markets Aktier",
+    name_en: "Emerging Equities and Alternatives",
+    name_da: "Emerging Aktier og Alternativer",
     classNos: [14,15,16,18]
   },
 
@@ -9503,6 +9774,60 @@ function benchmarkWeight(){
 /* =====================================================
    SNAP · BENCHMARK · GET REPRESENTATIVE
 ===================================================== */
+function bindProRiskPreference(){
+
+  const labels = {
+
+    1: "Very low",
+    2: "Low",
+    3: "Medium",
+    4: "High",
+    5: "Very high"
+
+  };
+
+
+  const buttons =
+    document.querySelectorAll("[data-pro-risk]");
+
+  const output =
+    $("pro-risk-value");
+
+
+  buttons.forEach(button => {
+
+    button.onclick = () => {
+
+      customPreference =
+        Number(button.dataset.proRisk);
+
+
+      buttons.forEach(btn => {
+
+        const active =
+          Number(btn.dataset.proRisk) === customPreference;
+
+        btn.classList.toggle("active", active);
+
+        btn.setAttribute("aria-pressed", String(active));
+
+      });
+
+
+      output.textContent =
+        labels[customPreference];
+
+
+      console.log(
+        "CUSTOM RISK PREFERENCE",
+        customPreference
+      );
+
+    };
+
+  });
+
+}
 
 function getBenchmark(){
 
@@ -11238,6 +11563,44 @@ return pool.slice(0, query ? 8 : 5);
    PLAY · RENDER ALTERNATIVES
 ===================================================== */
 
+function bindUniverseCustomize(){
+
+  const button =
+    document.getElementById("signup");
+
+  const selects =
+    document.querySelectorAll("#universe select");
+
+  if(!button) return;
+
+
+  // DEFAULT · LOCK ALL DROPDOWNS
+
+  selects.forEach(select => {
+
+    select.disabled = true;
+
+  });
+
+
+  // CUSTOMIZE · UNLOCK ALL DROPDOWNS
+
+  button.onclick = () => {
+
+    selects.forEach(select => {
+
+      select.disabled = false;
+
+    });
+
+    button.textContent = "UNLOCKED";
+
+    button.disabled = true;
+
+  };
+
+}
+
 function renderSelectionAlternatives(){
 
   const {col, coinIndex, search} =
@@ -12736,6 +13099,57 @@ if(!arrayHoldings.length){
 
 }
 
+
+/* =====================================================
+   SNAP · PRO PLAN · UNIVERSE ELIGIBILITY
+===================================================== */
+
+function updateProPlanEligibility(){
+
+  proPlanEligible =
+
+    ACTIVE_UNIVERSE.length === DEFAULT_UNIVERSE.length &&
+
+    ACTIVE_UNIVERSE.every((config, col) =>
+
+      config.key === DEFAULT_UNIVERSE[col].key
+
+    );
+
+
+  // RISK PREFERENCE PANEL
+
+  const panel =
+    $("pro-risk-panel");
+
+  panel?.classList.toggle(
+    "unavailable",
+    !proPlanEligible
+  );
+
+
+  document.querySelectorAll("[data-pro-risk]")
+    .forEach(button => {
+
+      button.disabled = !proPlanEligible;
+
+    });
+
+
+  // PRO PLAN BUTTON
+
+  $("optimize").disabled =
+
+    !proPlanEligible || allocated() > 0;
+
+
+  console.log(
+    "PRO PLAN ELIGIBLE",
+    proPlanEligible
+  );
+
+}
+
  function normInv(p) {
   if (!(p > 0 && p < 1)) {
     throw new Error("normInv requires 0 < p < 1");
@@ -13629,6 +14043,12 @@ function show(id){
     .forEach(s => s.hidden = s.id !== id);
 
   window.scrollTo(0, 0);
+
+if(id === "setup"){
+
+  updateProPlanEligibility();
+
+}
 
 
   /* INITIALIZE PORTFOLIO HISTORY */
@@ -15006,13 +15426,6 @@ $('optimize').onclick = () => {
 };
 
 
-// FREE ACCOUNT SIGNUP
-
-$('signup').onclick = () => {
-
-  alert('Free account registration will be connected later.');
-
-};
 
 
 /* =====================================================
@@ -16334,6 +16747,9 @@ function paintBoard(){
   renderPlayHeaders();
   syncBoardRows();
 
+$("optimize").disabled =  !proPlanEligible || allocated() > 0;
+
+
   const rowCount =
     document.querySelector('.board-col')
       .querySelectorAll('[data-slot]').length;
@@ -16470,8 +16886,10 @@ updateSelection();
 bindWealthPlanEmail();
 bindProviderSelection();
 renderUniversePreferences();
+bindUniverseCustomize();
 
 bindUniversePreferences();
+bindProRiskPreference();
 
 $("pdf-preview-receive").onclick = () => {
 
