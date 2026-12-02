@@ -3901,7 +3901,81 @@
 }
 
 
+/* =====================================================
+   PLAY · SAVE PLAN PANEL
+===================================================== */
 
+.play-save-panel{
+  margin:12px 0 16px;
+  padding:10px 0;
+  border-top:1px solid #C4CFDD;
+}
+
+.play-save-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.6px;
+  color:#4E79BD;
+}
+
+#save-plan-status{
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:0;
+  color:#7089AA;
+}
+
+.play-save-controls{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 76px;
+  gap:6px;
+}
+
+#save-plan-name{
+  width:100%;
+  min-width:0;
+  height:34px;
+  box-sizing:border-box;
+  padding:0 10px;
+  border:1px solid #C4CFDD;
+  border-radius:0;
+  background:#FFFFFF;
+  color:#344B68;
+  font-size:12px;
+  font-weight:400;
+}
+
+#save-plan{
+  height:34px;
+  border:1px solid #4E79BD;
+  border-radius:0;
+  background:#4E79BD;
+  color:#FFFFFF;
+  font-size:11px;
+  font-weight:500;
+  cursor:pointer;
+}
+
+#save-plan:disabled,
+#save-plan-name:disabled{
+  background:#D9E2ED;
+  border-color:#C4CFDD;
+  color:#91A6C0;
+  opacity:1;
+  cursor:default;
+}
+
+#save-plan-hint{
+  margin-top:7px;
+  font-size:10px;
+  line-height:1.5;
+  color:#7089AA;
+  text-align:center;
+}
 
 
 
@@ -5219,25 +5293,61 @@
 
 
   <!-- PLAY · INTERACTION HINT -->
+<!-- PLAY · SAVE CUSTOM PLAN -->
 
-  <div class="play-interaction-hint">
+<div class="play-save-panel" id="play-save-panel">
 
-    Tap to add · double tap to remove.
+  <div class="play-save-head">
+
+    <span>SAVE YOUR PLAN</span>
+
+    <span id="save-plan-status">Not saved</span>
 
   </div>
 
+  <div class="play-save-controls">
 
-  <!-- PLAY · CONTINUE -->
+    <input
+      type="text"
+      id="save-plan-name"
+      value="My Wealth Plan"
+      maxlength="40"
+      autocomplete="off"
+      aria-label="Portfolio name"
+      disabled
+    />
 
-  <button
-    class="primary"
-    id="view-portfolio"
-    data-go="results"
-    disabled>
+    <button
+      type="button"
+      id="save-plan"
+      disabled>
 
-    VIEW PORTFOLIO →
+      SAVE
 
-  </button>
+    </button>
+
+  </div>
+
+  <div id="save-plan-hint">
+
+    Allocate 100% to save your plan.
+
+  </div>
+
+</div>
+
+
+<!-- PLAY · CONTINUE -->
+
+<button
+  class="primary"
+  id="view-portfolio"
+  data-go="results"
+  disabled>
+
+  VIEW WEALTH PLAN AND ANALYSIS →
+
+</button>
 
 </div>
 <!-- =====================================================
@@ -6950,6 +7060,8 @@ const PROVIDER_DISPLAY_NAMES = {
    SNAP · GLOBAL WEALTH SCENARIO STATE
 ===================================================== */
 
+let SAVED_CUSTOM_PLAN = null;
+
 let stateWealthScenarios = {
 
   adverse: null,    // P10
@@ -7153,6 +7265,29 @@ const BENCHMARK_MODELS = {
 
 };
 
+/* =====================================================
+   SNAP · CUSTOM PLAY PORTFOLIO
+===================================================== */
+
+const CUSTOM_PLAY_PORTFOLIO = {
+
+  arrayHoldings: [],
+
+  objKeyFigures: null
+
+};
+
+/* =====================================================
+   SNAP · PRO PLAY PORTFOLIO
+===================================================== */
+
+const PRO_PLAY_PORTFOLIO = {
+
+  arrayHoldings: [],
+
+  objKeyFigures: null
+
+};
 
 /* =====================================================
    SNAP · CUSTOM PORTFOLIO · MODEL 100
@@ -7347,6 +7482,37 @@ function boxes(){
 
 }
 
+function fillBasket(){
+
+  const names = boxes()
+    .filter(x => x.checked)
+    .map(x => x.value);
+
+  const count = $("basket-count");
+  const basket = $("basket");
+
+  if(!count || !basket) return;
+
+  count.textContent =
+    `${names.length} ${
+      names.length === 1 ? "plan" : "plans"
+    }`;
+
+  basket.replaceChildren();
+
+  for(const name of names){
+
+    const row =
+      $("basket-row").content.cloneNode(true);
+
+    row.querySelector("strong").textContent =
+      name;
+
+    basket.append(row);
+
+  }
+
+}
 
 
 let objective = 'build';
@@ -9981,9 +10147,138 @@ function bindProviderSelection(){
 
 function syncCustomPortfolioHoldings(){
 
+  CUSTOM_PLAY_PORTFOLIO.arrayHoldings =
+    getHoldingsFromCoins(coins);
+
+}
+
+function syncProPortfolioHoldings(){
+
+  PRO_PLAY_PORTFOLIO.arrayHoldings =
+    getHoldingsFromCoins(proCoins);
+
+}
+/* =====================================================
+   SNAP · SAVE CUSTOM PORTFOLIO · MODEL 100
+===================================================== */
+
+function saveCustomPortfolio(){
+
+  /* GUARD · CUSTOM MODE ONLY */
+
+  if(proPlanActive || proPlanAnimating){
+
+    return;
+
+  }
+
+
+  /* GUARD · FULL ALLOCATION */
+
+  if(Math.abs(allocated() - 100) > 0.000001){
+
+    return;
+
+  }
+
+
+  /* GUARD · VALID PLAY PORTFOLIO */
+
+  if(
+    !CUSTOM_PLAY_PORTFOLIO.arrayHoldings.length ||
+    !CUSTOM_PLAY_PORTFOLIO.objKeyFigures ||
+    CUSTOM_PLAY_PORTFOLIO.objKeyFigures.ok === false
+  ){
+
+    console.warn("CUSTOM PLAY PORTFOLIO NOT READY");
+
+    return;
+
+  }
+
+
+  /* PREPARE INDEPENDENT SNAPSHOT */
+
+  const snapshot =
+    structuredClone(CUSTOM_PLAY_PORTFOLIO);
+
+
+  /* MODEL IDENTITY */
+
+  CUSTOM_PORTFOLIO.modelNo = 100;
+
+  CUSTOM_PORTFOLIO.modelLabel =
+
+    $('save-plan-name').value.trim() ||
+    "My Wealth Portfolio";
+
+
+  /* SAVE HOLDINGS AND EQUILIBRIUM METRICS */
+
+  CUSTOM_PORTFOLIO.arrayHoldings =
+    snapshot.arrayHoldings;
+
+  CUSTOM_PORTFOLIO.objKeyFigures =
+    snapshot.objKeyFigures;
+
+
+  /* INVALIDATE PREVIOUS HISTORICAL DATA */
+
+  CUSTOM_PORTFOLIO.arrayBenchHoldings = [];
+
+  CUSTOM_PORTFOLIO.arrayHistory = [];
+
+  CUSTOM_PORTFOLIO.arrayBuckets = [];
+
+  CUSTOM_PORTFOLIO.objHistStatistics =
+    Object.fromEntries(
+
+      Object.keys(
+        CUSTOM_PORTFOLIO.objHistStatistics
+      ).map(key => [
+
+        key,
+
+        key === "months" ? 0 : null
+
+      ])
+
+    );
+
+
+  /* SAVE CONFIRMATION */
+
+  $('save-plan-name').value =
+    CUSTOM_PORTFOLIO.modelLabel;
+
+  $('save-plan-status').textContent =
+    "Saved";
+
+  $('save-plan-hint').textContent =
+    "Your saved plan is included in your wealth report.";
+
+
+  /* CONTROL LOG */
+
+  console.log(
+    "SNAP · CUSTOM MODEL 100 SAVED",
+    CUSTOM_PORTFOLIO
+  );
+
+
+  return CUSTOM_PORTFOLIO;
+
+}
+
+/* =====================================================
+   SNAP · AGGREGATE HOLDINGS FROM COINS
+===================================================== */
+
+function getHoldingsFromCoins(boardCoins){
+
   const holdingsMap = new Map();
 
-  coins.flat().forEach(coin => {
+  boardCoins.flat().forEach(coin => {
 
     const instrument = coin.instrument;
 
@@ -10009,12 +10304,9 @@ function syncCustomPortfolioHoldings(){
 
   });
 
-  CUSTOM_PORTFOLIO.arrayHoldings =
-    Array.from(holdingsMap.values());
+  return Array.from(holdingsMap.values());
 
 }
-
-
 
 
 
@@ -14551,9 +14843,40 @@ if(id === "setup"){
 
 function getWealthPlanBasket(){
 
-  return PORTFOLIO_STATE.all.slice(0, 3);
+  return boxes()
+
+    .filter(box => box.checked)
+
+    .map(box => {
+
+      const modelNo =
+        Number(box.dataset.modelNo);
+
+
+      /* SAVED CUSTOM PLAN */
+
+      if(modelNo === 100){
+
+        return CUSTOM_PORTFOLIO.arrayHoldings.length
+
+          ? CUSTOM_PORTFOLIO
+
+          : null;
+
+      }
+
+
+      /* PROFESSIONAL PLAN */
+
+      return PORTFOLIO_STATE.byModelNo.get(modelNo);
+
+    })
+
+    .filter(Boolean);
 
 }
+
+
 function renderMarketStrip(){
 
   const bindings = [
@@ -14761,7 +15084,8 @@ function bindWealthPlanEmail(){
          2 · GET SELECTED PORTFOLIOS
       ========================================== */
 
-      const plans = getWealthPlanBasket();
+ const plans = getWealthPlanBasket();
+
 
       if(!Array.isArray(plans) || !plans.length){
 
@@ -15280,37 +15604,6 @@ function refreshInstrumentSelection(){
 
 }
 
-function fillBasket(){
-
-  const names = boxes()
-    .filter(x => x.checked)
-    .map(x => x.value);
-
-  const count = $("basket-count");
-  const basket = $("basket");
-
-  if(!count || !basket) return;
-
-  count.textContent =
-    `${names.length} ${
-      names.length === 1 ? "plan" : "plans"
-    }`;
-
-  basket.replaceChildren();
-
-  for(const name of names){
-
-    const row =
-      $("basket-row").content.cloneNode(true);
-
-    row.querySelector("strong").textContent =
-      name;
-
-    basket.append(row);
-
-  }
-
-}
 
 
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
@@ -17829,6 +18122,12 @@ if ("serviceWorker" in navigator) {
   });
 
 }
+
+$('save-plan').onclick = () => {
+
+  saveCustomPortfolio();
+
+};
 
 </script>
 
