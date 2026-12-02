@@ -4147,7 +4147,40 @@
 
 
 
+/* PLAY BOARD · PRO PLANS BUTTON */
 
+#optimize{
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+
+  gap:6px;
+
+  width:auto;
+  padding:0 6px;
+
+  white-space:nowrap;
+
+}
+
+#optimize .pro-plan-label{
+
+  font-size:9px;
+  font-weight:400;
+  letter-spacing:.5px;
+
+  color:inherit;
+
+}
+
+#optimize .pro-plan-icon{
+
+  font-size:19px;
+  font-weight:400;
+  line-height:1;
+
+}
 
 
 
@@ -5275,14 +5308,17 @@
   </div>
 
 
-  <button
-    type="button"
-    class="icon-btn"
-    id="optimize"
-    aria-label="Next professional plan"
-    title="Next professional plan"
-    disabled
-  >↻</button>
+<button
+  type="button"
+  class="icon-btn"
+  id="optimize"
+  aria-label="Next professional plan"
+  title="Next professional plan"
+  disabled
+>
+  <span class="pro-plan-label">PRO PLANS</span>
+  <span class="pro-plan-icon" aria-hidden="true">↻</span>
+</button>
 
 
   <span
