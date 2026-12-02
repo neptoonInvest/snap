@@ -14376,12 +14376,43 @@ function show(id){
 
   /* GUARD · REQUIRE FULL ALLOCATION */
 
+
+
+/* GUARD · REQUIRE FULL ALLOCATION */
+
+if(id === "results"){
+
+  const boardCoins =
+    proPlanActive ? proCoins : coins;
+
+  const boardAllocated = boardCoins.flat()
+
+    .reduce((sum, coin) => sum + coin.value, 0);
+
+
   if(
-    id === "results" &&
-    Math.abs(allocated() - 100) > 0.000001
+    proPlanAnimating ||
+    Math.abs(boardAllocated - 100) > 0.000001
   ){
+
     return;
+
   }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   if(id === "welcome") track = 0;
   if(id === "providers") configureProviders();
@@ -15744,11 +15775,47 @@ $('redo').onclick = () => {
 
 // RESET
 
+
+
+/* =====================================================
+   PLAY · CLEAR ALL / EXIT PRO PLAN
+===================================================== */
+
 $('reset').onclick = () => {
 
-  rememberBoard();
+  if(proPlanAnimating) return;
 
-  coins = ACTIVE_UNIVERSE.map(() => []);
+
+  // EXIT PROFESSIONAL MODE
+
+  if(proPlanActive){
+
+    proPlanActive = false;
+
+    proCoins = DEFAULT_UNIVERSE.map(() => []);
+
+  }else{
+
+    // CLEAR PERSONAL PORTFOLIO
+
+    rememberBoard();
+
+    coins = ACTIVE_UNIVERSE.map(() => []);
+
+  }
+
+
+  // RESTORE CUSTOM PLAN IDENTITY
+
+  $('play-plan-mode').textContent =
+    "CUSTOM PLAN";
+
+  $('play-plan-name').textContent = "";
+
+  $('play-plan-name').hidden = true;
+
+
+  // RESET BOARD
 
   closeInstrumentSelection();
 
@@ -15819,13 +15886,43 @@ function toggleHoldingsDisplay(){
 
 function paintHoldings(){
 
-  syncCustomPortfolioHoldings();
+  /* SELECT PORTFOLIO SOURCE */
+
+  if(!proPlanActive){
+
+    syncCustomPortfolioHoldings();
+
+  }
+
+
+  const portfolio =
+    proPlanActive
+      ? currentProModel
+      : CUSTOM_PORTFOLIO;
+
+  if(!portfolio) return;
+
+
+  const holdings =
+    portfolio.arrayHoldings;
+
+
+  const boardCoins =
+    proPlanActive ? proCoins : coins;
+
+
+  const universe =
+    proPlanActive
+      ? DEFAULT_UNIVERSE
+      : ACTIVE_UNIVERSE;
+
+
+  const boardAllocated = boardCoins.flat()
+
+    .reduce((sum,coin) => sum + coin.value, 0);
 
 
   /* PORTFOLIO STATE */
-
-  const holdings =
-    CUSTOM_PORTFOLIO.arrayHoldings;
 
   const wealth =
     num('wealth');
@@ -15833,13 +15930,19 @@ function paintHoldings(){
   const currency =
     lang === "da" ? "DKK" : "EUR";
 
-  const weights =
-    ACTIVE_UNIVERSE.map((config,col) =>
-      getColumnWeight(col)
-    );
+
+  const weights = universe.map((config,col) =>
+
+    boardCoins[col].reduce(
+      (sum,coin) => sum + coin.value,
+      0
+    )
+
+  );
+
 
   const names =
-    ACTIVE_UNIVERSE.map(config =>
+    universe.map(config =>
 
       lang === "da"
         ? config.label_da
@@ -15847,9 +15950,9 @@ function paintHoldings(){
 
     );
 
-  const colors =
-    getClassColors();
 
+  const colors =
+    universe.map(config => config.color);
 
   /* HOLDINGS DISPLAY MODE */
 
@@ -15872,9 +15975,8 @@ function paintHoldings(){
 
   /* ALLOCATED CAPITAL */
 
-  $('allocated').textContent =
-    currency + ' ' + fmt(wealth * allocated() / 100);
-
+$('allocated').textContent =
+  currency + ' ' + fmt(wealth * boardAllocated / 100);
 
   /* DONUT CHART */
 
@@ -17429,12 +17531,13 @@ function paintBoard(){
 
 
   // VIEW PORTFOLIO · ALLOCATION VALIDATION
+// VIEW PORTFOLIO · ALLOCATION VALIDATION
 
-  $('view-portfolio').disabled =
+$('view-portfolio').disabled =
 
-    proPlanActive ||
+  proPlanAnimating ||
 
-    Math.abs(allocated() - 100) > 0.000001;
+  Math.abs(boardAllocated - 100) > 0.000001;
 
 }
 
