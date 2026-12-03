@@ -9743,7 +9743,9 @@ function renderLanguageFlag(){
       ? flag.alt === "Dansk"
       : flag.alt === "English";
 
-    flag.style.display = active ? "block" : "none";
+    flag.style.removeProperty("display");
+
+    flag.classList.toggle("active", active);
 
   });
 
