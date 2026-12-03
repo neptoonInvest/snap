@@ -5016,14 +5016,16 @@
 <div class="welcome-hero">
 
   <div>
-
-    <p class="kicker">
+    <p class="kicker"
+       data-lang="mwWelcomeHeroKicker">
       YOUR MONEY. YOUR DECISIONS.
     </p>
 
-    <h1>Turn market moves into better decisions.</h1>
+    <h1 data-lang="mwWelcomeHeroTitle">
+      Turn market moves into better decisions.
+    </h1>
 
-    <p>
+    <p data-lang="mwWelcomeHeroText">
       Build, test and compare investment portfolios
       with professional financial models.
     </p>
@@ -5035,7 +5037,8 @@
       type="button"
       class="hero-install"
       onclick="installSnapApp()"
-      aria-label="Install Neptoon SNAP">
+      aria-label="Install Neptoon SNAP"
+      data-lang-aria-label="mwWelcomeInstallAria">
 
       <svg
         viewBox="0 0 24 24"
@@ -5050,7 +5053,9 @@
 
       </svg>
 
-      <span>Install SNAP</span>
+      <span data-lang="mwWelcomeInstall">
+        Install SNAP
+      </span>
 
     </button>
 
@@ -5061,9 +5066,6 @@
   </svg>
 
 </div>
-
-
-
 
 
 
@@ -8913,7 +8915,17 @@ mwDeliveryEmailTitle: "✉ Send til din e-mail",
 mwDeliveryEmailText: "Modtag en PDF-oversigt over dine valgte formueplaner.",
 mwDeliveryEmailPlaceholder: "Din e-mailadresse",
 mwDeliverySendButton: "Send PDF →",
+/* 01 · WELCOME · HERO */
 
+mwWelcomeHeroKicker: "DINE PENGE. DINE BESLUTNINGER.",
+
+mwWelcomeHeroTitle: "Fra markedsbevægelser til bedre beslutninger.",
+
+mwWelcomeHeroText: "Sammensæt, test og sammenlign investeringsporteføljer med professionelle finansielle modeller.",
+
+mwWelcomeInstall: "Installér SNAP",
+
+mwWelcomeInstallAria: "Installér Neptoon SNAP",
 mwDeliveryPlan: "plan",
 mwDeliveryPlans: "planer",
 
@@ -8983,6 +8995,17 @@ mwUniverseCustomizeText: "Personalize your investment universe beyond the defaul
 mwUniverseCustomizeButton: "CUSTOMIZE",
 
 mwContinue: "CONTINUE →",
+/* 01 · WELCOME · HERO */
+
+mwWelcomeHeroKicker: "YOUR MONEY. YOUR DECISIONS.",
+
+mwWelcomeHeroTitle: "Turn market moves into better decisions.",
+
+mwWelcomeHeroText: "Build, test and compare investment portfolios with professional financial models.",
+
+mwWelcomeInstall: "Install SNAP",
+
+mwWelcomeInstallAria: "Install Neptoon SNAP",
 
 
 /* 03 · SETUP */
@@ -9701,11 +9724,44 @@ function applySnapHowLang(lang){
 }
 	
 
+/* =====================================================
+   LANGUAGE · ACTIVE NATIONAL FLAG
+===================================================== */
 
+function renderLanguageFlag(){
+
+  const button = $("language");
+
+  if(!button) return;
+
+  const flags =
+    button.querySelectorAll(".language-flag");
+
+  flags.forEach(flag => {
+
+    const active = isDanish
+      ? flag.alt === "Dansk"
+      : flag.alt === "English";
+
+    flag.style.display = active ? "block" : "none";
+
+  });
+
+}
 
 /* =====================================================
    SNAP · CUSTOM PORTFOLIO · HISTORY & NAV BUILDER
 ===================================================== */
+
+$("language").onclick = () => {
+
+  isDanish = !isDanish;
+
+  applyLang(isDanish ? "da" : "en");
+
+  renderLanguageFlag();
+
+};
 
 async function getCustomPortfolioHistory(holdings){
 
