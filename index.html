@@ -17940,18 +17940,13 @@ $('build').onclick=()=>{track=1;boxes().forEach(x=>x.checked=false);show('univer
 
 document.querySelectorAll('[data-placeholder]').forEach(b=>b.onclick=()=>alert('Coming in a later draft.'));
 
-$('language').onclick = () => {
+$("language").onclick = () => {
 
-  isDanish = !isDanish;
-
-  const lang = isDanish ? "da" : "en";
+  const lang = isDanish ? "en" : "da";
 
   applyLang(lang);
 
-  $("language").textContent =
-    isDanish ? "DA" : "EN";
-
-  console.log("NEPTOON · LANGUAGE CHANGED", lang);
+  console.log("NEPT00N · LANGUAGE CHANGED", lang);
 
 };
 
