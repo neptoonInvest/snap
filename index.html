@@ -4984,8 +4984,33 @@
 <main>
 <!-- 01 · Welcome -->
 <section id="welcome" class="screen" hidden>
-<div class="market-strip"><span class="market-label">● MARKET DATA</span><div>MSCI WORLD<strong id="quote-world">—</strong></div><div>S&amp;P 500<strong id="quote-sp">—</strong></div><div>STOXX 600<strong id="quote-europe">—</strong></div></div>
 
+<!-- 01 · Welcome -->
+<section id="welcome" class="screen" hidden>
+
+  <div class="market-strip">
+
+    <div>
+      MSCI WORLD
+      <strong id="quote-world">—</strong>
+    </div>
+
+    <div>
+      S&amp;P 500
+      <strong id="quote-sp">—</strong>
+    </div>
+
+    <div>
+      NASDAQ
+      <strong id="quote-nasdaq">—</strong>
+    </div>
+
+    <div>
+      DAX 40
+      <strong id="quote-dax">—</strong>
+    </div>
+
+  </div>
 
 
 <div class="welcome-hero">
@@ -5042,11 +5067,65 @@
 
 
 
-<div class="welcome-cards"><article class="card"><svg class="tile-art"><use href="#growth"/></svg><h2>Build my own</h2><p>Create, personalize and understand your own investment portfolio.</p><button class="primary" id="build">→</button></article><article class="card"><svg class="tile-art"><use href="#report"/></svg><h2>Get a Wealth Plan</h2><p>Receive professional Wealth Plans from selected providers.</p><button class="primary" data-go="objective">→</button></article></div>
-<div class="quick-links"><button data-placeholder><span>ϟ</span><b>Market ideas</b><small>Current themes</small></button><button data-placeholder><span>▥</span><b>Compare</b><small>Portfolios &amp; plans</small></button><button data-placeholder><svg><use href="#layers"/></svg><b>Discover</b><small>Assets &amp; insights</small></button></div>
-<footer>Powered by Neptoon Wealth</footer></section>
+<div class="welcome-cards">
 
+  <article class="card">
+    <svg class="tile-art"><use href="#growth"/></svg>
 
+    <h2 data-lang="mwWelcomeBuildTitle">
+      Build my own
+    </h2>
+
+    <p data-lang="mwWelcomeBuildText">
+      Create, personalize and understand your own investment portfolio.
+    </p>
+
+    <button class="primary" id="build">→</button>
+  </article>
+
+  <article class="card">
+    <svg class="tile-art"><use href="#report"/></svg>
+
+    <h2 data-lang="mwWelcomePlanTitle">
+      Get a Wealth Plan
+    </h2>
+
+    <p data-lang="mwWelcomePlanText">
+      Receive professional Wealth Plans from selected providers.
+    </p>
+
+    <button class="primary" data-go="objective">→</button>
+  </article>
+
+</div>
+
+<div class="quick-links">
+
+  <button data-placeholder>
+    <span>ϟ</span>
+    <b data-lang="mwQuickMarketTitle">Market ideas</b>
+    <small data-lang="mwQuickMarketText">Current themes</small>
+  </button>
+
+  <button data-placeholder>
+    <span>▥</span>
+    <b data-lang="mwQuickCompareTitle">Compare</b>
+    <small data-lang="mwQuickCompareText">Portfolios &amp; plans</small>
+  </button>
+
+  <button data-placeholder>
+    <svg><use href="#layers"/></svg>
+    <b data-lang="mwQuickDiscoverTitle">Discover</b>
+    <small data-lang="mwQuickDiscoverText">Assets &amp; insights</small>
+  </button>
+
+</div>
+
+<footer data-lang="mwWelcomeFooter">
+  Powered by Neptoon Wealth
+</footer>
+
+</section>
 
 <!-- BUILD YOUR OWN · Investment universe -->
 
@@ -5056,15 +5135,17 @@
 
     <div>
 
-      <p class="kicker">
+      <p class="kicker" data-lang="mwUniverseKicker">
         INVESTMENT UNIVERSE (PREFERENCES)
       </p>
 
-      <h1>Define your portfolio universe.</h1>
+      <h1 data-lang="mwUniverseTitle">
+        Define your portfolio universe.
+      </h1>
 
       <div class="rule" style="margin-left:0"></div>
 
-      <p>
+      <p data-lang="mwUniverseText">
         Start with our default investment universe or
         customize the five asset classes to match your
         preferences.
@@ -5079,88 +5160,94 @@
   </div>
 
 
-<!-- ASSET CLASS PREFERENCES -->
+  <!-- ASSET CLASS PREFERENCES -->
 
-<article class="card build-card">
+  <article class="card build-card">
 
-  <h3>Your 5 asset classes</h3>
+    <h3 data-lang="mwUniverseClassesTitle">
+      Your 5 asset classes
+    </h3>
 
-  <small>
-    Five building blocks for your personal portfolio.
-  </small>
-
-
-  <!-- SLOT 1 -->
-
-  <div class="class-row" style="--c:#4E79BD">
-
-    <span class="class-icon">◎</span>
-
-    <select
-      data-universe-slot="0"
-      aria-label="Asset class 1">
-    </select>
-
-  </div>
+    <small data-lang="mwUniverseClassesText">
+      Five building blocks for your personal portfolio.
+    </small>
 
 
-  <!-- SLOT 2 -->
+    <!-- SLOT 1 -->
 
-  <div class="class-row" style="--c:#46A6A0">
+    <div class="class-row" style="--c:#4E79BD">
 
-    <span class="class-icon">◎</span>
+      <span class="class-icon">◎</span>
 
-    <select
-      data-universe-slot="1"
-      aria-label="Asset class 2">
-    </select>
+      <select
+        data-universe-slot="0"
+        aria-label="Asset class 1"
+        data-lang-aria-label="mwUniverseSlot1">
+      </select>
 
-  </div>
-
-
-  <!-- SLOT 3 -->
-
-  <div class="class-row" style="--c:#8296B1">
-
-    <span class="class-icon">◎</span>
-
-    <select
-      data-universe-slot="2"
-      aria-label="Asset class 3">
-    </select>
-
-  </div>
+    </div>
 
 
-  <!-- SLOT 4 -->
+    <!-- SLOT 2 -->
 
-  <div class="class-row" style="--c:#D6B66B">
+    <div class="class-row" style="--c:#46A6A0">
 
-    <span class="class-icon">▤</span>
+      <span class="class-icon">◎</span>
 
-    <select
-      data-universe-slot="3"
-      aria-label="Asset class 4">
-    </select>
+      <select
+        data-universe-slot="1"
+        aria-label="Asset class 2"
+        data-lang-aria-label="mwUniverseSlot2">
+      </select>
 
-  </div>
+    </div>
 
 
-  <!-- SLOT 5 -->
+    <!-- SLOT 3 -->
 
-  <div class="class-row" style="--c:#A080C5">
+    <div class="class-row" style="--c:#8296B1">
 
-    <span class="class-icon">▥</span>
+      <span class="class-icon">◎</span>
 
-    <select
-      data-universe-slot="4"
-      aria-label="Asset class 5">
-    </select>
+      <select
+        data-universe-slot="2"
+        aria-label="Asset class 3"
+        data-lang-aria-label="mwUniverseSlot3">
+      </select>
 
-  </div>
+    </div>
 
-</article>
 
+    <!-- SLOT 4 -->
+
+    <div class="class-row" style="--c:#D6B66B">
+
+      <span class="class-icon">▤</span>
+
+      <select
+        data-universe-slot="3"
+        aria-label="Asset class 4"
+        data-lang-aria-label="mwUniverseSlot4">
+      </select>
+
+    </div>
+
+
+    <!-- SLOT 5 -->
+
+    <div class="class-row" style="--c:#A080C5">
+
+      <span class="class-icon">▥</span>
+
+      <select
+        data-universe-slot="4"
+        aria-label="Asset class 5"
+        data-lang-aria-label="mwUniverseSlot5">
+      </select>
+
+    </div>
+
+  </article>
 
 <!-- =================================================
      ADVANCED UNIVERSE CUSTOMIZATION
@@ -5188,9 +5275,11 @@
 
   <div>
 
-    <b>Customize your universe</b>
+    <b data-lang="mwUniverseCustomizeTitle">
+      Customize your universe
+    </b>
 
-    <small>
+    <small data-lang="mwUniverseCustomizeText">
       Personalize your investment universe
       beyond the default asset classes.
     </small>
@@ -5200,7 +5289,8 @@
   <button
     type="button"
     class="outline"
-    id="signup">
+    id="signup"
+    data-lang="mwUniverseCustomizeButton">
 
     CUSTOMIZE
 
@@ -5208,13 +5298,21 @@
 
 </div>
 
-  <!-- CONTINUE WITH SELECTED UNIVERSE -->
 
-  <button class="primary" data-go="setup">
-    CONTINUE →
-  </button>
+<!-- CONTINUE WITH SELECTED UNIVERSE -->
 
-  <footer>Powered by Neptoon Wealth</footer>
+<button
+  class="primary"
+  data-go="setup"
+  data-lang="mwContinue">
+
+  CONTINUE →
+
+</button>
+
+<footer data-lang="mwWelcomeFooter">
+  Powered by Neptoon Wealth
+</footer>
 
 </section>
 
@@ -5222,13 +5320,13 @@
 
 <!-- BUILD YOUR OWN · Setup -->
 
-<!-- BUILD YOUR OWN · Setup -->
-
 <section id="setup" class="screen content" hidden>
 
   <div class="center-hero build-hero">
 
-    <p class="kicker">YOUR STARTING POINT</p>
+    <p class="kicker" data-lang="mwSetupKicker">
+      YOUR STARTING POINT
+    </p>
 
   </div>
 
@@ -5238,29 +5336,36 @@
   <article class="card assumption">
 
     <div class="assumption-head">
+
       <span class="class-icon">▤</span>
-      <b>Wealth today</b>
+
+      <b data-lang="mwSetupWealth">
+        Wealth today
+      </b>
+
       <output class="value-chip" id="wealth-value"></output>
+
     </div>
 
-<div class="range-wrap">
+    <div class="range-wrap">
 
-  <input
-    id="wealth"
-    type="range"
-    min="100000"
-    max="10000000"
-    step="100000"
-    value="100000"
-    aria-label="Wealth today"
-  >
+      <input
+        id="wealth"
+        type="range"
+        min="100000"
+        max="10000000"
+        step="100000"
+        value="100000"
+        aria-label="Wealth today"
+        data-lang-aria-label="mwSetupWealth"
+      >
 
-  <div class="range-ends">
-    <span>100,000</span>
-    <span>10,000,000</span>
-  </div>
+      <div class="range-ends">
+        <span data-lang="mwSetupWealthMin">100,000</span>
+        <span data-lang="mwSetupWealthMax">10,000,000</span>
+      </div>
 
-</div>
+    </div>
 
   </article>
 
@@ -5270,9 +5375,15 @@
   <article class="card assumption">
 
     <div class="assumption-head">
+
       <span class="class-icon">♧</span>
-      <b>Monthly savings / dissavings</b>
+
+      <b data-lang="mwSetupMonthly">
+        Monthly savings / dissavings
+      </b>
+
       <output class="value-chip" id="monthly-value"></output>
+
     </div>
 
     <div class="range-wrap">
@@ -5285,11 +5396,12 @@
         step="500"
         value="2000"
         aria-label="Monthly savings / dissavings"
+        data-lang-aria-label="mwSetupMonthly"
       >
 
       <div class="range-ends">
-        <span>−10,000</span>
-        <span>10,000</span>
+        <span data-lang="mwSetupMonthlyMin">−10,000</span>
+        <span data-lang="mwSetupMonthlyMax">10,000</span>
       </div>
 
     </div>
@@ -5302,9 +5414,15 @@
   <article class="card assumption">
 
     <div class="assumption-head">
+
       <span class="class-icon">▦</span>
-      <b>Horizon</b>
+
+      <b data-lang="mwSetupHorizon">
+        Horizon
+      </b>
+
       <output class="value-chip" id="years-value"></output>
+
     </div>
 
     <div class="range-wrap">
@@ -5317,6 +5435,7 @@
         step="1"
         value="10"
         aria-label="Horizon"
+        data-lang-aria-label="mwSetupHorizon"
       >
 
       <div class="range-ends">
@@ -5328,88 +5447,127 @@
 
   </article>
 
-<!-- PROFESSIONAL PLANS · RISK PREFERENCE -->
 
-<article class="card assumption" id="pro-risk-panel">
+  <!-- PROFESSIONAL PLANS · RISK PREFERENCE -->
+
+  <article class="card assumption" id="pro-risk-panel">
+
+    <div class="assumption-head">
+
+      <span class="class-icon">◇</span>
+
+      <b data-lang="mwSetupRiskPreference">
+        Risk preference
+      </b>
+
+      <output
+        class="value-chip"
+        id="pro-risk-value"
+      >Medium</output>
+
+    </div>
+
+    <div
+      class="pro-risk-selector"
+      id="pro-risk-selector"
+      role="group"
+      aria-label="Professional plans risk preference"
+      data-lang-aria-label="mwSetupProRiskAria"
+    >
+
+      <button
+        type="button"
+        data-pro-risk="1"
+        aria-pressed="false"
+        data-lang="mwRiskVeryLow">
+        Very low
+      </button>
+
+      <button
+        type="button"
+        data-pro-risk="2"
+        aria-pressed="false"
+        data-lang="mwRiskLow">
+        Low
+      </button>
+
+      <button
+        type="button"
+        data-pro-risk="3"
+        class="active"
+        aria-pressed="true"
+        data-lang="mwRiskMedium">
+        Medium
+      </button>
+
+      <button
+        type="button"
+        data-pro-risk="4"
+        aria-pressed="false"
+        data-lang="mwRiskHigh">
+        High
+      </button>
+
+      <button
+        type="button"
+        data-pro-risk="5"
+        aria-pressed="false"
+        data-lang="mwRiskVeryHigh">
+        Very high
+      </button>
+
+    </div>
+
+    <small data-lang="mwSetupProRiskNote">
+      ⓘ Applies to professional plans only.
+    </small>
+
+  </article>
+
+
+
+ <!-- MARKET OUTLOOK -->
+
+<article class="card assumption">
 
   <div class="assumption-head">
 
-    <span class="class-icon">◇</span>
+    <span class="class-icon">▥</span>
 
-    <b>Risk preference</b>
+    <b data-lang="mwSetupMarketOutlook">
+      MSCI World E(R) · first year
+    </b>
 
-    <output
-      class="value-chip"
-      id="pro-risk-value"
-    >Medium</output>
-
-  </div>
-
-  <div
-    class="pro-risk-selector"
-    id="pro-risk-selector"
-    role="group"
-    aria-label="Professional plans risk preference"
-  >
-
-    <button type="button" data-pro-risk="1" aria-pressed="false">
-      Very low
-    </button>
-
-    <button type="button" data-pro-risk="2" aria-pressed="false">
-      Low
-    </button>
-
-    <button type="button" data-pro-risk="3" class="active" aria-pressed="true">
-      Medium
-    </button>
-
-    <button type="button" data-pro-risk="4" aria-pressed="false">
-      High
-    </button>
-
-    <button type="button" data-pro-risk="5" aria-pressed="false">
-      Very high
-    </button>
+    <output class="value-chip" id="market-value"></output>
 
   </div>
 
-  <small>ⓘ Applies to professional plans only.</small>
+  <div class="range-wrap">
+
+    <input
+      id="market"
+      type="range"
+      min="-5"
+      max="15"
+      step="0.5"
+      value="7"
+      aria-label="MSCI World E(R) · first year"
+      data-lang-aria-label="mwSetupMarketOutlook"
+    >
+
+    <div class="range-ends">
+      <span data-lang="mwSetupMarketMin">−5.0%</span>
+      <span data-lang="mwSetupMarketMax">15.0%</span>
+    </div>
+
+  </div>
+
+  <small data-lang="mwSetupMarketNote">
+    ⓘ Equilibrium thereafter.
+  </small>
 
 </article>
 
-  <!-- MARKET OUTLOOK -->
-
-  <article class="card assumption">
-
-    <div class="assumption-head">
-      <span class="class-icon">▥</span>
-      <b>MSCI World E(R) · first year</b>
-      <output class="value-chip" id="market-value"></output>
-    </div>
-
-    <div class="range-wrap">
-
-      <input
-        id="market"
-        type="range"
-        min="-5"
-        max="15"
-        step="0.5"
-        value="7"
-        aria-label="MSCI World E(R) · first year"
-      >
-
-      <div class="range-ends">
-        <span>−5.0%</span>
-        <span>15.0%</span>
-      </div>
-
-    </div>
-
-    <small>ⓘ Equilibrium thereafter.</small>
-
-  </article>
 
 <!-- FUND PREFERENCE -->
 
@@ -5417,9 +5575,13 @@
 
   <div class="setup-etf-text">
 
-    <span>ETF only</span>
+    <span data-lang="mwSetupETFOnly">
+      ETF only
+    </span>
 
-    <small>Applies to fund selection, not single stocks.</small>
+    <small data-lang="mwSetupETFNote">
+      Applies to fund selection, not single stocks.
+    </small>
 
   </div>
 
@@ -5429,6 +5591,7 @@
       type="checkbox"
       id="etf-only"
       aria-label="ETF only"
+      data-lang-aria-label="mwSetupETFOnly"
     >
 
     <span class="setup-switch-track"></span>
@@ -5437,11 +5600,18 @@
 
 </div>
 
-  <button class="primary" data-go="play">
-    CREATE YOUR WEALTH PLAN →
-  </button>
+<button
+  class="primary"
+  data-go="play"
+  data-lang="mwSetupCreatePlan">
 
-  <footer>Powered by Neptoon Wealth</footer>
+  CREATE YOUR WEALTH PLAN →
+
+</button>
+
+<footer data-lang="mwWelcomeFooter">
+  Powered by Neptoon Wealth
+</footer>
 
 </section>
 
@@ -5461,12 +5631,24 @@
 
       <div class="play-history-actions">
 
-        <button class="icon-btn" id="undo" aria-label="Undo">
+        <button
+          class="icon-btn"
+          id="undo"
+          aria-label="Undo"
+          data-lang-aria-label="mwUndo">
+
           ↶
+
         </button>
 
-        <button class="icon-btn" id="redo" aria-label="Redo">
+        <button
+          class="icon-btn"
+          id="redo"
+          aria-label="Redo"
+          data-lang-aria-label="mwRedo">
+
           ↷
+
         </button>
 
       </div>
@@ -5492,7 +5674,10 @@
         </svg>
 
         <b class="bag-value">—</b>
-        <small>Adverse</small>
+
+        <small data-lang="mwScenarioAdverse">
+          Adverse
+        </small>
 
       </div>
 
@@ -5511,7 +5696,10 @@
         </svg>
 
         <b class="bag-value">—</b>
-        <small>Expected</small>
+
+        <small data-lang="mwScenarioExpected">
+          Expected
+        </small>
 
       </div>
 
@@ -5530,97 +5718,104 @@
         </svg>
 
         <b class="bag-value">—</b>
-        <small>Favorable</small>
+
+        <small data-lang="mwScenarioFavorable">
+          Favorable
+        </small>
 
       </div>
 
     </div>
 
-<div class="play-risk-indicator">
 
-  <span>NEPTOON RISK SCORE</span>
+    <div class="play-risk-indicator">
 
-  <div id="play-risk-dots"></div>
+      <span data-lang="mwPlayRiskScore">
+        NEPTOON RISK SCORE
+      </span>
 
-  <output id="play-risk-score">—</output>
+      <div id="play-risk-dots"></div>
 
-</div>
+      <output id="play-risk-score">—</output>
+
+    </div>
 
   </article>
 
 
-<!-- PLAY · ALLOCATION MODE -->
+  <!-- PLAY · ALLOCATION MODE -->
 
-<div id="playAllocation">
+  <div id="playAllocation">
 
-  <!-- PORTFOLIO PLAY CONTROLS -->
+    <!-- PORTFOLIO PLAY CONTROLS -->
 
-  <div class="play-controls">
+    <div class="play-controls">
 
-    <div class="play-capital">
+      <div class="play-capital">
 
-      <small>Available capital</small>
+        <small data-lang="mwPlayAvailableCapital">
+          Available capital
+        </small>
 
-      <b id="available"></b>
+        <b id="available"></b>
+
+      </div>
+
+      <button class="icon-btn" id="unit">
+        DKK
+      </button>
+
+      <div class="play-denominations">
+
+        <button class="denom" data-denom="2">2%</button>
+
+        <button class="denom" data-denom="5">5%</button>
+
+        <button class="denom active" data-denom="10">10%</button>
+
+        <button class="denom" data-denom="20">20%</button>
+
+      </div>
 
     </div>
 
-    <button class="icon-btn" id="unit">
-      DKK
-    </button>
-
-    <div class="play-denominations">
-
-      <button class="denom" data-denom="2">2%</button>
-
-      <button class="denom" data-denom="5">5%</button>
-
-      <button class="denom active" data-denom="10">10%</button>
-
-      <button class="denom" data-denom="20">20%</button>
-
-    </div>
-
-  </div>
-
-
-  <!-- =====================================================
-       PLAY · INSTRUMENT FEEDBACK PANEL
-  ===================================================== -->
-
-<!-- PLAY · PLAN IDENTITY AND INSTRUMENT FEEDBACK -->
+<!-- =====================================================
+     PLAY · INSTRUMENT FEEDBACK PANEL
+===================================================== -->
 
 <div class="play-instrument-panel">
 
-<button
-  type="button"
-  class="icon-btn"
-  id="reset"
-  aria-label="Clear all"
-  title="Clear all"
->
-
-  <svg
-    width="15"
-    height="15"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.5"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
+  <button
+    type="button"
+    class="icon-btn"
+    id="reset"
+    aria-label="Clear all"
+    title="Clear all"
+    data-lang-aria-label="mwPlayClearAll"
+    data-lang-title="mwPlayClearAll"
   >
 
-    <path d="M4 7h16"/>
-    <path d="M9 7V4h6v3"/>
-    <path d="M6 7l1 14h10l1-14"/>
-    <path d="M10 11v6"/>
-    <path d="M14 11v6"/>
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
 
-  </svg>
+      <path d="M4 7h16"/>
+      <path d="M9 7V4h6v3"/>
+      <path d="M6 7l1 14h10l1-14"/>
+      <path d="M10 11v6"/>
+      <path d="M14 11v6"/>
 
-</button>
+    </svg>
+
+  </button>
 
 
   <div class="play-plan-identity">
@@ -5634,17 +5829,26 @@
   </div>
 
 
-<button
-  type="button"
-  class="icon-btn"
-  id="optimize"
-  aria-label="Next professional plan"
-  title="Next professional plan"
-  disabled
->
-  <span class="pro-plan-label">PRO PLANS</span>
-  <span class="pro-plan-icon" aria-hidden="true">↻</span>
-</button>
+  <button
+    type="button"
+    class="icon-btn"
+    id="optimize"
+    aria-label="Next professional plan"
+    title="Next professional plan"
+    data-lang-aria-label="mwPlayNextProPlan"
+    data-lang-title="mwPlayNextProPlan"
+    disabled
+  >
+
+    <span
+      class="pro-plan-label"
+      data-lang="mwPlayProPlans">
+      PRO PLANS
+    </span>
+
+    <span class="pro-plan-icon" aria-hidden="true">↻</span>
+
+  </button>
 
 
   <span
@@ -5655,172 +5859,214 @@
 
 </div>
 
-  <!-- =====================================================
-       PLAY · ALLOCATION BOARD
-  ===================================================== -->
 
-  <div class="board">
+<!-- =====================================================
+     PLAY · ALLOCATION BOARD
+===================================================== -->
 
-    <!-- 0 · US EQUITY -->
+<div class="board">
 
-    <div class="board-col" data-col="0" style="--c:#4e79bd">
+  <!-- 0 · US EQUITY -->
 
-      <div class="board-head">
-        <span>◎</span>
-        <span class="board-label">USA</span>
-      </div>
+  <div class="board-col" data-col="0" style="--c:#4e79bd">
 
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="0:0" aria-label="Add US Equity coin">+</button>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="0:1" aria-label="Add US Equity coin">+</button>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="0:2" aria-label="Add US Equity coin">+</button>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="0:3" aria-label="Add US Equity coin">+</button>
-      </div>
-
-      <output>0%</output>
-
+    <div class="board-head">
+      <span>◎</span>
+      <span class="board-label">USA</span>
     </div>
 
-
-    <!-- 1 · EUROPE EQUITY -->
-
-    <div class="board-col" data-col="1" style="--c:#46a6a0">
-
-      <div class="board-head">
-        <span>◎</span>
-        <span class="board-label">Europe</span>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="1:0" aria-label="Add Europe Equity coin">+</button>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="1:1" aria-label="Add Europe Equity coin">+</button>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="1:2" aria-label="Add Europe Equity coin">+</button>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="1:3" aria-label="Add Europe Equity coin">+</button>
-      </div>
-
-      <output>0%</output>
-
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="0:0"
+        aria-label="Add US Equity coin"
+        data-lang-aria-label="mwPlayAddUSCoin">+</button>
     </div>
 
-
-    <!-- 2 · EM EQUITY -->
-
-    <div class="board-col" data-col="2" style="--c:#8296b1">
-
-      <div class="board-head">
-        <span>◎</span>
-        <span class="board-label">EM</span>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="2:0" aria-label="Add EM Equity coin">+</button>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="2:1" aria-label="Add EM Equity coin">+</button>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="2:2" aria-label="Add EM Equity coin">+</button>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="2:3" aria-label="Add EM Equity coin">+</button>
-      </div>
-
-      <output>0%</output>
-
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="0:1"
+        aria-label="Add US Equity coin"
+        data-lang-aria-label="mwPlayAddUSCoin">+</button>
     </div>
 
-
-    <!-- 3 · BONDS -->
-
-    <div class="board-col" data-col="3" style="--c:#d6b66b">
-
-      <div class="board-head">
-        <span>▤</span>
-        <span class="board-label">Bonds</span>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="3:0" aria-label="Add Bonds coin">+</button>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="3:1" aria-label="Add Bonds coin">+</button>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="3:2" aria-label="Add Bonds coin">+</button>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="3:3" aria-label="Add Bonds coin">+</button>
-      </div>
-
-      <output>0%</output>
-
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="0:2"
+        aria-label="Add US Equity coin"
+        data-lang-aria-label="mwPlayAddUSCoin">+</button>
     </div>
 
-
-    <!-- 4 · SINGLE STOCKS -->
-
-    <div class="board-col" data-col="4" style="--c:#a080c5">
-
-      <div class="board-head">
-        <span>▥</span>
-        <span class="board-label">Stocks</span>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="4:0" aria-label="Add Stocks coin">+</button>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="4:1" aria-label="Add Stocks coin">+</button>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="4:2" aria-label="Add Stocks coin">+</button>
-      </div>
-
-      <div class="slot-cell">
-        <button class="coin-slot" data-slot="4:3" aria-label="Add Stocks coin">+</button>
-      </div>
-
-      <output>0%</output>
-
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="0:3"
+        aria-label="Add US Equity coin"
+        data-lang-aria-label="mwPlayAddUSCoin">+</button>
     </div>
+
+    <output>0%</output>
 
   </div>
 
 
-  <!-- PLAY · INTERACTION HINT -->
+  <!-- 1 · EUROPE EQUITY -->
+
+  <div class="board-col" data-col="1" style="--c:#46a6a0">
+
+    <div class="board-head">
+      <span>◎</span>
+      <span class="board-label">Europe</span>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="1:0"
+        aria-label="Add Europe Equity coin"
+        data-lang-aria-label="mwPlayAddEuropeCoin">+</button>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="1:1"
+        aria-label="Add Europe Equity coin"
+        data-lang-aria-label="mwPlayAddEuropeCoin">+</button>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="1:2"
+        aria-label="Add Europe Equity coin"
+        data-lang-aria-label="mwPlayAddEuropeCoin">+</button>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="1:3"
+        aria-label="Add Europe Equity coin"
+        data-lang-aria-label="mwPlayAddEuropeCoin">+</button>
+    </div>
+
+    <output>0%</output>
+
+  </div>
+
+
+  <!-- 2 · EM EQUITY -->
+
+  <div class="board-col" data-col="2" style="--c:#8296b1">
+
+    <div class="board-head">
+      <span>◎</span>
+      <span class="board-label">EM</span>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="2:0"
+        aria-label="Add EM Equity coin"
+        data-lang-aria-label="mwPlayAddEMCoin">+</button>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="2:1"
+        aria-label="Add EM Equity coin"
+        data-lang-aria-label="mwPlayAddEMCoin">+</button>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="2:2"
+        aria-label="Add EM Equity coin"
+        data-lang-aria-label="mwPlayAddEMCoin">+</button>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="2:3"
+        aria-label="Add EM Equity coin"
+        data-lang-aria-label="mwPlayAddEMCoin">+</button>
+    </div>
+
+    <output>0%</output>
+
+  </div>
+
+
+  <!-- 3 · BONDS -->
+
+  <div class="board-col" data-col="3" style="--c:#d6b66b">
+
+    <div class="board-head">
+      <span>▤</span>
+      <span class="board-label">Bonds</span>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="3:0"
+        aria-label="Add Bonds coin"
+        data-lang-aria-label="mwPlayAddBondsCoin">+</button>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="3:1"
+        aria-label="Add Bonds coin"
+        data-lang-aria-label="mwPlayAddBondsCoin">+</button>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="3:2"
+        aria-label="Add Bonds coin"
+        data-lang-aria-label="mwPlayAddBondsCoin">+</button>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="3:3"
+        aria-label="Add Bonds coin"
+        data-lang-aria-label="mwPlayAddBondsCoin">+</button>
+    </div>
+
+    <output>0%</output>
+
+  </div>
+
+
+  <!-- 4 · SINGLE STOCKS -->
+
+  <div class="board-col" data-col="4" style="--c:#a080c5">
+
+    <div class="board-head">
+      <span>▥</span>
+      <span class="board-label">Stocks</span>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="4:0"
+        aria-label="Add Stocks coin"
+        data-lang-aria-label="mwPlayAddStocksCoin">+</button>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="4:1"
+        aria-label="Add Stocks coin"
+        data-lang-aria-label="mwPlayAddStocksCoin">+</button>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="4:2"
+        aria-label="Add Stocks coin"
+        data-lang-aria-label="mwPlayAddStocksCoin">+</button>
+    </div>
+
+    <div class="slot-cell">
+      <button class="coin-slot" data-slot="4:3"
+        aria-label="Add Stocks coin"
+        data-lang-aria-label="mwPlayAddStocksCoin">+</button>
+    </div>
+
+    <output>0%</output>
+
+  </div>
+
+</div>
+
+
 <!-- PLAY · SAVE CUSTOM PLAN -->
 
 <div class="play-save-panel" id="play-save-panel">
 
   <div class="play-save-head">
 
-    <span>SAVE YOUR PLAN</span>
+    <span data-lang="mwPlaySaveTitle">
+      SAVE YOUR PLAN
+    </span>
 
     <span id="save-plan-status">Not saved</span>
 
@@ -5835,12 +6081,14 @@
       maxlength="40"
       autocomplete="off"
       aria-label="Portfolio name"
+      data-lang-aria-label="mwPlayPortfolioName"
       disabled
     />
 
     <button
       type="button"
       id="save-plan"
+      data-lang="mwPlaySaveButton"
       disabled>
 
       SAVE
@@ -5864,13 +6112,15 @@
   class="primary"
   id="view-portfolio"
   data-go="results"
+  data-lang="mwPlayViewPortfolio"
   disabled>
 
   VIEW WEALTH PLAN AND ANALYSIS →
 
 </button>
 
-</div>
+</div> 
+
 <!-- =====================================================
      PLAY · INSTRUMENT SELECTION
 ===================================================== -->
@@ -5888,7 +6138,8 @@
     <button
       type="button"
       id="selection-close"
-      aria-label="Close instrument selection">
+      aria-label="Close instrument selection"
+      data-lang-aria-label="mwSelectionClose">
       ×
     </button>
 
@@ -5930,7 +6181,8 @@
 
       <button
         type="button"
-        id="selection-remove">
+        id="selection-remove"
+        data-lang="mwSelectionRemove">
         Remove coin
       </button>
 
@@ -5968,6 +6220,7 @@
       placeholder="Search US Equity..."
       autocomplete="off"
       aria-label="Search instruments"
+      data-lang-aria-label="mwSelectionSearchAria"
     >
 
   </div>
@@ -5984,7 +6237,6 @@
 
 
   <div id="selection-alternatives">
-
 
     <button class="selection-alternative">
 
@@ -6067,7 +6319,8 @@
 
   <button
     type="button"
-    id="selection-return">
+    id="selection-return"
+    data-lang="mwSelectionReturn">
 
     Return to Play board
 
@@ -6090,15 +6343,22 @@
 
   <div class="result-tabs">
 
-    <button data-view="history" class="active">
+    <button
+      data-view="history"
+      class="active"
+      data-lang="mwResultsTabHistory">
       ▥ History
     </button>
 
-    <button data-view="holdings">
+    <button
+      data-view="holdings"
+      data-lang="mwResultsTabHoldings">
       ▱ Holdings
     </button>
 
-    <button data-view="outlook">
+    <button
+      data-view="outlook"
+      data-lang="mwResultsTabOutlook">
       ◷ Outlook
     </button>
 
@@ -6113,13 +6373,16 @@
 
     <article class="card result-panel">
 
-<div class="chart-head history-chart-head">
+      <div class="chart-head history-chart-head">
 
-  <h3>Historical performance</h3>
+        <h3 data-lang="mwHistoryTitle">
+          Historical performance
+        </h3>
 
-  <p id="history-period-label">—</p>
+        <p id="history-period-label">—</p>
 
-</div>
+      </div>
+
 
       <!-- HISTORY CANVAS -->
 
@@ -6128,21 +6391,26 @@
         class="chart-canvas"
         role="img"
         aria-label="Historical portfolio and benchmark performance"
+        data-lang-aria-label="mwHistoryChartAria"
       ></canvas>
 
 
-<!-- CHART LEGEND -->
+      <!-- CHART LEGEND -->
 
-<div class="legend">
+      <div class="legend">
 
-  <span>
-    <i class="history-legend-port"></i>
-    <span id="history-legend-name">My portfolio</span>
-  </span>
+        <span>
+          <i class="history-legend-port"></i>
+          <span id="history-legend-name">My portfolio</span>
+        </span>
 
         <span>
           <i class="history-legend-bench"></i>
-          Benchmark
+
+          <span data-lang="mwHistoryBenchmark">
+            Benchmark
+          </span>
+
         </span>
 
       </div>
@@ -6168,9 +6436,19 @@
       <thead>
 
         <tr>
-          <th>Metric</th>
-          <th>My portfolio</th>
-          <th>Benchmark</th>
+
+          <th data-lang="mwHistoryMetric">
+            Metric
+          </th>
+
+          <th data-lang="mwHistoryMyPortfolio">
+            My portfolio
+          </th>
+
+          <th data-lang="mwHistoryBenchmark">
+            Benchmark
+          </th>
+
         </tr>
 
       </thead>
@@ -6178,31 +6456,31 @@
       <tbody>
 
         <tr>
-          <td>Total return</td>
+          <td data-lang="mwHistoryTotalReturn">Total return</td>
           <td id="hist-port-return">—</td>
           <td id="hist-bench-return">—</td>
         </tr>
 
         <tr>
-          <td>Annualized return</td>
+          <td data-lang="mwHistoryAnnualizedReturn">Annualized return</td>
           <td id="hist-port-cagr">—</td>
           <td id="hist-bench-cagr">—</td>
         </tr>
 
         <tr>
-          <td>Volatility</td>
+          <td data-lang="mwHistoryVolatility">Volatility</td>
           <td id="hist-port-risk">—</td>
           <td id="hist-bench-risk">—</td>
         </tr>
 
         <tr>
-          <td>Maximum drawdown</td>
+          <td data-lang="mwHistoryMaxDrawdown">Maximum drawdown</td>
           <td id="hist-port-drawdown">—</td>
           <td id="hist-bench-drawdown">—</td>
         </tr>
 
         <tr>
-          <td>Sharpe ratio</td>
+          <td data-lang="mwHistorySharpe">Sharpe ratio</td>
           <td id="hist-port-sharpe">—</td>
           <td id="hist-bench-sharpe">—</td>
         </tr>
@@ -6212,7 +6490,6 @@
     </table>
 
   </div>
-
 
 <!-- =================================================
      HOLDINGS
@@ -6226,7 +6503,9 @@
 
       <div>
 
-        <small>Allocated</small>
+        <small data-lang="mwHoldingsAllocated">
+          Allocated
+        </small>
 
         <b id="allocated"></b>
 
@@ -6234,7 +6513,9 @@
 
       <div class="donut" id="donut">
 
-        <span>Allocation</span>
+        <span data-lang="mwHoldingsAllocation">
+          Allocation
+        </span>
 
       </div>
 
@@ -6249,7 +6530,9 @@
 
         <tr>
 
-          <th>Instrument</th>
+          <th data-lang="mwHoldingsInstrument">
+            Instrument
+          </th>
 
           <th>
 
@@ -6278,6 +6561,7 @@
 
 </div> 
 
+
 <!-- =================================================
      OUTLOOK
 ================================================== -->
@@ -6290,7 +6574,9 @@
 
     <div class="chart-head">
 
-      <h3>Investment horizon</h3>
+      <h3 data-lang="mwOutlookHorizon">
+        Investment horizon
+      </h3>
 
       <b id="outlook-year">10 years</b>
 
@@ -6305,14 +6591,19 @@
       max="40"
       value="10"
       aria-label="Projection horizon"
+      data-lang-aria-label="mwOutlookHorizonAria"
     >
 
 
     <div class="range-ends">
 
-      <span>1 year</span>
+      <span data-lang="mwOutlookHorizonMin">
+        1 year
+      </span>
 
-      <span>40 years</span>
+      <span data-lang="mwOutlookHorizonMax">
+        40 years
+      </span>
 
     </div>
 
@@ -6321,11 +6612,15 @@
 
     <div class="outlook-wealth-hero">
 
-      <small>EXPECTED NET WEALTH</small>
+      <small data-lang="mwOutlookExpectedNetWealth">
+        EXPECTED NET WEALTH
+      </small>
 
       <output id="outlook-net-wealth">—</output>
 
-      <span>After investment costs</span>
+      <span data-lang="mwOutlookAfterCosts">
+        After investment costs
+      </span>
 
     </div>
 
@@ -6336,7 +6631,9 @@
 
       <div class="chart-head">
 
-        <span>Gross wealth</span>
+        <span data-lang="mwOutlookGrossWealth">
+          Gross wealth
+        </span>
 
         <b id="outlook-gross-value">—</b>
 
@@ -6354,7 +6651,9 @@
 
       <div class="chart-head">
 
-        <span>Net wealth</span>
+        <span data-lang="mwOutlookNetWealth">
+          Net wealth
+        </span>
 
         <b id="outlook-net-value">—</b>
 
@@ -6379,7 +6678,9 @@
 
         <span>
           <i></i>
-          Accumulated cost impact
+          <span data-lang="mwOutlookCostImpact">
+            Accumulated cost impact
+          </span>
         </span>
 
         <b id="outlook-cost-value">—</b>
@@ -6401,9 +6702,13 @@
 
       <tr>
 
-        <th>Portfolio characteristics</th>
+        <th data-lang="mwOutlookCharacteristics">
+          Portfolio characteristics
+        </th>
 
-        <th>Annualized</th>
+        <th data-lang="mwOutlookAnnualized">
+          Annualized
+        </th>
 
       </tr>
 
@@ -6412,27 +6717,37 @@
     <tbody>
 
       <tr>
-        <td>Expected gross return</td>
+        <td data-lang="mwOutlookExpectedGrossReturn">
+          Expected gross return
+        </td>
         <td id="outlook-exp-gross">—</td>
       </tr>
 
       <tr>
-        <td>Expected net return</td>
+        <td data-lang="mwOutlookExpectedNetReturn">
+          Expected net return
+        </td>
         <td id="outlook-exp-net">—</td>
       </tr>
 
       <tr>
-        <td>Annual costs</td>
+        <td data-lang="mwOutlookAnnualCosts">
+          Annual costs
+        </td>
         <td id="outlook-costs">—</td>
       </tr>
 
       <tr>
-        <td>Volatility</td>
+        <td data-lang="mwHistoryVolatility">
+          Volatility
+        </td>
         <td id="outlook-risk">—</td>
       </tr>
 
       <tr>
-        <td>Sharpe ratio</td>
+        <td data-lang="mwHistorySharpe">
+          Sharpe ratio
+        </td>
         <td id="outlook-sharpe">—</td>
       </tr>
 
@@ -6443,14 +6758,11 @@
 </div>
 
 
-<footer>Powered by Neptoon Wealth</footer>
+<footer data-lang="mwWelcomeFooter">
+  Powered by Neptoon Wealth
+</footer>
 
 </section>
-
-
-
-
-
 
 <!-- =====================================================
      02 · WEALTH OBJECTIVE
@@ -6460,7 +6772,12 @@
 
   <div class="step">
 
-    <button data-go="welcome" aria-label="Back">←</button>
+    <button
+      data-go="welcome"
+      aria-label="Back"
+      data-lang-aria-label="mwBack">
+      ←
+    </button>
 
     <span>01 / 04</span>
 
@@ -6478,7 +6795,8 @@
 
   <!-- OBJECTIVE KICKER -->
 
-  <p class="kicker gold objective-kicker">
+  <p class="kicker gold objective-kicker"
+     data-lang="mwObjectiveKicker">
     YOUR WEALTH OBJECTIVE
   </p>
 
@@ -6487,9 +6805,11 @@
 
   <div class="objective-mountain">
 
-    <h2>Two phases. One lifetime.</h2>
+    <h2 data-lang="mwObjectiveMountainTitle">
+      Two phases. One lifetime.
+    </h2>
 
-    <p>
+    <p data-lang="mwObjectiveMountainText">
       Choose professional wealth plans for your
       financial journey.
     </p>
@@ -6498,6 +6818,7 @@
       viewBox="0 0 320 160"
       role="img"
       aria-label="Illustrative wealth life cycle"
+      data-lang-aria-label="mwObjectiveMountainCaption"
     >
 
       <!-- GRID -->
@@ -6591,6 +6912,7 @@
         text-anchor="middle"
         font-size="10"
         fill="#52667D"
+        data-lang="mwObjectiveFinancialFreedom"
       >Financial freedom</text>
 
 
@@ -6602,6 +6924,7 @@
         text-anchor="middle"
         font-size="9"
         fill="#4E79BD"
+        data-lang="mwObjectiveBuildingLabel"
       >BUILDING WEALTH</text>
 
       <text
@@ -6610,11 +6933,14 @@
         text-anchor="middle"
         font-size="9"
         fill="#4E79BD"
+        data-lang="mwObjectiveUsingLabel"
       >USING WEALTH</text>
 
     </svg>
 
-    <small>Illustrative wealth life cycle</small>
+    <small data-lang="mwObjectiveMountainCaption">
+      Illustrative wealth life cycle
+    </small>
 
   </div>
 
@@ -6623,18 +6949,26 @@
 
   <article class="card objective-card objective-compact">
 
-    <p class="kicker">SAVINGS PLAN</p>
+    <p class="kicker" data-lang="mwObjectiveSavingsKicker">
+      SAVINGS PLAN
+    </p>
 
-    <h2>Building Wealth</h2>
+    <h2 data-lang="mwObjectiveBuildingTitle">
+      Building Wealth
+    </h2>
 
-    <p>
+    <p data-lang="mwObjectiveBuildingText">
       Compare professional investment strategies
       for accumulating wealth over time.
     </p>
 
     <button class="primary" data-objective="build">
 
-      BUILDING WEALTH <span>→</span>
+      <span data-lang="mwObjectiveBuildingLabel">
+        BUILDING WEALTH
+      </span>
+
+      <span>→</span>
 
     </button>
 
@@ -6645,213 +6979,246 @@
 
   <article class="card objective-card objective-compact">
 
-    <p class="kicker">DISSAVINGS PLAN</p>
+    <p class="kicker" data-lang="mwObjectiveDissavingsKicker">
+      DISSAVINGS PLAN
+    </p>
 
-    <h2>Using Wealth</h2>
+    <h2 data-lang="mwObjectiveUsingTitle">
+      Using Wealth
+    </h2>
 
-    <p>
+    <p data-lang="mwObjectiveUsingText">
       Compare professional investment strategies
       for funding your future spending and lifestyle.
     </p>
 
     <button class="primary" data-objective="use">
 
-      USING WEALTH <span>→</span>
+      <span data-lang="mwObjectiveUsingLabel">
+        USING WEALTH
+      </span>
+
+      <span>→</span>
 
     </button>
 
   </article>
+<!-- =================================================
+     NEPTOON LIFE CYCLE · HOUSEHOLD ECONOMICS
+================================================== -->
+
+<article class="card objective-lifecycle">
+
+  <p class="kicker gold"
+     data-lang="mwLifecycleKicker">
+    BEYOND YOUR INVESTMENTS
+  </p>
+
+  <h2 data-lang="mwLifecycleTitle">
+    Your complete financial life.
+  </h2>
+
+  <p class="lifecycle-intro"
+     data-lang="mwLifecycleIntro">
+
+    Connect your investment strategy with
+    your household economics.
+
+  </p>
 
 
-  <!-- =================================================
-       NEPTOON LIFE CYCLE · HOUSEHOLD ECONOMICS
-  ================================================== -->
+  <!-- HOUSEHOLD FINANCIAL GROUPS -->
 
-  <article class="card objective-lifecycle">
+  <div class="lifecycle-groups">
 
-    <p class="kicker gold">
-      BEYOND YOUR INVESTMENTS
+
+    <!-- INCOME -->
+
+    <div class="lifecycle-group">
+
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.3">
+
+        <rect x="3" y="6" width="18" height="14"/>
+        <path d="M3 9V5L17 2V6"/>
+        <path d="M15 11H21V16H15Z"/>
+
+      </svg>
+
+      <h3 data-lang="mwLifecycleIncome">
+        Income
+      </h3>
+
+      <span data-lang="mwLifecycleSalary">Salary</span>
+      <span data-lang="mwLifecyclePublicPension">Public pension</span>
+      <span data-lang="mwLifecycleOtherIncome">Other income</span>
+
+    </div>
+
+
+    <!-- ASSETS -->
+
+    <div class="lifecycle-group">
+
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.3">
+
+        <path d="M2 9L12 3L22 9Z"/>
+        <path d="M3 21H21M5 18H19"/>
+        <path d="M6 9V18M12 9V18M18 9V18"/>
+
+      </svg>
+
+      <h3 data-lang="mwLifecycleAssets">
+        Assets
+      </h3>
+
+      <span data-lang="mwLifecycleRealEstate">Real estate</span>
+      <span data-lang="mwLifecyclePrivatePension">Private pension</span>
+      <span data-lang="mwLifecycleInvestments">Investments</span>
+      <span data-lang="mwLifecycleBusinessEquity">Business equity</span>
+
+    </div>
+
+
+    <!-- LIABILITIES -->
+
+    <div class="lifecycle-group">
+
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.3">
+
+        <path d="M5 2H15L20 7V22H5Z"/>
+        <path d="M15 2V7H20"/>
+        <path d="M8 11H17M8 15H17M8 19H14"/>
+
+      </svg>
+
+      <h3 data-lang="mwLifecycleLiabilities">
+        Liabilities
+      </h3>
+
+      <span data-lang="mwLifecycleMortgageDebt">Mortgage debt</span>
+      <span data-lang="mwLifecycleBankLoans">Bank loans</span>
+      <span data-lang="mwLifecycleOtherDebt">Other debt</span>
+
+    </div>
+
+  </div>
+
+
+  <!-- LIFETIME OBJECTIVES -->
+
+  <div class="lifecycle-objectives">
+
+    <p class="kicker"
+       data-lang="mwLifecycleObjectivesKicker">
+      YOUR LIFETIME OBJECTIVES
     </p>
 
-    <h2>Your complete financial life.</h2>
+    <div class="lifecycle-targets">
 
-    <p class="lifecycle-intro">
-
-      Connect your investment strategy with
-      your household economics.
-
-    </p>
-
-
-    <!-- HOUSEHOLD FINANCIAL GROUPS -->
-
-    <div class="lifecycle-groups">
-
-
-      <!-- INCOME -->
-
-      <div class="lifecycle-group">
+      <div>
 
         <svg viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="1.3">
 
-          <rect x="3" y="6" width="18" height="14"/>
-          <path d="M3 9V5L17 2V6"/>
-          <path d="M15 11H21V16H15Z"/>
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 6V12L16 15"/>
 
         </svg>
 
-        <h3>Income</h3>
-
-        <span>Salary</span>
-        <span>Public pension</span>
-        <span>Other income</span>
+        <span data-lang="mwObjectiveFinancialFreedom">
+          Financial freedom
+        </span>
 
       </div>
 
-
-      <!-- ASSETS -->
-
-      <div class="lifecycle-group">
+      <div>
 
         <svg viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="1.3">
 
-          <path d="M2 9L12 3L22 9Z"/>
-          <path d="M3 21H21M5 18H19"/>
-          <path d="M6 9V18M12 9V18M18 9V18"/>
+          <rect x="3" y="5" width="18" height="15"/>
+          <path d="M15 10H21V15H15Z"/>
 
         </svg>
 
-        <h3>Assets</h3>
-
-        <span>Real estate</span>
-        <span>Private pension</span>
-        <span>Investments</span>
-        <span>Business equity</span>
+        <span data-lang="mwLifecycleConsumption">
+          Lifetime consumption
+        </span>
 
       </div>
 
-
-      <!-- LIABILITIES -->
-
-      <div class="lifecycle-group">
+      <div>
 
         <svg viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="1.3">
 
-          <path d="M5 2H15L20 7V22H5Z"/>
-          <path d="M15 2V7H20"/>
-          <path d="M8 11H17M8 15H17M8 19H14"/>
+          <rect x="3" y="8" width="18" height="4"/>
+          <path d="M5 12V21H19V12M12 8V21"/>
+          <path d="M12 8C2 8 6 -1 12 8"/>
+          <path d="M12 8C22 8 18 -1 12 8"/>
 
         </svg>
 
-        <h3>Liabilities</h3>
-
-        <span>Mortgage debt</span>
-        <span>Bank loans</span>
-        <span>Other debt</span>
+        <span data-lang="mwLifecycleLegacy">
+          Target legacy
+        </span>
 
       </div>
 
     </div>
 
-
-    <!-- LIFETIME OBJECTIVES -->
-
-    <div class="lifecycle-objectives">
-
-      <p class="kicker">
-        YOUR LIFETIME OBJECTIVES
-      </p>
-
-      <div class="lifecycle-targets">
-
-        <div>
-
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.3">
-
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 6V12L16 15"/>
-
-          </svg>
-
-          <span>Financial freedom</span>
-
-        </div>
-
-        <div>
-
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.3">
-
-            <rect x="3" y="5" width="18" height="15"/>
-            <path d="M15 10H21V15H15Z"/>
-
-          </svg>
-
-          <span>Lifetime consumption</span>
-
-        </div>
-
-        <div>
-
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.3">
-
-            <rect x="3" y="8" width="18" height="4"/>
-            <path d="M5 12V21H19V12M12 8V21"/>
-            <path d="M12 8C2 8 6 -1 12 8"/>
-            <path d="M12 8C22 8 18 -1 12 8"/>
-
-          </svg>
-
-          <span>Target legacy</span>
-
-        </div>
-
-      </div>
-
-    </div>
+  </div>
 
 
-    <!-- LIFE CYCLE NAVIGATION -->
+  <!-- LIFE CYCLE NAVIGATION -->
 
-    <a
-      class="lifecycle-link"
-      href="LIFECYCLE_URL"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+  <a
+    class="lifecycle-link"
+    href="LIFECYCLE_URL"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
 
-      NEPTOON LIFE CYCLE
+    NEPTOON LIFE CYCLE
 
-      <span>↗</span>
+    <span>↗</span>
 
-    </a>
+  </a>
 
-    <small class="lifecycle-caption">
+  <small class="lifecycle-caption"
+         data-lang="mwLifecycleCaption">
 
-      Free household financial planning · Web application
+    Free household financial planning · Web application
 
-    </small>
+  </small>
 
-  </article>
+</article>
 
 
-  <footer>Powered by Neptoon Wealth</footer>
+<footer data-lang="mwWelcomeFooter">
+  Powered by Neptoon Wealth
+</footer>
 
 </section>
-
 
 <!-- 03 · WEALTH PLAN PROVIDERS -->
 
 <section id="providers" class="screen content" hidden>
 
   <div class="step">
-    <button data-go="objective">←</button>
+
+    <button
+      data-go="objective"
+      aria-label="Back"
+      data-lang-aria-label="mwBack">
+      ←
+    </button>
+
     <span>02 / 04</span>
+
   </div>
 
   <div class="progress">
@@ -6884,14 +7251,14 @@
 
       <div
         class="provider-pdf-title"
-        data-lang="providerPdfTitle"
+        data-lang="mwProviderPdfTitle"
       >
         Your Wealth Plan
       </div>
 
       <div
         class="provider-pdf-subtitle"
-        data-lang="providerPdfSubtitle"
+        data-lang="mwProviderPdfSubtitle"
       >
         Personalized PDF report
       </div>
@@ -6927,9 +7294,15 @@
 
       <span class="provider-icon">☷</span>
 
-      <strong>Customized plan</strong>
+      <strong data-lang="mwProviderCustomizedPlan">
+        Customized plan
+      </strong>
 
-      <span aria-label="Locked">♙</span>
+      <span
+        aria-label="Locked"
+        data-lang-aria-label="mwProviderLocked">
+        ♙
+      </span>
 
       <input
         type="checkbox"
@@ -6949,18 +7322,24 @@
     0 plans selected
   </p>
 
-  <button class="primary" id="continue" disabled>
+  <button
+    class="primary"
+    id="continue"
+    data-lang="mwContinue"
+    disabled>
+
     CONTINUE →
+
   </button>
 
-  <footer>Powered by Neptoon Wealth</footer>
+  <footer data-lang="mwWelcomeFooter">
+    Powered by Neptoon Wealth
+  </footer>
 
 </section>
 
 
 <!-- 04 · PDF delivery -->
-
-
 
 <!-- =====================================================
      04 · PDF DELIVERY
@@ -6970,7 +7349,12 @@
 
   <div class="step">
 
-    <button data-go="providers">←</button>
+    <button
+      data-go="providers"
+      aria-label="Back"
+      data-lang-aria-label="mwBack">
+      ←
+    </button>
 
     <span>03 / 04</span>
 
@@ -6999,9 +7383,13 @@
 
       <div>
 
-        <h3>Selected plans</h3>
+        <h3 data-lang="mwDeliverySelectedPlans">
+          Selected plans
+        </h3>
 
-        <small>Your wealth plan comparison</small>
+        <small data-lang="mwDeliveryComparison">
+          Your wealth plan comparison
+        </small>
 
       </div>
 
@@ -7026,13 +7414,20 @@
 
       <div>
 
-        <h3>PDF preview</h3>
+        <h3 data-lang="mwDeliveryPreviewTitle">
+          PDF preview
+        </h3>
 
-        <small>See exactly what you will receive.</small>
+        <small data-lang="mwDeliveryPreviewText">
+          See exactly what you will receive.
+        </small>
 
       </div>
 
-      <button class="outline" data-go="preview">
+      <button
+        class="outline"
+        data-go="preview"
+        data-lang="mwDeliveryPreviewButton">
 
         Preview PDF
 
@@ -7053,7 +7448,9 @@
           NEPTOON<br>MY WEALTH
         </small>
 
-        <h2>Wealth Plan Summary</h2>
+        <h2 data-lang="mwDeliveryCoverTitle">
+          Wealth Plan Summary
+        </h2>
 
         <svg
           viewBox="0 0 100 65"
@@ -7084,19 +7481,29 @@
 
       <form id="email-form">
 
-        <h3>✉ Send to your email</h3>
+        <h3 data-lang="mwDeliveryEmailTitle">
+          ✉ Send to your email
+        </h3>
 
-        <p>Get the PDF summary of your selected plans.</p>
+        <p data-lang="mwDeliveryEmailText">
+          Get the PDF summary of your selected plans.
+        </p>
 
         <input
           type="email"
           id="email"
           placeholder="Your email address"
+          data-lang-placeholder="mwDeliveryEmailPlaceholder"
+          aria-label="Your email address"
+          data-lang-aria-label="mwDeliveryEmailPlaceholder"
           required
           autocomplete="email"
         >
 
-        <button class="primary" type="submit">
+        <button
+          class="primary"
+          type="submit"
+          data-lang="mwDeliverySendButton">
 
           Send PDF →
 
@@ -7115,13 +7522,19 @@
 
   <div class="delivery-actions">
 
-    <button class="outline" data-go="providers">
+    <button
+      class="outline"
+      data-go="providers"
+      data-lang="mwBackArrow">
 
       ← Back
 
     </button>
 
-    <button class="primary" data-go="welcome">
+    <button
+      class="primary"
+      data-go="welcome"
+      data-lang="mwFinish">
 
       Finish →
 
@@ -7130,7 +7543,9 @@
   </div>
 
 
-  <footer>Powered by Neptoon Wealth</footer>
+  <footer data-lang="mwWelcomeFooter">
+    Powered by Neptoon Wealth
+  </footer>
 
 </section>
 
@@ -7142,13 +7557,22 @@
 <!-- =====================================================
      WEALTH PLAN · PDF PREVIEW
 ===================================================== -->
+<!-- =====================================================
+     WEALTH PLAN · PDF PREVIEW
+===================================================== -->
 
 <section id="preview" class="screen content" hidden>
 
   <div class="step">
-    <button data-go="delivery">←</button>
-  </div>
 
+    <button
+      data-go="delivery"
+      aria-label="Back"
+      data-lang-aria-label="mwBack">
+      ←
+    </button>
+
+  </div>
 
 
   <!-- Actual rendered PDF pages -->
@@ -7162,274 +7586,65 @@
 
   <article class="card pdf-preview-info">
 
-    <p class="kicker">YOUR COMPLETE REPORT</p>
+    <p class="kicker"
+       data-lang="mwPreviewKicker">
+      YOUR COMPLETE REPORT
+    </p>
 
-    <h2>More than a summary.</h2>
+    <h2 data-lang="mwPreviewTitle">
+      More than a summary.
+    </h2>
 
-    <p>Your complete Wealth Plan includes:</p>
+    <p data-lang="mwPreviewIntro">
+      Your complete Wealth Plan includes:
+    </p>
 
     <ul>
-      <li>Personalized portfolio comparison</li>
-      <li>Expected returns, risk and annual costs</li>
-      <li>Complete instrument holdings and allocations</li>
-      <li>Full portfolio strategy descriptions</li>
+
+      <li data-lang="mwPreviewComparison">
+        Personalized portfolio comparison
+      </li>
+
+      <li data-lang="mwPreviewMetrics">
+        Expected returns, risk and annual costs
+      </li>
+
+      <li data-lang="mwPreviewHoldings">
+        Complete instrument holdings and allocations
+      </li>
+
+      <li data-lang="mwPreviewStrategies">
+        Full portfolio strategy descriptions
+      </li>
+
     </ul>
 
     <button
       class="primary"
       id="pdf-preview-receive"
-      type="button">
+      type="button"
+      data-lang="mwPreviewReceive">
 
       Receive my complete PDF →
 
     </button>
 
-    <small>Free PDF report · No account required</small>
+    <small data-lang="mwPreviewFree">
+      Free PDF report · No account required
+    </small>
 
   </article>
 
-  <footer>Powered by Neptoon Wealth</footer>
+  <footer data-lang="mwWelcomeFooter">
+    Powered by Neptoon Wealth
+  </footer>
 
 </section>
 
+
 <!-- =====================================================
-     <OVERVIEW PROCES
+     OVERVIEW PROCESS · TRANSPARENCY & PRIVACY
 ===================================================== -->
-
-<!-- =====================================================
-     WEALTH PLAN · PDF PREVIEW
-===================================================== --><section class="screen snap-how" id="how-it-works">
- <div class="sh-intro">
-  <div class="sh-kicker" data-lang="snapHowKicker" id="snapHowKicker">
-   TRANSPARENCY &amp; PRIVACY
-  </div>
-  <h1 data-lang="snapHowTitle" id="snapHowTitle">
-   How it works
-  </h1>
-  <p data-lang="snapHowIntro" id="snapHowIntro">
-   Professional financial knowledge. Your decisions. Your privacy.
-  </p>
- </div>
- <section class="sh-stage">
-  <div class="sh-kicker" data-lang="snapHowFramework" id="snapHowFramework">
-   01 · PROFESSIONAL FRAMEWORK
-  </div>
-  <h2>
-   Neptoon Wealth
-  </h2>
-  <p data-lang="snapHowResearch" id="snapHowResearch">
-   Financial research &amp; methodology
-  </p>
-  <div class="sh-pair">
-   <div class="sh-tile">
-    <svg class="sh-symbol" viewbox="0 0 32 32">
-     <path d="M4 4v24h24M7 23l7-9 6 4 8-12">
-     </path>
-    </svg>
-    <strong data-lang="snapHowCapital" id="snapHowCapital">
-     Capital market assumptions
-    </strong>
-    <small data-lang="snapHowCapitalMeta" id="snapHowCapitalMeta">
-     Return · Risk · Correlation
-    </small>
-   </div>
-   <div class="sh-tile">
-    <svg class="sh-symbol" viewbox="0 0 32 32">
-     <path d="M7 3h13l6 6v20H7zM20 3v7h6M11 15h11M11 20h11M11 25h8">
-     </path>
-    </svg>
-    <strong data-lang="snapHowPlans" id="snapHowPlans">
-     Professionally built Wealth Plans
-    </strong>
-    <small data-lang="snapHowPlansMeta" id="snapHowPlansMeta">
-     Banks · Investment providers
-    </small>
-   </div>
-  </div>
-  <p data-lang="snapHowUniverse" id="snapHowUniverse">
-   Investment universe &amp; market history
-  </p>
-  <a href="https://www.neptoonwealth.com/" rel="noopener noreferrer" target="_blank">
-   neptoonwealth.com ↗
-  </a>
- </section>
- <div class="sh-arrow">
-  <svg viewbox="0 0 20 27">
-   <path d="M10 0v24m-5-6 5 6 5-6">
-   </path>
-  </svg>
- </div>
- <div class="sh-dataset">
-  <strong data-lang="snapHowDatasets" id="snapHowDatasets">
-   PUBLIC FINANCIAL DATASETS
-  </strong>
-  <small class="sh-note" data-lang="snapHowDatasetMeta" id="snapHowDatasetMeta">
-   JSON · No personal information in datasets
-  </small>
- </div>
- <div class="sh-arrow">
-  <span data-lang="snapHowRetrieval" id="snapHowRetrieval">
-   Read-only data retrieval
-  </span>
-  <svg viewbox="0 0 20 27">
-   <path d="M10 0v24m-5-6 5 6 5-6">
-   </path>
-  </svg>
- </div>
- <section class="sh-device">
-  <div class="sh-band" data-lang="snapHowDevice" id="snapHowDevice">
-   02 · YOUR PRIVATE APP ENVIRONMENT
-  </div>
-  <div class="sh-inside">
-   <svg class="sh-symbol" viewbox="0 0 32 32">
-    <rect height="28" rx="2" width="16" x="8" y="2">
-    </rect>
-    <path d="M13 26h6">
-    </path>
-   </svg>
-   <h2>
-    Neptoon SNAP
-   </h2>
-   <p data-lang="snapHowChoices" id="snapHowChoices">
-    Your choices and calculations
-   </p>
-   <div class="sh-pair">
-    <div class="sh-tile">
-     <strong data-lang="snapHowDecisions" id="snapHowDecisions">
-      Your decisions
-     </strong>
-     <small data-lang="snapHowInputs" id="snapHowInputs">
-      Wealth · Savings · Horizon
-     </small>
-     <small data-lang="snapHowSelections" id="snapHowSelections">
-      Investment selections
-     </small>
-    </div>
-    <div class="sh-tile">
-     <strong data-lang="snapHowResults" id="snapHowResults">
-      Your results
-     </strong>
-     <small data-lang="snapHowResultsMeta" id="snapHowResultsMeta">
-      Risk · Return · History
-     </small>
-     <small data-lang="snapHowScenarios" id="snapHowScenarios">
-      Future wealth scenarios
-     </small>
-    </div>
-   </div>
-   <div class="sh-pdf" data-lang="snapHowPdf" id="snapHowPdf">
-    Personalized Wealth Plan · PDF
-   </div>
-   <div class="sh-local" data-lang="snapHowLocal" id="snapHowLocal">
-    ALL PERSONAL CALCULATIONS ON YOUR DEVICE
-   </div>
-   <small class="sh-note" data-lang="snapHowNoProfile" id="snapHowNoProfile">
-    No registration · No centralized user profile
-   </small>
-  </div>
- </section>
- <div class="sh-arrow">
-  <span data-lang="snapHowEmailRequest" id="snapHowEmailRequest">
-   Only if you request email delivery
-  </span>
-  <svg viewbox="0 0 20 27">
-   <path d="M10 0v24" stroke-dasharray="3 3">
-   </path>
-   <path d="m5 18 5 6 5-6">
-   </path>
-  </svg>
-  <span data-lang="snapHowEmailPayload" id="snapHowEmailPayload">
-   Email address + PDF + language
-  </span>
- </div>
- <section class="sh-stage">
-  <div class="sh-kicker" data-lang="snapHowDelivery" id="snapHowDelivery">
-   03 · NEUTRAL DELIVERY SERVICE
-  </div>
-  <h2>
-   Supabase
-  </h2>
-  <p data-lang="snapHowDeliveryOnly" id="snapHowDeliveryOnly">
-   Email delivery only
-  </p>
-  <small class="sh-note" data-lang="snapHowNoDatabase" id="snapHowNoDatabase">
-   No customer database · No marketing
-  </small>
-  <small class="sh-note" data-lang="snapHowNoSharing" id="snapHowNoSharing">
-   No commercial sharing with banks
-  </small>
- </section>
- <div class="sh-arrow">
-  <svg viewbox="0 0 20 27">
-   <path d="M10 0v24m-5-6 5 6 5-6">
-   </path>
-  </svg>
- </div>
- <div style="text-align:center">
-  <svg class="sh-symbol" viewbox="0 0 32 32">
-   <rect height="18" width="26" x="3" y="7">
-   </rect>
-   <path d="m3 7 13 11L29 7">
-   </path>
-  </svg>
-  <h3 data-lang="snapHowInbox" id="snapHowInbox">
-   Your personal inbox
-  </h3>
- </div>
- <section class="sh-section">
-  <div class="sh-kicker" data-lang="snapHowPrivacy" id="snapHowPrivacy">
-   04 · YOUR PRIVACY
-  </div>
-  <h2 data-lang="snapHowPrivacyTitle" id="snapHowPrivacyTitle">
-   Your data stays yours.
-  </h2>
-  <ul class="sh-checks">
-   <li data-lang="snapHowNoAccount" id="snapHowNoAccount">
-    No account or registration.
-   </li>
-   <li data-lang="snapHowNoStorage" id="snapHowNoStorage">
-    No centralized storage of your financial profile.
-   </li>
-   <li data-lang="snapHowNoEmail" id="snapHowNoEmail">
-    Your email address is not saved in a customer database.
-   </li>
-   <li data-lang="snapHowNoMarketing" id="snapHowNoMarketing">
-    No marketing or commercial sharing with banks.
-   </li>
-  </ul>
-  <p data-lang="snapHowPrivacyNote" id="snapHowPrivacyNote">
-   If you request email delivery, your email address and PDF are processed solely to deliver your requested document.
-  </p>
- </section>
- <section class="sh-section">
-  <div class="sh-kicker" data-lang="snapHowFinancial" id="snapHowFinancial">
-   05 · FINANCIAL INFORMATION
-  </div>
-  <h2 data-lang="snapHowFinancialTitle" id="snapHowFinancialTitle">
-   Understand the limitations.
-  </h2>
-  <p data-lang="snapHowDisclaimer1" id="snapHowDisclaimer1">
-   SNAP is a financial information and simulation tool. It does not execute trades or manage your assets.
-  </p>
-  <p data-lang="snapHowDisclaimer2" id="snapHowDisclaimer2">
-   Expected returns and wealth scenarios rely on model assumptions and are not guarantees. Past performance is not a reliable indicator of future returns. Investing involves risk of loss.
-  </p>
-  <p data-lang="snapHowDisclaimer3" id="snapHowDisclaimer3">
-   Results are intended as illustrative information, not as a personal recommendation to buy or sell financial instruments.
-  </p>
- </section>
- <section class="sh-section">
-  <div class="sh-kicker" data-lang="snapHowFurther" id="snapHowFurther">
-   06 · FURTHER INFORMATION
-  </div>
-  <div class="sh-legal-links">
-   <a href="https://www.neptoonwealth.com/" rel="noopener noreferrer" target="_blank">
-    Neptoon Wealth ↗
-   </a>
-  </div>
- </section>
-</section>
-
 
 <!-- =========================================
      NEPTOON · GLOBAL APPLICATION FOOTER
@@ -7803,6 +8018,18 @@ const DEFAULT_EQ_CLASS_NOS = [
 /* =====================================================
    SNAP · PLAY · UI STATE
 ===================================================== */
+
+/* =====================================================
+   GLOBAL LANGUAGE STATE
+===================================================== */
+
+let isDanish =
+
+  (navigator.language || "en")
+    .toLowerCase()
+    .startsWith("da");
+
+
 /* =====================================================
    PRO PLAN · STATIC RISK MAPPING
 ===================================================== */
@@ -8332,6 +8559,888 @@ const MARKET_STATE = {
 
 const $ = id => document.getElementById(id);
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================================
+   LANGUAGE DICTIONARY · DA / EN
+===================================================== */
+
+const TXT = {
+
+  da: {
+
+    /* 01 · WELCOME */
+
+    mwWelcomeBuildTitle: "Byg min egen",
+    mwWelcomeBuildText: "Sammensæt, tilpas og forstå din egen investeringsportefølje.",
+
+    mwWelcomePlanTitle: "Få en formueplan",
+    mwWelcomePlanText: "Modtag professionelle formueplaner fra udvalgte udbydere.",
+
+    mwQuickMarketTitle: "Markedsideer",
+    mwQuickMarketText: "Aktuelle temaer",
+
+    mwQuickCompareTitle: "Sammenlign",
+    mwQuickCompareText: "Porteføljer & formueplaner",
+
+    mwQuickDiscoverTitle: "Inspiration",
+    mwQuickDiscoverText: "Aktiver & indsigt",
+
+    mwWelcomeFooter: "Udviklet af Neptoon Wealth",
+
+
+mwUniverseKicker: "INVESTERINGSUNIVERS (PRÆFERENCER)",
+mwUniverseTitle: "Definér dit investeringsunivers.",
+mwUniverseText: "Start med vores standardunivers, eller tilpas de fem aktivklasser efter dine egne præferencer.",
+
+mwUniverseClassesTitle: "Dine 5 aktivklasser",
+mwUniverseClassesText: "Fem byggesten til din personlige portefølje.",
+
+mwUniverseSlot1: "Aktivklasse 1",
+mwUniverseSlot2: "Aktivklasse 2",
+mwUniverseSlot3: "Aktivklasse 3",
+mwUniverseSlot4: "Aktivklasse 4",
+mwUniverseSlot5: "Aktivklasse 5",
+
+
+/* 02 · INVESTMENT UNIVERSE · CONTINUED */
+
+mwUniverseCustomizeTitle: "Tilpas dit investeringsunivers",
+mwUniverseCustomizeText: "Tilpas dit investeringsunivers ud over de fem standardaktivklasser.",
+mwUniverseCustomizeButton: "TILPAS",
+
+mwContinue: "FORTSÆT →",
+
+
+/* 03 · SETUP */
+
+mwSetupKicker: "DIT UDGANGSPUNKT",
+
+mwSetupWealth: "Formue i dag",
+mwSetupWealthMin: "100.000",
+mwSetupWealthMax: "10.000.000",
+
+mwSetupMonthly: "Månedlig op- / nedsparing",
+mwSetupMonthlyMin: "−10.000",
+mwSetupMonthlyMax: "10.000",
+
+mwSetupHorizon: "Tidshorisont",
+
+mwSetupRiskPreference: "Risikopræference",
+mwSetupProRiskAria: "Risikopræference for professionelle formueplaner",
+
+mwRiskVeryLow: "Meget lav",
+mwRiskLow: "Lav",
+mwRiskMedium: "Middel",
+mwRiskHigh: "Høj",
+mwRiskVeryHigh: "Meget høj",
+
+mwSetupProRiskNote: "ⓘ Gælder kun professionelle formueplaner.",
+
+/* 03 · SETUP · CONTINUED */
+
+mwSetupMarketOutlook: "MSCI World E(R) · første år",
+mwSetupMarketMin: "−5,0%",
+mwSetupMarketMax: "15,0%",
+mwSetupMarketNote: "ⓘ Ligevægtsafkast derefter.",
+
+mwSetupETFOnly: "Kun ETF'er",
+mwSetupETFNote: "Gælder valg af InvestFonde, ikke enkeltaktier.",
+
+mwSetupCreatePlan: "OPRET DIN FORMUEPLAN →",
+
+
+/* 04 · PLAY */
+
+mwUndo: "Fortryd",
+mwRedo: "Gentag",
+
+mwScenarioAdverse: "Ugunstig",
+mwScenarioExpected: "Forventet",
+mwScenarioFavorable: "Gunstig",
+
+mwPlayRiskScore: "NEPTOON RISIKOSCORE",
+mwPlayAvailableCapital: "Disponibel kapital",
+
+/* 04 · PLAY · CONTINUED */
+
+mwPlayClearAll: "Nulstil",
+mwPlayNextProPlan: "Næste professionelle formueplan",
+mwPlayProPlans: "PRO PLANER",
+
+mwPlayCustomPlan: "EGEN PLAN",
+mwPlayTapInstrument: "Tryk for at tilføje et instrument",
+
+/* ALLOCATION BOARD */
+
+mwPlayBoardUSA: "USA",
+mwPlayBoardEurope: "Europa",
+mwPlayBoardEM: "EM",
+mwPlayBoardBonds: "Obli.",
+mwPlayBoardStocks: "Aktier",
+
+mwPlayAddUSCoin: "Tilføj amerikanske aktier",
+mwPlayAddEuropeCoin: "Tilføj europæiske aktier",
+mwPlayAddEMCoin: "Tilføj emerging markets-aktier",
+mwPlayAddBondsCoin: "Tilføj obligationer",
+mwPlayAddStocksCoin: "Tilføj enkeltaktier",
+
+/* SAVE CUSTOM PLAN */
+
+mwPlaySaveTitle: "GEM DIN PLAN",
+mwPlayNotSaved: "Ikke gemt",
+mwPlayDefaultPlanName: "Min formueplan",
+mwPlayPortfolioName: "Porteføljenavn",
+mwPlaySaveButton: "GEM",
+mwPlaySaveHint: "Allokér 100% for at gemme din plan.",
+
+mwPlayViewPortfolio: "SE FORMUEPLAN OG ANALYSE →",
+
+/* 04 · PLAY · INSTRUMENT SELECTION */
+
+mwSelectionClose: "Luk instrumentvalg",
+mwSelectionRemove: "Fjern mønt",
+mwSelectionSearchAria: "Søg efter instrumenter",
+mwSelectionReturn: "Tilbage til spillepladen",
+
+mwSelectionCurrentInstrument: "VALGT INSTRUMENT",
+mwSelectionCoin: "MØNT",
+mwSelectionAllocation: "ALLOKERING",
+mwSelectionOfPortfolio: "af porteføljen",
+mwSelectionSearch: "Søg efter",
+mwSelectionSuggested: "FORSLAG TIL ALTERNATIVER",
+mwSelectionSearchResults: "SØGERESULTATER",
+
+
+/* 05 · RESULTS · NAVIGATION */
+
+mwResultsTabHistory: "▥ Historik",
+mwResultsTabHoldings: "▱ Beholdning",
+mwResultsTabOutlook: "◷ Udsigter",
+
+
+/* 05 · RESULTS · HISTORY */
+
+mwHistoryTitle: "Historisk afkast",
+mwHistoryChartAria: "Historisk afkast for portefølje og benchmark",
+
+mwHistoryMetric: "Nøgletal",
+mwHistoryMyPortfolio: "Min portefølje",
+mwHistoryBenchmark: "Benchmark",
+
+mwHistoryTotalReturn: "Samlet afkast",
+mwHistoryAnnualizedReturn: "Annualiseret afkast",
+mwHistoryVolatility: "Volatilitet",
+mwHistoryMaxDrawdown: "Maksimalt kurstab",
+mwHistorySharpe: "Sharpe ratio",
+/* 05 · RESULTS · HOLDINGS */
+
+mwHoldingsAllocated: "Allokeret",
+mwHoldingsAllocation: "Allokering",
+mwHoldingsInstrument: "Instrument",
+
+mwHoldingsWeight: "Vægt",
+mwHoldingsAmount: "Beløb",
+
+
+/* 05 · RESULTS · OUTLOOK */
+
+mwOutlookHorizon: "Investeringshorisont",
+mwOutlookHorizonAria: "Fremskrivningshorisont",
+mwOutlookHorizonMin: "1 år",
+mwOutlookHorizonMax: "40 år",
+
+mwOutlookYear: "år",
+mwOutlookYears: "år",
+
+mwOutlookExpectedNetWealth: "FORVENTET NETTOFORMUE",
+mwOutlookAfterCosts: "Efter investeringsomkostninger",
+
+mwOutlookGrossWealth: "Bruttoformue",
+mwOutlookNetWealth: "Nettoformue",
+mwOutlookCostImpact: "Akkumuleret omkostningseffekt",
+
+mwOutlookCharacteristics: "Porteføljekarakteristika",
+mwOutlookAnnualized: "Annualiseret",
+
+mwOutlookExpectedGrossReturn: "Forventet bruttoafkast",
+mwOutlookExpectedNetReturn: "Forventet nettoafkast",
+mwOutlookAnnualCosts: "Årlige omkostninger",
+/* 06 · WEALTH OBJECTIVE */
+
+mwBack: "Tilbage",
+
+mwObjectiveKicker: "DIT FORMUEMÅL",
+
+mwObjectiveMountainTitle: "To faser. Ét liv.",
+mwObjectiveMountainText: "Vælg professionelle formueplaner til din økonomiske livsrejse.",
+mwObjectiveMountainCaption: "Illustrativ formuelivscyklus",
+
+mwObjectiveFinancialFreedom: "Økonomisk frihed",
+
+mwObjectiveBuildingLabel: "OPBYG FORMUE",
+mwObjectiveUsingLabel: "BRUG FORMUE",
+
+mwObjectiveSavingsKicker: "OPSPARINGSPLAN",
+mwObjectiveBuildingTitle: "Opbyg din formue",
+mwObjectiveBuildingText: "Sammenlign professionelle investeringsstrategier til opbygning af din formue over tid.",
+
+mwObjectiveDissavingsKicker: "NEDSPARINGSPLAN",
+mwObjectiveUsingTitle: "Brug din formue",
+mwObjectiveUsingText: "Sammenlign professionelle investeringsstrategier til finansiering af dit fremtidige forbrug og din livsstil.",
+
+/* 06 · WEALTH OBJECTIVE · LIFE CYCLE */
+
+mwLifecycleKicker: "MERE END DINE INVESTERINGER",
+mwLifecycleTitle: "Hele dit økonomiske liv.",
+mwLifecycleIntro: "Forbind din investeringsstrategi med din privatøkonomi.",
+
+/* INCOME */
+
+mwLifecycleIncome: "Indtægter",
+mwLifecycleSalary: "Løn",
+mwLifecyclePublicPension: "Folkepension",
+mwLifecycleOtherIncome: "Andre indtægter",
+
+/* ASSETS */
+
+mwLifecycleAssets: "Aktiver",
+mwLifecycleRealEstate: "Fast ejendom",
+mwLifecyclePrivatePension: "Privat pension",
+mwLifecycleInvestments: "Investeringer",
+mwLifecycleBusinessEquity: "Virksomhedsformue",
+
+/* LIABILITIES */
+
+mwLifecycleLiabilities: "Gæld",
+mwLifecycleMortgageDebt: "Realkreditgæld",
+mwLifecycleBankLoans: "Banklån",
+mwLifecycleOtherDebt: "Anden gæld",
+
+/* LIFETIME OBJECTIVES */
+
+mwLifecycleObjectivesKicker: "DINE ØKONOMISKE LIVSMÅL",
+mwLifecycleConsumption: "Livstidsforbrug",
+mwLifecycleLegacy: "Ønsket arv",
+
+mwLifecycleCaption: "Gratis privatøkonomisk planlægning · Webapplikation",
+/* 07 · WEALTH PLAN PROVIDERS */
+
+mwProviderPdfTitle: "Din formueplan",
+mwProviderPdfSubtitle: "Personlig PDF-rapport",
+
+mwProviderYourPlans: "DINE FORMUEPLANER",
+
+mwProviderSelectAll: "Vælg alle",
+mwProviderClearAll: "Fravælg alle",
+
+mwProviderCustomizedPlan: "Egen formueplan",
+mwProviderLocked: "Låst",
+
+mwProviderPlanSelected: "plan valgt",
+mwProviderPlansSelected: "planer valgt",
+
+/* 08 · PDF DELIVERY */
+
+mwDeliverySelectedPlans: "Valgte formueplaner",
+mwDeliveryComparison: "Din sammenligning af formueplaner",
+
+mwDeliveryPreviewTitle: "PDF-forhåndsvisning",
+mwDeliveryPreviewText: "Se præcis, hvad du modtager.",
+mwDeliveryPreviewButton: "Vis PDF",
+
+mwDeliveryCoverTitle: "Oversigt over formueplaner",
+
+mwDeliveryEmailTitle: "✉ Send til din e-mail",
+mwDeliveryEmailText: "Modtag en PDF-oversigt over dine valgte formueplaner.",
+mwDeliveryEmailPlaceholder: "Din e-mailadresse",
+mwDeliverySendButton: "Send PDF →",
+
+mwDeliveryPlan: "plan",
+mwDeliveryPlans: "planer",
+
+mwBackArrow: "← Tilbage",
+mwFinish: "Afslut →",
+
+/* 09 · PDF PREVIEW */
+
+mwPreviewKicker: "DIN KOMPLETTE RAPPORT",
+mwPreviewTitle: "Mere end en oversigt.",
+mwPreviewIntro: "Din komplette formueplan indeholder:",
+
+mwPreviewComparison: "Personlig sammenligning af porteføljer",
+mwPreviewMetrics: "Forventede afkast, risiko og årlige omkostninger",
+mwPreviewHoldings: "Komplet oversigt over instrumenter og allokeringer",
+mwPreviewStrategies: "Uddybende beskrivelser af porteføljestrategier",
+
+mwPreviewReceive: "Modtag min komplette PDF →",
+mwPreviewFree: "Gratis PDF-rapport · Ingen konto nødvendig",
+
+/* 11 · GLOBAL APPLICATION FOOTER */
+
+footerTagline: "Finansiel modellering & investeringsanalyse",
+
+footerDisclaimer: "Neptoon My Wealth er et gratis læringsværktøj. Forventede afkast, risikoestimater og formuefremskrivninger er modelbaserede illustrationer, ikke prognoser eller garantier. Historiske afkast forudsiger ikke fremtidige afkast. Informationen udgør ikke personlig investeringsrådgivning.",
+
+footerHowItWorks: "Sådan fungerer det",
+footerDisclaimers: "Ansvarsfraskrivelse",
+footerMethodology: "Investeringsmetodik",
+
+
+
+
+
+
+
+
+
+
+  },
+
+  en: {
+
+    /* 01 · WELCOME */
+
+    mwWelcomeBuildTitle: "Build my own",
+    mwWelcomeBuildText: "Create, personalize and understand your own investment portfolio.",
+
+    mwWelcomePlanTitle: "Get a Wealth Plan",
+    mwWelcomePlanText: "Receive professional Wealth Plans from selected providers.",
+
+    mwQuickMarketTitle: "Market ideas",
+    mwQuickMarketText: "Current themes",
+
+    mwQuickCompareTitle: "Compare",
+    mwQuickCompareText: "Portfolios & plans",
+
+    mwQuickDiscoverTitle: "Discover",
+    mwQuickDiscoverText: "Assets & insights",
+
+    mwWelcomeFooter: "Powered by Neptoon Wealth",
+
+/* 02 · INVESTMENT UNIVERSE · CONTINUED */
+
+mwUniverseCustomizeTitle: "Customize your universe",
+mwUniverseCustomizeText: "Personalize your investment universe beyond the default asset classes.",
+mwUniverseCustomizeButton: "CUSTOMIZE",
+
+mwContinue: "CONTINUE →",
+
+
+/* 03 · SETUP */
+
+mwSetupKicker: "YOUR STARTING POINT",
+
+mwSetupWealth: "Wealth today",
+mwSetupWealthMin: "100,000",
+mwSetupWealthMax: "10,000,000",
+
+mwSetupMonthly: "Monthly savings / dissavings",
+mwSetupMonthlyMin: "−10,000",
+mwSetupMonthlyMax: "10,000",
+
+mwSetupHorizon: "Horizon",
+
+mwSetupRiskPreference: "Risk preference",
+mwSetupProRiskAria: "Professional plans risk preference",
+
+mwRiskVeryLow: "Very low",
+mwRiskLow: "Low",
+mwRiskMedium: "Medium",
+mwRiskHigh: "High",
+mwRiskVeryHigh: "Very high",
+
+mwSetupProRiskNote: "ⓘ Applies to professional plans only.",
+
+/* 02 · INVESTMENT UNIVERSE */
+
+mwUniverseKicker: "INVESTMENT UNIVERSE (PREFERENCES)",
+mwUniverseTitle: "Define your portfolio universe.",
+mwUniverseText: "Start with our default investment universe or customize the five asset classes to match your preferences.",
+
+mwUniverseClassesTitle: "Your 5 asset classes",
+mwUniverseClassesText: "Five building blocks for your personal portfolio.",
+
+mwUniverseSlot1: "Asset class 1",
+mwUniverseSlot2: "Asset class 2",
+mwUniverseSlot3: "Asset class 3",
+mwUniverseSlot4: "Asset class 4",
+mwUniverseSlot5: "Asset class 5",
+
+    mwWelcomeBuildTitle: "Build my own",
+    mwWelcomeBuildText: "Create, personalize and understand your own investment portfolio.",
+
+    mwWelcomePlanTitle: "Get a Wealth Plan",
+    mwWelcomePlanText: "Receive professional Wealth Plans from selected providers.",
+
+    mwQuickMarketTitle: "Market ideas",
+    mwQuickMarketText: "Current themes",
+
+    mwQuickCompareTitle: "Compare",
+    mwQuickCompareText: "Portfolios & plans",
+
+    mwQuickDiscoverTitle: "Discover",
+    mwQuickDiscoverText: "Assets & insights",
+
+    mwWelcomeFooter: "Powered by Neptoon Wealth",
+
+/* 03 · SETUP · CONTINUED */
+
+mwSetupMarketOutlook: "MSCI World E(R) · first year",
+mwSetupMarketMin: "−5.0%",
+mwSetupMarketMax: "15.0%",
+mwSetupMarketNote: "ⓘ Equilibrium thereafter.",
+
+mwSetupETFOnly: "ETF only",
+mwSetupETFNote: "Applies to fund selection, not single stocks.",
+
+mwSetupCreatePlan: "CREATE YOUR WEALTH PLAN →",
+
+
+/* 04 · PLAY */
+
+mwUndo: "Undo",
+mwRedo: "Redo",
+
+mwScenarioAdverse: "Adverse",
+mwScenarioExpected: "Expected",
+mwScenarioFavorable: "Favorable",
+
+mwPlayRiskScore: "NEPTOON RISK SCORE",
+mwPlayAvailableCapital: "Available capital",
+
+/* 04 · PLAY · CONTINUED */
+
+mwPlayClearAll: "Clear all",
+mwPlayNextProPlan: "Next professional plan",
+mwPlayProPlans: "PRO PLANS",
+
+mwPlayCustomPlan: "CUSTOM PLAN",
+mwPlayTapInstrument: "Tap to add an instrument",
+
+/* ALLOCATION BOARD */
+
+mwPlayBoardUSA: "USA",
+mwPlayBoardEurope: "Europe",
+mwPlayBoardEM: "EM",
+mwPlayBoardBonds: "Bonds",
+mwPlayBoardStocks: "Stocks",
+
+mwPlayAddUSCoin: "Add US Equity coin",
+mwPlayAddEuropeCoin: "Add Europe Equity coin",
+mwPlayAddEMCoin: "Add EM Equity coin",
+mwPlayAddBondsCoin: "Add Bonds coin",
+mwPlayAddStocksCoin: "Add Stocks coin",
+
+/* SAVE CUSTOM PLAN */
+
+mwPlaySaveTitle: "SAVE YOUR PLAN",
+mwPlayNotSaved: "Not saved",
+mwPlayDefaultPlanName: "My Wealth Plan",
+mwPlayPortfolioName: "Portfolio name",
+mwPlaySaveButton: "SAVE",
+mwPlaySaveHint: "Allocate 100% to save your plan.",
+
+mwPlayViewPortfolio: "VIEW WEALTH PLAN AND ANALYSIS →",
+
+/* 04 · PLAY · INSTRUMENT SELECTION */
+
+mwSelectionClose: "Close instrument selection",
+mwSelectionRemove: "Remove coin",
+mwSelectionSearchAria: "Search instruments",
+mwSelectionReturn: "Return to Play board",
+
+mwSelectionCurrentInstrument: "CURRENT INSTRUMENT",
+mwSelectionCoin: "COIN",
+mwSelectionAllocation: "ALLOCATION",
+mwSelectionOfPortfolio: "of portfolio",
+mwSelectionSearch: "Search",
+mwSelectionSuggested: "SUGGESTED ALTERNATIVES",
+mwSelectionSearchResults: "SEARCH RESULTS",
+
+
+/* 05 · RESULTS · NAVIGATION */
+
+mwResultsTabHistory: "▥ History",
+mwResultsTabHoldings: "▱ Holdings",
+mwResultsTabOutlook: "◷ Outlook",
+
+
+/* 05 · RESULTS · HISTORY */
+
+mwHistoryTitle: "Historical performance",
+mwHistoryChartAria: "Historical portfolio and benchmark performance",
+
+mwHistoryMetric: "Metric",
+mwHistoryMyPortfolio: "My portfolio",
+mwHistoryBenchmark: "Benchmark",
+
+mwHistoryTotalReturn: "Total return",
+mwHistoryAnnualizedReturn: "Annualized return",
+mwHistoryVolatility: "Volatility",
+mwHistoryMaxDrawdown: "Maximum drawdown",
+mwHistorySharpe: "Sharpe ratio",
+
+/* 05 · RESULTS · HOLDINGS */
+
+mwHoldingsAllocated: "Allocated",
+mwHoldingsAllocation: "Allocation",
+mwHoldingsInstrument: "Instrument",
+
+mwHoldingsWeight: "Weight",
+mwHoldingsAmount: "Amount",
+
+
+/* 05 · RESULTS · OUTLOOK */
+
+mwOutlookHorizon: "Investment horizon",
+mwOutlookHorizonAria: "Projection horizon",
+mwOutlookHorizonMin: "1 year",
+mwOutlookHorizonMax: "40 years",
+
+mwOutlookYear: "year",
+mwOutlookYears: "years",
+
+mwOutlookExpectedNetWealth: "EXPECTED NET WEALTH",
+mwOutlookAfterCosts: "After investment costs",
+
+mwOutlookGrossWealth: "Gross wealth",
+mwOutlookNetWealth: "Net wealth",
+mwOutlookCostImpact: "Accumulated cost impact",
+
+mwOutlookCharacteristics: "Portfolio characteristics",
+mwOutlookAnnualized: "Annualized",
+
+mwOutlookExpectedGrossReturn: "Expected gross return",
+mwOutlookExpectedNetReturn: "Expected net return",
+mwOutlookAnnualCosts: "Annual costs",
+
+/* 06 · WEALTH OBJECTIVE */
+
+mwBack: "Back",
+
+mwObjectiveKicker: "YOUR WEALTH OBJECTIVE",
+
+mwObjectiveMountainTitle: "Two phases. One lifetime.",
+mwObjectiveMountainText: "Choose professional wealth plans for your financial journey.",
+mwObjectiveMountainCaption: "Illustrative wealth life cycle",
+
+mwObjectiveFinancialFreedom: "Financial freedom",
+
+mwObjectiveBuildingLabel: "BUILDING WEALTH",
+mwObjectiveUsingLabel: "USING WEALTH",
+
+mwObjectiveSavingsKicker: "SAVINGS PLAN",
+mwObjectiveBuildingTitle: "Building Wealth",
+mwObjectiveBuildingText: "Compare professional investment strategies for accumulating wealth over time.",
+
+mwObjectiveDissavingsKicker: "DISSAVINGS PLAN",
+mwObjectiveUsingTitle: "Using Wealth",
+mwObjectiveUsingText: "Compare professional investment strategies for funding your future spending and lifestyle.",
+
+
+/* 06 · WEALTH OBJECTIVE · LIFE CYCLE */
+
+mwLifecycleKicker: "BEYOND YOUR INVESTMENTS",
+mwLifecycleTitle: "Your complete financial life.",
+mwLifecycleIntro: "Connect your investment strategy with your household economics.",
+
+/* INCOME */
+
+mwLifecycleIncome: "Income",
+mwLifecycleSalary: "Salary",
+mwLifecyclePublicPension: "Public pension",
+mwLifecycleOtherIncome: "Other income",
+
+/* ASSETS */
+
+mwLifecycleAssets: "Assets",
+mwLifecycleRealEstate: "Real estate",
+mwLifecyclePrivatePension: "Private pension",
+mwLifecycleInvestments: "Investments",
+mwLifecycleBusinessEquity: "Business equity",
+
+/* LIABILITIES */
+
+mwLifecycleLiabilities: "Liabilities",
+mwLifecycleMortgageDebt: "Mortgage debt",
+mwLifecycleBankLoans: "Bank loans",
+mwLifecycleOtherDebt: "Other debt",
+
+/* LIFETIME OBJECTIVES */
+
+mwLifecycleObjectivesKicker: "YOUR LIFETIME OBJECTIVES",
+mwLifecycleConsumption: "Lifetime consumption",
+mwLifecycleLegacy: "Target legacy",
+
+mwLifecycleCaption: "Free household financial planning · Web application",
+
+/* 07 · WEALTH PLAN PROVIDERS */
+
+mwProviderPdfTitle: "Your Wealth Plan",
+mwProviderPdfSubtitle: "Personalized PDF report",
+
+mwProviderYourPlans: "YOUR WEALTH PLANS",
+
+mwProviderSelectAll: "Select all",
+mwProviderClearAll: "Clear all",
+
+mwProviderCustomizedPlan: "Customized plan",
+mwProviderLocked: "Locked",
+
+mwProviderPlanSelected: "plan selected",
+mwProviderPlansSelected: "plans selected",
+
+/* 08 · PDF DELIVERY */
+
+mwDeliverySelectedPlans: "Selected plans",
+mwDeliveryComparison: "Your wealth plan comparison",
+
+mwDeliveryPreviewTitle: "PDF preview",
+mwDeliveryPreviewText: "See exactly what you will receive.",
+mwDeliveryPreviewButton: "Preview PDF",
+
+mwDeliveryCoverTitle: "Wealth Plan Summary",
+
+mwDeliveryEmailTitle: "✉ Send to your email",
+mwDeliveryEmailText: "Get the PDF summary of your selected plans.",
+mwDeliveryEmailPlaceholder: "Your email address",
+mwDeliverySendButton: "Send PDF →",
+
+mwDeliveryPlan: "plan",
+mwDeliveryPlans: "plans",
+
+mwBackArrow: "← ",
+mwFinish: "Finish →",
+/* 09 · PDF PREVIEW */
+
+mwPreviewKicker: "YOUR COMPLETE REPORT",
+mwPreviewTitle: "More than a summary.",
+mwPreviewIntro: "Your complete Wealth Plan includes:",
+
+mwPreviewComparison: "Personalized portfolio comparison",
+mwPreviewMetrics: "Expected returns, risk and annual costs",
+mwPreviewHoldings: "Complete instrument holdings and allocations",
+mwPreviewStrategies: "Full portfolio strategy descriptions",
+
+mwPreviewReceive: "Receive my complete PDF →",
+mwPreviewFree: "Free PDF report · No account required",
+
+/* 11 · GLOBAL APPLICATION FOOTER */
+
+footerTagline: "Financial modelling & investment analytics",
+
+footerDisclaimer: "Neptoon My Wealth is a free educational tool. Expected returns, risk estimates and wealth projections are model-based illustrations, not forecasts or guarantees. Historical performance does not predict future returns. The information does not constitute personal investment advice.",
+
+footerHowItWorks: "How it works",
+footerDisclaimers: "Disclaimers",
+footerMethodology: "Investment Methodology",
+
+
+
+
+
+
+
+
+
+
+  }
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================================
+   LANGUAGE ENGINE · APPLY LANGUAGE
+===================================================== */
+
+function applyLang(lang){
+
+  // Validate language
+
+  lang = String(lang || "en").toLowerCase();
+
+  if(!TXT[lang]){
+    lang = "en";
+  }
+
+  const dict = TXT[lang];
+
+  const missing = new Set();
+
+  document.documentElement.lang = lang;
+
+
+  /* =================================================
+     TRANSLATION ATTRIBUTES
+  ================================================= */
+
+  const bindings = [
+
+    ["data-lang", null],
+
+    ["data-lang-placeholder", "placeholder"],
+
+    ["data-lang-aria-label", "aria-label"],
+
+    ["data-lang-title", "title"]
+
+  ];
+
+
+  bindings.forEach(([source, target]) => {
+
+    document.querySelectorAll(`[${source}]`).forEach(el => {
+
+      const key = el.getAttribute(source);
+
+      const value = dict[key];
+
+      if(typeof value !== "string"){
+
+        missing.add(key);
+
+        return;
+
+      }
+
+      if(target){
+
+        el.setAttribute(target, value);
+
+      }else{
+
+        el.textContent = value;
+
+      }
+
+    });
+
+  });
+
+
+  /* =================================================
+     DEBUG
+  ================================================= */
+
+  console.log("NEPTOON · LANGUAGE APPLIED", {
+
+    language: lang,
+
+    dictionaryKeys: Object.keys(dict).length,
+
+    missingKeys: missing.size
+
+  });
+
+  if(missing.size){
+
+    console.warn(
+
+      "NEPTOON · MISSING TRANSLATIONS",
+
+      [...missing]
+
+    );
+
+  }
+
+}
 
 
 function boxes(){
@@ -15978,40 +17087,7 @@ function getWealthPlanBasket(){
   return basket;
 
 }
-
-function renderMarketStrip(){
-
-  const bindings = [
-    ["quote-world", "EUNL.XETRA"],
-    ["quote-sp", "GSPC.INDX"],
-    ["quote-europe", "LSMC.XETRA"]
-  ];
-
-  bindings.forEach(([id, ticker]) => {
-
-    const el = document.getElementById(id);
-
-    const value =
-      MARKET_STATE.quotes?.[ticker]?.return;
-
-    if(!el) return;
-
-    if(!Number.isFinite(value)){
-      el.textContent = "—";
-      el.classList.remove("positive", "negative");
-      return;
-    }
-
-    el.textContent =
-      (value > 0 ? "+" : "") +
-      (value * 100).toFixed(2) + "%";
-
-    el.classList.toggle("positive", value >= 0);
-    el.classList.toggle("negative", value < 0);
-
-  });
-
-}
+	
 
 /* =====================================================
    SNAP · HISTORY · MASTER INITIALIZATION
@@ -16160,17 +17236,22 @@ function bindWealthPlanEmail(){
     if(!form.reportValidity()) return;
 
 
-    const lang = "en";
+    // Active application language.
+
+    const lang =
+      document.documentElement.lang === "da"
+        ? "da"
+        : "en";
 
     const da = lang === "da";
 
+    const dict = TXT[lang];
+
     const email = emailInput.value.trim();
 
-    const originalLabel = button.textContent;
+    const originalLabel = dict.mwDeliverySendButton;
 
     let success = false;
-
-
     /* ==========================================
        1 · SENDING STATE
     ========================================== */
@@ -16746,11 +17827,77 @@ $('build').onclick=()=>{track=1;boxes().forEach(x=>x.checked=false);show('univer
 
 document.querySelectorAll('[data-placeholder]').forEach(b=>b.onclick=()=>alert('Coming in a later draft.'));
 
-$('language').onclick=()=>alert('Danish translation will be connected later.');
+$('language').onclick = () => {
+
+  isDanish = !isDanish;
+
+  const lang = isDanish ? "da" : "en";
+
+  applyLang(lang);
+
+  $("language").textContent =
+    isDanish ? "DA" : "EN";
+
+  console.log("NEPTOON · LANGUAGE CHANGED", lang);
+
+};
 
 $('sound').onclick=()=>{$('sound').textContent=$('sound').textContent==='♪'?'♪̸':'♪';};
 // Optional market data: only display actual numeric returns, never invented quotes.
-async function loadMarket(){try{const r=await fetch('./market_pulse.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const q=j.quotes||j.instruments||{};for(const [id,ticker] of [['quote-world','EUNL.XETRA'],['quote-sp','GSPC.INDX'],['quote-europe','STOXX600.INDX']]){const v=q[ticker]?.return;if(typeof v!=='number'||!Number.isFinite(v))continue;$(id).textContent=(v>0?'+':'')+(100*v).toFixed(2)+'%';$(id).className=v>=0?'positive':'negative';}if($('quote-world').textContent!=='—')$('quote-world').previousSibling.textContent='WORLD ETF';}catch{}}
+
+
+async function loadMarket(){
+
+  try {
+
+    const r = await fetch(
+      './market_pulse.json',
+      { cache: 'no-store' }
+    );
+
+    if(!r.ok) return;
+
+    const j = await r.json();
+
+    const q = j.quotes || j.instruments || {};
+
+    const bindings = [
+      ["quote-world",  "EUNL.XETRA"],
+      ["quote-sp",     "GSPC.INDX"],
+      ["quote-nasdaq", "IXIC.INDX"],
+      ["quote-dax",    "GDAXI.INDX"]
+    ];
+
+    for(const [id, ticker] of bindings){
+
+      const el = $(id);
+
+      if(!el) continue;
+
+      const v = q[ticker]?.return;
+
+      if(!Number.isFinite(v)){
+        el.textContent = "—";
+        el.classList.remove("positive", "negative");
+        continue;
+      }
+
+      el.textContent =
+        (v > 0 ? "+" : "") +
+        (100 * v).toFixed(2) + "%";
+
+      el.classList.toggle("positive", v >= 0);
+      el.classList.toggle("negative", v < 0);
+
+    }
+
+  } catch(err){
+
+    console.warn("MARKET PULSE ERROR", err);
+
+  }
+
+}
 
 
 /* =====================================================
@@ -19137,6 +20284,11 @@ $('selection-search').oninput = () => {
 
 };
 
+applyLang(isDanish ? "da" : "en");
+
+$("language").textContent =
+  isDanish ? "DA" : "EN";
+
 /* =====================================================
    INITIALIZE DATA SOURCES
 ===================================================== */
@@ -19282,6 +20434,8 @@ $('save-plan').onclick = () => {
   saveCustomPortfolio();
 
 };
+
+
 
 </script>
 
