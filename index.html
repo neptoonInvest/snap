@@ -9753,11 +9753,7 @@ function renderLanguageFlag(){
 /* =====================================================
    SNAP · CUSTOM PORTFOLIO · HISTORY & NAV BUILDER
 ===================================================== */
-$("language").onclick = () => {
 
-  applyLang(LANG === "da" ? "en" : "da");
-
-};
 
 async function getCustomPortfolioHistory(holdings){
 
@@ -17936,7 +17932,7 @@ document.querySelectorAll('[data-placeholder]').forEach(b=>b.onclick=()=>alert('
 
 $("language").onclick = () => {
 
-  const lang = isDanish ? "en" : "da";
+ 
 
   applyLang(lang);
 
