@@ -17932,11 +17932,11 @@ document.querySelectorAll('[data-placeholder]').forEach(b=>b.onclick=()=>alert('
 
 $("language").onclick = () => {
 
- 
+  const nextLang = LANG === "da" ? "en" : "da";
 
-  applyLang(lang);
+  applyLang(nextLang);
 
-  console.log("NEPT00N · LANGUAGE CHANGED", lang);
+  console.log("NEPTOON · LANGUAGE CHANGED", LANG);
 
 };
 
