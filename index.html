@@ -8025,11 +8025,9 @@ const DEFAULT_EQ_CLASS_NOS = [
    GLOBAL LANGUAGE STATE
 ===================================================== */
 
-let isDanish =
-
-  (navigator.language || "en")
-    .toLowerCase()
-    .startsWith("da");
+let LANG = (navigator.language || "en")
+  .toLowerCase()
+  .startsWith("da") ? "da" : "en";
 
 
 /* =====================================================
@@ -9374,19 +9372,21 @@ footerMethodology: "Investment Methodology",
 
 function applyLang(lang){
 
-  // Validate language
-
-  lang = String(lang || "en").toLowerCase();
+  lang = String(lang || LANG).toLowerCase();
 
   if(!TXT[lang]){
     lang = "en";
   }
 
-  const dict = TXT[lang];
+  // Update global application language.
+
+  LANG = lang;
+
+  const dict = TXT[LANG];
 
   const missing = new Set();
 
-  document.documentElement.lang = lang;
+  document.documentElement.lang = LANG;
 
 
   /* =================================================
@@ -9727,7 +9727,6 @@ function applySnapHowLang(lang){
 /* =====================================================
    LANGUAGE · ACTIVE NATIONAL FLAG
 ===================================================== */
-
 function renderLanguageFlag(){
 
   const button = $("language");
@@ -9739,7 +9738,7 @@ function renderLanguageFlag(){
 
   flags.forEach(flag => {
 
-    const active = isDanish
+    const active = LANG === "da"
       ? flag.alt === "Dansk"
       : flag.alt === "English";
 
@@ -9754,14 +9753,9 @@ function renderLanguageFlag(){
 /* =====================================================
    SNAP · CUSTOM PORTFOLIO · HISTORY & NAV BUILDER
 ===================================================== */
-
 $("language").onclick = () => {
 
-  isDanish = !isDanish;
-
-  applyLang(isDanish ? "da" : "en");
-
-  renderLanguageFlag();
+  applyLang(LANG === "da" ? "en" : "da");
 
 };
 
@@ -20332,7 +20326,7 @@ setTimeout(() => {
 
 }, 1200);
 
-
+applyLang(LANG);
 updateSelection();
 bindWealthPlanEmail();
 bindProviderSelection();
@@ -20392,7 +20386,7 @@ $('selection-search').oninput = () => {
 
 };
 
-applyLang(isDanish ? "da" : "en");
+
 
 
 /* =====================================================
