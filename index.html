@@ -2885,34 +2885,305 @@
   }
 
 }
-/* SNAP · HOW IT WORKS — scoped styles */
-#how-it-works { --sh-blue:#4E79BD; --sh-muted:#52657d; --sh-line:#c5d1df; color:#19334f; background:#E8EDF3; max-width:680px; margin:0 auto; padding:20px; box-sizing:border-box; font-size:14px; line-height:1.55; }
-#how-it-works * { box-sizing:border-box; }
-#how-it-works h1,#how-it-works h2,#how-it-works h3 { font-family:Georgia,serif; font-weight:400; margin:0; color:#19334f; }
-#how-it-works h1 {font-size:32px;line-height:1.15;} #how-it-works h2 {font-size:23px;} #how-it-works h3 {font-size:19px;}
-#how-it-works p {margin:8px 0;color:var(--sh-muted);}
-#how-it-works .sh-kicker {font-size:10px;letter-spacing:1.3px;color:var(--sh-blue);margin:0 0 8px;}
-#how-it-works .sh-intro {margin-bottom:24px;}
-#how-it-works .sh-stage {border:1px solid var(--sh-line);padding:16px;text-align:center;}
-#how-it-works .sh-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0;}
-#how-it-works .sh-tile {background:white;padding:12px 8px;min-width:0;overflow-wrap:anywhere;}
-#how-it-works .sh-tile strong {display:block;font-weight:500;line-height:1.4;}
-#how-it-works .sh-tile small,#how-it-works .sh-note {display:block;color:var(--sh-muted);font-size:11px;line-height:1.5;}
-#how-it-works .sh-symbol {width:30px;height:30px;stroke:var(--sh-blue);fill:none;stroke-width:1.5;margin:0 auto 6px;display:block;}
-#how-it-works .sh-arrow {display:flex;flex-direction:column;align-items:center;padding:8px 0;color:var(--sh-muted);font-size:11px;text-align:center;}
-#how-it-works .sh-arrow svg {width:20px;height:27px;stroke:var(--sh-blue);fill:none;stroke-width:1.5;}
-#how-it-works .sh-dataset,#how-it-works .sh-pdf {background:#d6e2f0;padding:12px;text-align:center;}
-#how-it-works .sh-device {border:1px solid var(--sh-blue);text-align:center;}
-#how-it-works .sh-band {background:var(--sh-blue);color:white;padding:8px;font-size:10px;letter-spacing:1.3px;}
-#how-it-works .sh-inside {padding:16px;}
-#how-it-works .sh-local {color:var(--sh-blue);font-size:11px;letter-spacing:.7px;margin-top:12px;}
-#how-it-works .sh-section {border-top:1px solid var(--sh-line);margin-top:30px;padding-top:20px;}
-#how-it-works .sh-checks {padding:0;list-style:none;}
-#how-it-works .sh-checks li {padding:5px 0 5px 23px;position:relative;}
-#how-it-works .sh-checks li:before {content:'✓';position:absolute;left:0;color:var(--sh-blue);}
-#how-it-works a {color:var(--sh-blue);text-underline-offset:3px;}
-#how-it-works .sh-legal-links {display:flex;flex-wrap:wrap;gap:12px;}
-@media(max-width:400px){#how-it-works{padding:16px;}#how-it-works h1{font-size:28px;}#how-it-works .sh-stage,#how-it-works .sh-inside{padding:12px;}#how-it-works .sh-tile{padding:10px 6px;}}
+
+/* =====================================================
+   SNAP · HOW IT WORKS · COMPACT TERMINAL
+===================================================== */
+
+#how-it-works {
+
+  --sh-blue:#4E79BD;
+  --sh-muted:#52657d;
+  --sh-line:#c5d1df;
+
+  color:#19334f;
+  background:#E8EDF3;
+
+  max-width:680px;
+  margin:0 auto;
+  padding:14px;
+
+  box-sizing:border-box;
+
+  font-size:12px;
+  line-height:1.45;
+
+}
+
+#how-it-works * {
+  box-sizing:border-box;
+}
+
+
+/* TYPOGRAPHY */
+
+#how-it-works h1,
+#how-it-works h2,
+#how-it-works h3 {
+
+  font-family:Georgia,serif;
+  font-weight:400;
+  margin:0;
+  color:#19334f;
+
+}
+
+#how-it-works h1 {
+  font-size:24px;
+  line-height:1.15;
+}
+
+#how-it-works h2 {
+  font-size:19px;
+  line-height:1.2;
+}
+
+#how-it-works h3 {
+  font-size:16px;
+  line-height:1.25;
+}
+
+#how-it-works p {
+  margin:5px 0;
+  color:var(--sh-muted);
+}
+
+#how-it-works .sh-kicker {
+
+  font-size:9px;
+  letter-spacing:1px;
+  color:var(--sh-blue);
+  margin:0 0 5px;
+
+}
+
+
+/* INTRODUCTION */
+
+#how-it-works .sh-intro {
+  margin-bottom:16px;
+}
+
+
+/* PROCESS STAGES */
+
+#how-it-works .sh-stage {
+
+  border:1px solid var(--sh-line);
+  padding:12px;
+  text-align:center;
+
+}
+
+#how-it-works .sh-pair {
+
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+
+  gap:8px;
+  margin:9px 0;
+
+}
+
+#how-it-works .sh-tile {
+
+  background:white;
+  padding:9px 6px;
+  min-width:0;
+  overflow-wrap:anywhere;
+
+}
+
+#how-it-works .sh-tile strong {
+
+  display:block;
+  font-size:11px;
+  font-weight:500;
+  line-height:1.3;
+
+}
+
+#how-it-works .sh-tile small,
+#how-it-works .sh-note {
+
+  display:block;
+  color:var(--sh-muted);
+  font-size:10px;
+  line-height:1.4;
+
+}
+
+
+/* SYMBOLS */
+
+#how-it-works .sh-symbol {
+
+  width:24px;
+  height:24px;
+
+  stroke:var(--sh-blue);
+  fill:none;
+  stroke-width:1.5;
+
+  margin:0 auto 4px;
+  display:block;
+
+}
+
+
+/* PROCESS ARROWS */
+
+#how-it-works .sh-arrow {
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  padding:5px 0;
+
+  color:var(--sh-muted);
+  font-size:10px;
+  text-align:center;
+
+}
+
+#how-it-works .sh-arrow svg {
+
+  width:16px;
+  height:20px;
+
+  stroke:var(--sh-blue);
+  fill:none;
+  stroke-width:1.5;
+
+}
+
+
+/* DATASETS & PDF */
+
+#how-it-works .sh-dataset,
+#how-it-works .sh-pdf {
+
+  background:#d6e2f0;
+  padding:9px;
+  text-align:center;
+  font-size:11px;
+
+}
+
+
+/* PRIVATE DEVICE ENVIRONMENT */
+
+#how-it-works .sh-device {
+
+  border:1px solid var(--sh-blue);
+  text-align:center;
+
+}
+
+#how-it-works .sh-band {
+
+  background:var(--sh-blue);
+  color:white;
+
+  padding:6px;
+
+  font-size:9px;
+  letter-spacing:1px;
+
+}
+
+#how-it-works .sh-inside {
+  padding:12px;
+}
+
+#how-it-works .sh-local {
+
+  color:var(--sh-blue);
+  font-size:9px;
+  letter-spacing:.5px;
+  margin-top:8px;
+
+}
+
+
+/* PRIVACY & FINANCIAL INFORMATION */
+
+#how-it-works .sh-section {
+
+  border-top:1px solid var(--sh-line);
+  margin-top:20px;
+  padding-top:14px;
+
+}
+
+#how-it-works .sh-checks {
+
+  padding:0;
+  margin:8px 0;
+  list-style:none;
+
+}
+
+#how-it-works .sh-checks li {
+
+  padding:3px 0 3px 18px;
+  position:relative;
+
+}
+
+#how-it-works .sh-checks li:before {
+
+  content:'✓';
+  position:absolute;
+  left:0;
+  color:var(--sh-blue);
+
+}
+
+
+/* EXTERNAL LINKS */
+
+#how-it-works a {
+
+  color:var(--sh-blue);
+  text-underline-offset:3px;
+
+}
+
+#how-it-works .sh-legal-links {
+
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+
+}
+
+
+/* =====================================================
+   MOBILE · COMPACT TERMINAL
+===================================================== */
+
+@media(max-width:400px){
+
+  #how-it-works {
+    padding:12px;
+  }
+
+  #how-it-works h1 {
+    font-size:23px;
+  }
+
+  #how-it-works .sh-stage,
+  #how-it-works .sh-inside {
+    padding:10px;
+  }
+
+  #how-it-works .sh-tile {
+    padding:8px 5px;
+  }
+
+}
 
 
 /* =====================================================
@@ -2935,7 +3206,7 @@
   border-radius:0;
   box-shadow:none;
 
-  font-family:Georgia, serif;
+  font-family:Georgia,serif;
   font-size:22px;
   font-weight:400;
   line-height:1;
@@ -2949,8 +3220,6 @@
 #how-it-works-btn:hover {
   opacity:0.7;
 }
-
-
 
 
 
@@ -9989,7 +10258,7 @@ const SNAP_HOW_LANG = {
     "snapHowIntro": "Professionel finansiel viden. Dine beslutninger. Dine oplysninger.",
     "snapHowFramework": "01 · PROFESSIONELT GRUNDLAG",
     "snapHowResearch": "Finansiel analyse og metode",
-    "snapHowCapital": "Kapitalmarkedsforventninger",
+    "snapHowCapital": "CMA Forventninger",
     "snapHowCapitalMeta": "Afkast · Risiko · Korrelation",
     "snapHowPlans": "Professionelt udarbejdede formueplaner",
     "snapHowPlansMeta": "Banker · Investeringsudbydere",
