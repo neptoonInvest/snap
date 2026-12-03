@@ -16363,6 +16363,61 @@ stocksTop20: [],
 
 };
 
+/* =====================================================
+   MARKET PULSE · RENDER MARKET STRIP
+===================================================== */
+
+function renderMarketStrip(){
+
+  const quotes = MARKET_STATE.quotes || {};
+
+  const bindings = [
+
+    ["quote-world", "EUNL.XETRA"],
+
+    ["quote-sp", "GSPC.INDX"],
+
+    ["quote-nasdaq", "IXIC.INDX"],
+
+    ["quote-dax", "GDAXI.INDX"]
+
+  ];
+
+
+  bindings.forEach(([id, ticker]) => {
+
+    const el = $(id);
+
+    if(!el) return;
+
+    const value = quotes[ticker]?.return;
+
+
+    if(!Number.isFinite(value)){
+
+      el.textContent = "—";
+
+      el.classList.remove("positive", "negative");
+
+      return;
+
+    }
+
+
+    el.textContent =
+
+      (value > 0 ? "+" : "") +
+
+      (value * 100).toFixed(2) + "%";
+
+
+    el.classList.toggle("positive", value >= 0);
+
+    el.classList.toggle("negative", value < 0);
+
+  });
+
+}
 
 /* =====================================================
    FETCH INSTRUMENT DATABASE
