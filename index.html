@@ -4926,6 +4926,242 @@
 
 }
 
+/* =====================================================
+   SNAP · NEPTOON WEALTH VISUAL IDENTITY
+===================================================== */
+
+
+/* 01 · COMMON NEPTOON PALETTE */
+
+:root{
+
+  --nw-header:#D6E2F0;
+  --nw-white:#FFFFFF;
+  --nw-navy:#25364B;
+  --nw-blue:#4E79BD;
+  --nw-card:#F4F7FB;
+  --nw-line:#CCD3DB;
+
+  --nw-build:#F2E5E0;
+  --nw-use:#E8EFEB;
+
+}
+
+
+/* 02 · GLOBAL APPLICATION BACKGROUND */
+
+#app,
+#app main,
+#app .screen,
+.splash{
+
+  background:var(--nw-white) !important;
+
+}
+
+
+/* 03 · GLOBAL HEADER */
+
+#app .app-header{
+
+  background:var(--nw-header) !important;
+
+  border-bottom:1px solid var(--nw-line) !important;
+
+}
+
+
+/* 04 · GLOBAL FOOTER */
+
+#app footer,
+#app .app-footer{
+
+  background:var(--nw-header) !important;
+
+  border-top:1px solid var(--nw-line) !important;
+
+}
+
+
+/* 05 · WHITE MARKET TICKER */
+
+#welcome .market-strip{
+
+  background:var(--nw-white) !important;
+
+  border-bottom:1px solid var(--nw-line) !important;
+
+  margin-bottom:22px !important;
+
+}
+
+
+/* 06 · GLOBAL BOTTOM NAVIGATION */
+
+#bottom-nav{
+
+  background:var(--nw-navy) !important;
+
+  border:0 !important;
+
+}
+
+#bottom-nav button{
+
+  background:var(--nw-navy) !important;
+
+  color:#FFFFFF !important;
+
+  border-top-color:transparent !important;
+
+}
+
+#bottom-nav button.active{
+
+  background:var(--nw-blue) !important;
+
+  color:#FFFFFF !important;
+
+  border-top-color:var(--nw-blue) !important;
+
+}
+
+
+/* 07 · WELCOME HERO · VERTICAL RHYTHM */
+
+#welcome .welcome-hero{
+
+  row-gap:12px !important;
+
+  margin-bottom:0 !important;
+
+}
+
+#welcome .welcome-hero h1{
+
+  margin-top:-8px !important;
+
+  margin-bottom:12px !important;
+
+}
+
+
+/* 08 · WELCOME · PWA INSTALL BUTTON */
+
+#welcome .welcome-hero .hero-install{
+
+  grid-column:1 / -1;
+
+  grid-row:4;
+
+  justify-self:center !important;
+
+  margin-bottom:0 !important;
+
+}
+
+
+/* 09 · WELCOME · MAIN GATE CARDS */
+
+#welcome .welcome-cards{
+
+  margin-top:1px !important;
+
+}
+
+#welcome .welcome-cards .card{
+
+  background:var(--nw-card) !important;
+
+  border:1px solid var(--nw-line) !important;
+
+  box-shadow:none !important;
+
+}
+
+#welcome .welcome-cards .card .primary{
+
+  background:var(--nw-blue) !important;
+
+  color:#FFFFFF !important;
+
+  border:1px solid var(--nw-blue) !important;
+
+}
+
+
+/* 10 · WELCOME · QUICK NAVIGATION */
+
+#welcome .quick-links{
+
+  background:var(--nw-navy) !important;
+
+}
+
+#welcome .quick-links button{
+
+  background:transparent !important;
+
+  color:#FFFFFF !important;
+
+  padding:12px 4px !important;
+
+  border-right:1px solid #526579 !important;
+
+}
+
+#welcome .quick-links button:last-child{
+
+  border-right:0 !important;
+
+}
+
+#welcome .quick-links b,
+#welcome .quick-links span,
+#welcome .quick-links svg{
+
+  color:#FFFFFF !important;
+
+}
+
+#welcome .quick-links small{
+
+  color:#C5D6EB !important;
+
+}
+
+
+/* 11 · GLOBAL CONTENT CARDS */
+
+#objective .objective-card,
+#universe .build-card,
+#setup .assumption{
+
+  background:var(--nw-card) !important;
+
+  border:1px solid var(--nw-line) !important;
+
+  box-shadow:none !important;
+
+}
+
+
+/* 12 · OBJECTIVE · BUILDING WEALTH */
+
+#objective .objective-card:nth-child(1 of .objective-card){
+
+  background:var(--nw-build) !important;
+
+}
+
+
+/* 13 · OBJECTIVE · USING WEALTH */
+
+#objective .objective-card:nth-child(2 of .objective-card){
+
+  background:var(--nw-use) !important;
+
+}
 
 </style>
 <!-- =====================================================
