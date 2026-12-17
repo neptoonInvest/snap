@@ -5950,7 +5950,143 @@
 }
 
 
+/* =====================================================
+   SNAP · WELCOME HERO · EDITORIAL DESIGN
+===================================================== */
 
+
+/* HERO TITLE */
+
+.welcome-hero h1{
+
+  font-size:25px !important;
+  line-height:1.2 !important;
+  font-weight:400 !important;
+
+}
+
+
+/* BLUE EDITORIAL ACCENT */
+
+.welcome-hero h1::after{
+
+  content:"";
+  display:block;
+
+  width:36px;
+  height:2px;
+
+  background:#4E79BD;
+  margin-top:16px;
+
+}
+
+
+/* SHARED DESCRIPTION DESIGN */
+
+.welcome-hero [data-lang="mwWelcomeHeroText"],
+.welcome-hero .hero-extra{
+
+  grid-column:1 / -1 !important;
+
+  position:relative !important;
+
+  width:100%;
+  max-width:none !important;
+
+  padding-left:32px !important;
+  box-sizing:border-box !important;
+
+  font-size:12px !important;
+  line-height:1.7 !important;
+
+}
+
+
+/* FIRST DESCRIPTION */
+
+.welcome-hero [data-lang="mwWelcomeHeroText"]{
+
+  grid-row:3 !important;
+
+  color:#25364B !important;
+
+  margin-top:0 !important;
+  margin-bottom:8px !important;
+
+}
+
+
+/* SECOND DESCRIPTION */
+
+.welcome-hero .hero-extra{
+
+  grid-row:4 !important;
+
+  color:#526D8D !important;
+
+  margin-top:0 !important;
+  margin-bottom:16px !important;
+
+  padding-bottom:16px !important;
+
+  border-bottom:1px solid #D6E2F0;
+
+}
+
+
+/* SHARED ICON POSITIONING */
+
+.welcome-hero [data-lang="mwWelcomeHeroText"]::before,
+.welcome-hero .hero-extra::before{
+
+  content:"";
+
+  position:absolute;
+
+  top:2px;
+  left:0;
+
+  width:20px;
+  height:20px;
+
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+
+}
+
+
+/* PORTFOLIO ANALYTICS ICON */
+
+.welcome-hero [data-lang="mwWelcomeHeroText"]::before{
+
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234E79BD' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Cpath d='m6 15 5-5 4 3 6-7'/%3E%3C/svg%3E");
+
+}
+
+
+/* WEALTH PLAN ICON */
+
+.welcome-hero .hero-extra::before{
+
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234E79BD' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H5v18h14V8z'/%3E%3Cpath d='M14 3v5h5M8 12h8M8 16h8'/%3E%3C/svg%3E");
+
+}
+
+
+/* INSTALLATION BUTTON */
+
+.welcome-hero .hero-install{
+
+  grid-column:1 / -1 !important;
+  grid-row:5 !important;
+
+  justify-self:center !important;
+
+  margin-top:4px !important;
+
+}
 
 
 
@@ -6464,6 +6600,7 @@
 <div class="welcome-hero">
 
   <div>
+
     <p class="kicker"
        data-lang="mwWelcomeHeroKicker">
       YOUR MONEY. YOUR DECISIONS.
@@ -6476,6 +6613,12 @@
     <p data-lang="mwWelcomeHeroText">
       Build, test and compare investment portfolios
       with professional financial models.
+    </p>
+
+    <p class="hero-extra"
+       data-lang="mwWelcomeHeroExtra">
+      Get your own wealth plan or build your own
+      portfolio. Free and without registration.
     </p>
 
 
@@ -6514,7 +6657,6 @@
   </svg>
 
 </div>
-
 
 
 <div class="welcome-cards">
