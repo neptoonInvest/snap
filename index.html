@@ -11432,6 +11432,7 @@ mwDeliveryPlans: "planer",
 mwBackArrow: "← Tilbage",
 mwFinish: "Afslut →",
 
+mwWelcomeHeroExtra:"Få din egen formueplan, eller sammensæt selv din portefølje. Gratis og uden registrering.",
 /* 09 · PDF PREVIEW */
 
 mwPreviewKicker: "DIN KOMPLETTE RAPPORT",
@@ -11528,6 +11529,8 @@ footerMethodology: "Investeringsmetodik",
 
     mwQuickCompareTitle: "Compare",
     mwQuickCompareText: "Portfolios & plans",
+
+mwWelcomeHeroExtra:"Get your own wealth plan or build your own portfolio. Free and without registration.",
 
     mwQuickDiscoverTitle: "Discover",
     mwQuickDiscoverText: "Assets & insights",
@@ -20525,11 +20528,20 @@ $('build').onclick=()=>{track=1;boxes().forEach(x=>x.checked=false);show('univer
 
 document.querySelectorAll('[data-placeholder]').forEach(b=>b.onclick=()=>alert('Coming in a later draft.'));
 
+
 $("language").onclick = () => {
 
   const nextLang = LANG === "da" ? "en" : "da";
 
   applyLang(nextLang);
+
+  if(PORTFOLIO_STATE.loaded){
+
+    renderProviders(LANG);
+
+    updateSelection();
+
+  }
 
   console.log("NEPTOON · LANGUAGE CHANGED", LANG);
 
@@ -22918,7 +22930,10 @@ setTimeout(() => {
 }, 1200);
 
 applyLang(LANG);
+
+renderProviders(LANG);
 updateSelection();
+
 bindWealthPlanEmail();
 bindProviderSelection();
 renderUniversePreferences();
@@ -22932,8 +22947,6 @@ $("pdf-preview-receive").onclick = () => {
   show("delivery");
 
   $("email").focus();
-
-
 
 };
 
