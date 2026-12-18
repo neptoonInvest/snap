@@ -7123,48 +7123,6 @@ header.app-header{
 
 
 
- <!-- MARKET OUTLOOK -->
-
-<article class="card assumption">
-
-  <div class="assumption-head">
-
-    <span class="class-icon">▥</span>
-
-    <b data-lang="mwSetupMarketOutlook">
-      MSCI World E(R) · first year
-    </b>
-
-    <output class="value-chip" id="market-value"></output>
-
-  </div>
-
-  <div class="range-wrap">
-
-    <input
-      id="market"
-      type="range"
-      min="-5"
-      max="15"
-      step="0.5"
-      value="7"
-      aria-label="MSCI World E(R) · first year"
-      data-lang-aria-label="mwSetupMarketOutlook"
-    >
-
-    <div class="range-ends">
-      <span data-lang="mwSetupMarketMin">−5.0%</span>
-      <span data-lang="mwSetupMarketMax">15.0%</span>
-    </div>
-
-  </div>
-
-  <small data-lang="mwSetupMarketNote">
-    ⓘ Equilibrium thereafter.
-  </small>
-
-</article>
-
 
 <!-- FUND PREFERENCE -->
 
@@ -14657,15 +14615,15 @@ function playCoinSound(){
 
     // METALLIC RESONANCE
 
-    const tones = [
+const tones = [
 
-      { freq: 2400, volume: 0.045, decay: 0.075 },
+  { freq: 2400, volume: 0.225, decay: 0.075 },
 
-      { freq: 3850, volume: 0.025, decay: 0.045 },
+  { freq: 3850, volume: 0.125, decay: 0.045 },
 
-      { freq: 5700, volume: 0.015, decay: 0.025 }
+  { freq: 5700, volume: 0.075, decay: 0.025 }
 
-    ];
+];
 
 
     tones.forEach(tone => {
@@ -14722,7 +14680,7 @@ function playCoinSound(){
 
     const impactGain = ctx.createGain();
 
-    impactGain.gain.value = 0.12;
+impactGain.gain.value = 0.60;
 
     impact.connect(impactGain);
 
@@ -19407,7 +19365,8 @@ for(const portfolio of PORTFOLIO_STATE.all){
 
     PORTFOLIO_STATE.loaded = true;
 
-renderProviders(lang);
+renderProviders(LANG);
+updateSelection();
 
     console.log(
 
