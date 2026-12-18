@@ -20898,7 +20898,10 @@ function renderDroppedInstrument(coin){
 // Resolve data-go at click time so shared back buttons work in both tracks.
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 function updateSliders(){for(const id of ['wealth','monthly','years','market'])$(id+'-value').textContent=id==='years'?num(id)+' years':id==='market'?num(id).toFixed(1)+'%':'DKK '+fmt(num(id));}
-for(const id of ['wealth','monthly','years','market'])$(id).oninput=updateSliders;
+
+for(const id of ['wealth','monthly','years']){
+  $(id).oninput = updateSliders;
+}
 
 
 function rememberBoard(){undoStack.push(JSON.stringify(coins));redoStack=[];}
