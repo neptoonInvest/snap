@@ -15522,18 +15522,37 @@ function syncProPortfolioHoldings(){
 
 function saveCustomPortfolio(){
 
-  /* GUARD · CUSTOM MODE ONLY */
+  /* GUARD · ANIMATION IN PROGRESS */
 
-  if(proPlanActive || proPlanAnimating){
+  if(proPlanAnimating){
 
     return;
 
   }
 
 
+  /* RESOLVE ACTIVE PLAY PORTFOLIO */
+
+  const portfolio = proPlanActive
+
+    ? PRO_PLAY_PORTFOLIO
+
+    : CUSTOM_PLAY_PORTFOLIO;
+
+
   /* GUARD · FULL ALLOCATION */
 
-  if(Math.abs(allocated() - 100) > 0.000001){
+  /* GUARD · FULL ALLOCATION */
+
+  const activeCoins =
+    proPlanActive ? proCoins : coins;
+
+  const totalAllocation = activeCoins.flat()
+
+    .reduce((sum, coin) => sum + coin.value, 0);
+
+
+  if(Math.abs(totalAllocation - 100) > 0.000001){
 
     return;
 
@@ -15543,12 +15562,12 @@ function saveCustomPortfolio(){
   /* GUARD · VALID PLAY PORTFOLIO */
 
   if(
-    !CUSTOM_PLAY_PORTFOLIO.arrayHoldings.length ||
-    !CUSTOM_PLAY_PORTFOLIO.objKeyFigures ||
-    CUSTOM_PLAY_PORTFOLIO.objKeyFigures.ok === false
+    !portfolio.arrayHoldings.length ||
+    !portfolio.objKeyFigures ||
+    portfolio.objKeyFigures.ok === false
   ){
 
-    console.warn("CUSTOM PLAY PORTFOLIO NOT READY");
+    console.warn("ACTIVE PLAY PORTFOLIO NOT READY");
 
     return;
 
@@ -15558,7 +15577,7 @@ function saveCustomPortfolio(){
   /* PREPARE INDEPENDENT SNAPSHOT */
 
   const snapshot =
-    structuredClone(CUSTOM_PLAY_PORTFOLIO);
+    structuredClone(portfolio);
 
 
   /* MODEL IDENTITY */
@@ -15624,23 +15643,23 @@ function saveCustomPortfolio(){
 
   updateSavedPlanNav();
 
-  /* UPDATE BOTTOM NAVIGATION */
-
-  updateSavedPlanNav();
-
 
   /* CONTROL LOG */
 
   console.log(
+
     "SNAP · CUSTOM MODEL 100 SAVED",
+
+    proPlanActive ? "PRO ORIGIN" : "CUSTOM ORIGIN",
+
     CUSTOM_PORTFOLIO
+
   );
 
 
   return CUSTOM_PORTFOLIO;
 
 }
-
 /* =====================================================
    BOTTOM NAV · SAVED PLAN COUNTERS
 ===================================================== */
@@ -17045,16 +17064,26 @@ function renderPlayRisk(){
 
 function renderSavePlanState(){
 
+  /* RESOLVE ACTIVE PLAY PORTFOLIO */
+
+  const portfolio = proPlanActive
+
+    ? PRO_PLAY_PORTFOLIO
+
+    : CUSTOM_PLAY_PORTFOLIO;
+
+
   const metrics =
-    CUSTOM_PLAY_PORTFOLIO.objKeyFigures;
+    portfolio.objKeyFigures;
+
+
+  /* VALIDATE SAVE ELIGIBILITY */
 
   const canSave =
 
-    !proPlanActive &&
-
     !proPlanAnimating &&
 
-    Math.abs(allocated() - 100) < 0.000001 &&
+    portfolio.arrayHoldings.length > 0 &&
 
     !!metrics &&
 
@@ -17063,18 +17092,30 @@ function renderSavePlanState(){
     Math.abs(metrics.totalWeight - 1) < 0.000001;
 
 
+  /* UPDATE SAVE CONTROLS */
+
   $("save-plan").disabled = !canSave;
 
   $("save-plan-name").disabled = !canSave;
 
+
+  /* LANGUAGE-AWARE STATUS */
+
   $("save-plan-hint").textContent = canSave
 
-    ? "Your portfolio is ready to save."
+    ? (
+        LANG === "da"
+          ? "Din formueplan er klar til at blive gemt."
+          : "Your wealth plan is ready to save."
+      )
 
-    : "Allocate 100% to save your plan.";
+    : (
+        LANG === "da"
+          ? "Fordel 100% af kapitalen for at gemme din formueplan."
+          : "Allocate 100% to save your wealth plan."
+      );
 
 }
-
 
 function renderSelectionCoins(){
 
@@ -20406,10 +20447,9 @@ function show(id){
 
     /* CUSTOM MODE · REQUIRE SAVED PLAN */
 
-    if(
-      !proPlanActive &&
-      !CUSTOM_PORTFOLIO.arrayHoldings?.length
-    ){
+    /* REQUIRE SAVED WEALTH PLAN */
+
+    if(!CUSTOM_PORTFOLIO.arrayHoldings?.length){
 
       return;
 
