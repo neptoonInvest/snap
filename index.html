@@ -19402,6 +19402,9 @@ async function calculateCustomPortfolio(){
 /* =====================================================
    SNAP · WEALTH PLAN · UNIVERSE ELIGIBILITY
 ===================================================== */
+/* =====================================================
+   SNAP · WEALTH PLAN · UNIVERSE ELIGIBILITY
+===================================================== */
 
 function updateProPlanEligibility(){
 
@@ -19464,38 +19467,6 @@ function updateProPlanEligibility(){
   );
 
 }
-
-  const panel =
-    $("pro-risk-panel");
-
-  panel?.classList.toggle(
-    "unavailable",
-    !proPlanEligible
-  );
-
-
-  document.querySelectorAll("[data-pro-risk]")
-    .forEach(button => {
-
-      button.disabled = !proPlanEligible;
-
-    });
-
-
-  // PRO PLAN BUTTON
-
-  $("optimize").disabled =
-
-    !proPlanEligible || allocated() > 0;
-
-
-  console.log(
-    "PRO PLAN ELIGIBLE",
-    proPlanEligible
-  );
-
-}
-
  function normInv(p) {
   if (!(p > 0 && p < 1)) {
     throw new Error("normInv requires 0 < p < 1");
@@ -21093,8 +21064,8 @@ function bindWealthPlanEmail(){
       status.textContent =
 
         da
-          ? "Prøv venligst igen."
-          : "Unable to send your report. Please try again.";
+          ? "Prøv venligst igen. Evt. 0 planer i mail"
+          : "Unable to send your report. Perhaps 0 plans in message. Please try again.";
 
 
     }finally{
