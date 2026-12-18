@@ -6383,12 +6383,90 @@ header.app-header{
 }
 
 
+/* =====================================================
+   BOTTOM NAV · SAVED PLAN COUNTER
+===================================================== */
+
+#bottom-nav .nav-plan-count{
+
+  color:#A8C9EF;
+
+  font-weight:600;
+
+  margin-left:3px;
+
+}
+
+#bottom-nav .active .nav-plan-count{
+
+  color:#fff;
+
+}
 
 
+#bottom-nav .nav-tab-label{
 
+  display:inline-flex;
 
+  align-items:center;
 
+  justify-content:center;
 
+  white-space:nowrap;
+
+}
+
+/* =====================================================
+   UNIVERSE · RESTORE SYSTEM DEFAULTS
+===================================================== */
+
+.universe-classes-head{
+
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+
+  gap:8px;
+  margin-bottom:8px;
+
+}
+
+.universe-reset-btn{
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:4px;
+
+  padding:4px 8px;
+
+  background:transparent;
+  color:#4E79BD;
+
+  border:1px solid #4E79BD;
+  border-radius:0;
+
+  font-size:11px;
+
+  white-space:nowrap;
+  cursor:pointer;
+
+}
+
+.universe-reset-btn span:first-child{
+
+  font-size:17px;
+  line-height:1;
+
+}
+
+.universe-reset-btn:disabled{
+
+  opacity:.3;
+  cursor:default;
+
+}
 </style>
 <!-- =====================================================
      NEPTOON SNAP · SEO
@@ -7043,6 +7121,10 @@ header.app-header{
 
   <article class="card build-card">
 
+<div class="universe-classes-head">
+
+  <div>
+
     <h3 data-lang="mwUniverseClassesTitle">
       Your 5 asset classes
     </h3>
@@ -7050,6 +7132,27 @@ header.app-header{
     <small data-lang="mwUniverseClassesText">
       Five building blocks for your personal portfolio.
     </small>
+
+  </div>
+
+  <button
+    type="button"
+    id="universe-reset"
+    class="universe-reset-btn"
+    data-lang-title="mwUniverseResetTitle"
+    title="Restore default asset classes"
+    disabled
+  >
+
+    <span aria-hidden="true">↶</span>
+
+    <span data-lang="mwUniverseReset">
+      Reset
+    </span>
+
+  </button>
+
+</div>
 
 
     <!-- SLOT 1 -->
@@ -9873,7 +9976,79 @@ header.app-header{
 
 </footer>
 
-</main><nav id="bottom-nav" class="bottom-nav" hidden><button data-go="welcome"><svg viewBox="0 0 24 24"><path d="M3 10L12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Home</button><button data-go="setup"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6m-6 0v6"/></svg>Setup</button><button data-go="play"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3ZM9 3v18m6-18v18M3 9h18M3 15h18"/></svg>Play</button><button data-go="results"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-5 4 3 6-8"/></svg>Results</button><button data-go="providers"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM8 14l3 3 5-6"/></svg>Finish</button></nav><p class="demo-note">DEMO · Illustrative analytics, not forecasts.</p>
+</main>
+<nav id="bottom-nav" class="bottom-nav" hidden>
+
+  <button data-go="welcome">
+
+    <svg viewBox="0 0 24 24">
+      <path d="M3 10L12 3l9 7v11h-6v-7H9v7H3Z"/>
+    </svg>
+
+    <span data-lang="mwNavHome">Home</span>
+
+  </button>
+
+
+  <button data-go="setup">
+
+    <svg viewBox="0 0 24 24">
+      <path d="M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6m-6 0v6"/>
+    </svg>
+
+    <span data-lang="mwNavSetup">Setup</span>
+
+  </button>
+
+
+  <button data-go="play">
+
+    <svg viewBox="0 0 24 24">
+      <path d="M3 3h18v18H3ZM9 3v18m6-18v18M3 9h18M3 15h18"/>
+    </svg>
+
+    <span data-lang="mwNavPlay">Play</span>
+
+  </button>
+
+
+  <button data-go="results">
+
+    <svg viewBox="0 0 24 24">
+      <path d="M3 3v18h18M6 15l5-5 4 3 6-8"/>
+    </svg>
+
+    <span class="nav-tab-label">
+
+      <span data-lang="mwNavResults">Results</span><span
+        id="nav-results-count"
+        class="nav-plan-count"></span>
+
+    </span>
+
+  </button>
+
+
+  <button data-go="providers">
+
+    <svg viewBox="0 0 24 24">
+      <path d="M5 2h9l5 5v15H5ZM8 14l3 3 5-6"/>
+    </svg>
+
+    <span class="nav-tab-label">
+
+      <span data-lang="mwNavFinish">Finish</span><span
+        id="nav-finish-count"
+        class="nav-plan-count"></span>
+
+    </span>
+
+  </button>
+
+</nav>
+<p class="demo-note">
+  DEMO · Illustrative analytics, not forecasts.
+</p>
 
 </div>
 
@@ -11457,6 +11632,12 @@ const TXT = {
     mwQuickDiscoverTitle: "Inspiration",
     mwQuickDiscoverText: "Aktiver & indsigt",
 
+mwNavHome: "Hjem",
+mwNavSetup: "Opsætning",
+mwNavPlay: "Spil og Byg",
+mwNavResults: "Resultater",
+mwNavFinish: "Afslut",
+
     mwWelcomeFooter: "Udviklet af Neptoon Wealth",
 
 
@@ -11465,7 +11646,7 @@ mwUniverseTitle: "Definér dit investeringsunivers.",
 mwUniverseText: "Start med vores standardunivers, eller tilpas de fem aktivklasser efter dine egne præferencer.",
 
 mwUniverseClassesTitle: "Dine 5 aktivklasser",
-mwUniverseClassesText: "Fem byggesten til din personlige portefølje.",
+mwUniverseClassesText: "Fem kernebyggesten til din personlige eller professionelle portefølje og investeringsplan.",
 
 mwUniverseSlot1: "Aktivklasse 1",
 mwUniverseSlot2: "Aktivklasse 2",
@@ -11477,7 +11658,7 @@ mwUniverseSlot5: "Aktivklasse 5",
 /* 02 · INVESTMENT UNIVERSE · CONTINUED */
 
 mwUniverseCustomizeTitle: "Tilpas dit investeringsunivers",
-mwUniverseCustomizeText: "Tilpas dit investeringsunivers ud over de fem standardaktivklasser.",
+mwUniverseCustomizeText: "Tilpas dit investeringsunivers ud over de fem standardaktivklasser. BEMÆRK: Når du tilpasser aktivklasserne kan du ikke se Professionelle PRO Investeringsplaner - så skal du bruge 'Få en Formueplan' indgangen",
 mwUniverseCustomizeButton: "TILPAS",
 
 mwContinue: "FORTSÆT →",
@@ -11506,7 +11687,7 @@ mwRiskMedium: "Middel",
 mwRiskHigh: "Høj",
 mwRiskVeryHigh: "Meget høj",
 
-mwSetupProRiskNote: "ⓘ Gælder kun professionelle formueplaner.",
+mwSetupProRiskNote: "ⓘ Gælder kun professionelle formueplaner og kan dermed ikke ændres hvis du selv har sat de 5 aktivklasser.",
 
 /* 03 · SETUP · CONTINUED */
 
@@ -11724,6 +11905,12 @@ mwDeliveryPreviewTitle: "PDF-forhåndsvisning",
 mwDeliveryPreviewText: "Se præcis, hvad du modtager.",
 mwDeliveryPreviewButton: "Vis PDF",
 
+mwNavHome: "Home",
+mwNavSetup: "Setup",
+mwNavPlay: "Build",
+mwNavResults: "Results",
+mwNavFinish: "Finish",
+
 mwDeliveryCoverTitle: "Oversigt over planer",
 
 mwDeliveryEmailTitle: "✉ Send til din e-mail",
@@ -11758,6 +11945,9 @@ mwPreviewComparison: "Personlig sammenligning af porteføljer",
 mwPreviewMetrics: "Forventede afkast, risiko og årlige omkostninger",
 mwPreviewHoldings: "Komplet oversigt over instrumenter og allokeringer",
 mwPreviewStrategies: "Uddybende beskrivelser af porteføljestrategier",
+// EN
+mwUniverseReset: "Reset",
+mwUniverseResetTitle: "Restore default asset classes",
 
 mwPreviewReceive: "Modtag min komplette PDF →",
 mwPreviewFree: "Gratis PDF-rapport · Ingen konto nødvendig",
@@ -11855,7 +12045,9 @@ mwWelcomeHeroExtra:"Get your own wealth plan or build your own portfolio. Free a
 /* 02 · INVESTMENT UNIVERSE · CONTINUED */
 
 mwUniverseCustomizeTitle: "Customize your universe",
-mwUniverseCustomizeText: "Personalize your investment universe beyond the default asset classes.",
+mwUniverseCustomizeText: "Customize your investment universe beyond the five standard asset classes. NOTE: When you customize the asset classes, professional PRO Investment Plans are unavailable. To access these plans, use the 'Get a Wealth Plan' option instead.",
+
+
 mwUniverseCustomizeButton: "CUSTOMIZE",
 
 mwContinue: "CONTINUE →",
@@ -11958,6 +12150,9 @@ mwScenarioFavorable: "Favorable",
 
 mwPlayRiskScore: "NEPTOON RISK SCORE",
 mwPlayAvailableCapital: "Available capital",
+// EN
+mwUniverseReset: "Reset",
+mwUniverseResetTitle: "Restore default asset classes",
 
 /* 04 · PLAY · CONTINUED */
 
@@ -14890,7 +15085,66 @@ function applySnapHowLang(lang){
   });
 }
 
+/* =====================================================
+   UNIVERSE · RESTORE SYSTEM DEFAULTS
+===================================================== */
 
+function resetUniversePreferences(){
+
+  // PROTECT EXISTING COINS
+
+  const blocked = ACTIVE_UNIVERSE.some(
+
+    (config, col) =>
+
+      config.key !== DEFAULT_UNIVERSE[col].key &&
+
+      coins[col]?.length > 0
+
+  );
+
+
+  if(blocked){
+
+    alert(
+
+      LANG === "da"
+
+        ? "Fjern mønterne i de ændrede aktivklasser før nulstilling."
+
+        : "Remove the coins in the modified asset classes before restoring defaults."
+
+    );
+
+    return;
+
+  }
+
+
+  // RESTORE INDEPENDENT SYSTEM DEFAULTS
+
+  ACTIVE_UNIVERSE = DEFAULT_UNIVERSE.map(config => ({
+
+    ...config,
+
+    classNos: [...config.classNos]
+
+  }));
+
+
+  // REFRESH UI
+
+  renderUniversePreferences();
+
+  updateProPlanEligibility();
+
+
+  console.log(
+    "SYSTEM DEFAULT UNIVERSE RESTORED",
+    ACTIVE_UNIVERSE
+  );
+
+}
 /* =====================================================
    SNAP · PROVIDER GROUP COUNTS
 ===================================================== */
@@ -15197,10 +15451,23 @@ function saveCustomPortfolio(){
     CUSTOM_PORTFOLIO.modelLabel;
 
   $('save-plan-status').textContent =
-    "Saved";
+    LANG === "da"
+      ? "Gemt"
+      : "Saved";
 
   $('save-plan-hint').textContent =
-    "Your saved plan is included in your wealth report.";
+    LANG === "da"
+      ? "Din gemte formueplan er inkluderet i din formuerapport."
+      : "Your saved plan is included in your wealth report.";
+
+
+  /* UPDATE BOTTOM NAVIGATION */
+
+  updateSavedPlanNav();
+
+  /* UPDATE BOTTOM NAVIGATION */
+
+  updateSavedPlanNav();
 
 
   /* CONTROL LOG */
@@ -15215,6 +15482,27 @@ function saveCustomPortfolio(){
 
 }
 
+/* =====================================================
+   BOTTOM NAV · SAVED PLAN COUNTERS
+===================================================== */
+
+function updateSavedPlanNav(){
+
+  const hasSavedPlan =
+
+    CUSTOM_PORTFOLIO.modelNo === 100 &&
+
+    CUSTOM_PORTFOLIO.arrayHoldings?.length > 0;
+
+
+  const label = hasSavedPlan ? "(1)" : "";
+
+
+  $('nav-results-count').textContent = label;
+
+  $('nav-finish-count').textContent = label;
+
+}
 /* =====================================================
    SNAP · AGGREGATE HOLDINGS FROM COINS
 ===================================================== */
@@ -17026,7 +17314,15 @@ function bindUniversePreferences(){
 
           select.value = ACTIVE_UNIVERSE[col].key;
 
-          alert("Remove the coins in this column before changing its asset class.");
+          alert(
+
+            LANG === "da"
+
+              ? "Fjern mønterne i denne kolonne før du ændrer aktivklassen."
+
+              : "Remove the coins in this column before changing its asset class."
+
+          );
 
           return;
 
@@ -17046,6 +17342,11 @@ function bindUniversePreferences(){
         };
 
 
+        // REFRESH ELIGIBILITY AND RESET BUTTON
+
+        updateProPlanEligibility();
+
+
         console.log(
           "ACTIVE UNIVERSE UPDATED",
           ACTIVE_UNIVERSE[col]
@@ -17055,7 +17356,20 @@ function bindUniversePreferences(){
 
     });
 
+
+  // RESTORE SYSTEM DEFAULTS
+
+  $("universe-reset").onclick =
+    resetUniversePreferences;
+
+
+  // INITIAL BUTTON STATE
+
+  updateProPlanEligibility();
+
 }
+
+
 
 /* =====================================================
    PLAY · INSTRUMENT ALTERNATIVES
@@ -18885,6 +19199,16 @@ function updateProPlanEligibility(){
 
     );
 
+  // RESTORE DEFAULTS BUTTON
+
+  const resetButton = $("universe-reset");
+
+  if(resetButton){
+
+    resetButton.disabled = proPlanEligible;
+
+  }
+
 
   // RISK PREFERENCE PANEL
 
@@ -19889,6 +20213,7 @@ function show(id){
     ].includes(id);
 
   $("bottom-nav").hidden = !navOn;
+updateSavedPlanNav();
 
   $("app").classList.toggle("has-nav", navOn);
 
@@ -21412,9 +21737,11 @@ document.querySelector('#play .board')
 
     rememberBoard();
 
-
     coins[col].push(coin);
-renderDroppedInstrument(coin);	
+
+    playCoinSound(); // NEW · CUSTOM COIN SOUND
+
+    renderDroppedInstrument(coin);
 
     updatePlayPortfolio();
 
@@ -21437,7 +21764,7 @@ $('undo').onclick = () => {
   coins = JSON.parse(undoStack.pop());
 
   updatePlayPortfolio();
-playCoinSound();
+
 
   refreshInstrumentSelection();
 
