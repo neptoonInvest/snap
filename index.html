@@ -21880,6 +21880,42 @@ function renderDroppedInstrument(coin){
 // Resolve data-go at click time so shared back buttons work in both tracks.
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 
+async function updatePlayPortfolio(){
+
+  paintBoard();
+
+
+  /* DISABLE SAVE WHILE CALCULATING */
+
+  $("save-plan").disabled = true;
+
+  $("save-plan-name").disabled = true;
+
+
+  /* CALCULATE ACTIVE PLAY PORTFOLIO */
+
+  const scenarios =
+    await calculateCustomPortfolio();
+
+
+  /* UPDATE RISK INDICATOR */
+
+  renderPlayRisk();
+
+
+  /* UPDATE SAVE AVAILABILITY */
+
+  renderSavePlanState();
+
+
+  /* UPDATE WEALTH SCENARIOS */
+
+  if(!scenarios) return;
+
+  renderPlayScenarios();
+
+}
+
 	
 function updateSliders(){
 
@@ -23562,7 +23598,7 @@ async function dropProPlan(){
 
 }
 
-
+}
 
 
 // PROFESSIONAL PLAN · SHUFFLE
