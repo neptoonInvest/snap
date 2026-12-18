@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Neptoon · My Wealth</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Neptoon · Snap</title>
 <!-- CSS · Visual design -->
 <style>
 
@@ -18037,6 +18037,14 @@ function removeSelectedCoin(){
 
 }
 
+function rememberBoard(){
+
+  undoStack.push(JSON.stringify(coins));
+
+  redoStack = [];
+
+}
+
 async function calculatePortfolioCore(input, opts = {}) {
   
   let trace=[];
@@ -21935,7 +21943,92 @@ for(const id of ['wealth','monthly','years']){
   $(id).oninput = updateSliders;
 }
 
-	
+	/* =====================================================
+   PLAY · BOARD INTERACTION
+===================================================== */
+
+document.querySelector('#play .board')
+
+  .addEventListener('click', event => {
+
+    const button =
+      event.target.closest('[data-slot]');
+
+    if(!button) return;
+
+
+    const [col, row] =
+
+      button.dataset.slot
+
+        .split(':')
+
+        .map(Number);
+
+
+    const rowCount =
+
+      button.closest('.board-col')
+
+        .querySelectorAll('[data-slot]')
+
+        .length;
+
+
+    const coinIndex =
+      rowCount - 1 - row;
+
+
+    const existingCoin =
+      coins[col]?.[coinIndex];
+
+
+    // OCCUPIED SLOT · OPEN SELECTION
+
+    if(existingCoin){
+
+      openInstrumentSelection(
+        col,
+        coinIndex
+      );
+
+      return;
+
+    }
+
+
+    // EMPTY SLOT · DROP COIN
+
+    const remaining =
+      100 - allocated();
+
+    if(remaining <= 0) return;
+
+
+    const coin = createCoin(
+
+      col,
+
+      Math.min(denom,remaining)
+
+    );
+
+    if(!coin) return;
+
+
+    rememberBoard();
+
+    coins[col].push(coin);
+
+    playCoinSound(); // NEW · CUSTOM COIN SOUND
+
+    renderDroppedInstrument(coin);
+
+    updatePlayPortfolio();
+
+  });
+
+
 
 /* =====================================================
    PLAY · BOARD CONTROLS
