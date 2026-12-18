@@ -12636,17 +12636,21 @@ footerMethodology: "Investment Methodology",
    LANGUAGE ENGINE · APPLY LANGUAGE
 ===================================================== */
 
-function applyLang(lang){
+function applyLang(nextLang){
 
-  lang = String(lang || LANG).toLowerCase();
+  nextLang = String(nextLang || LANG).toLowerCase();
 
-  if(!TXT[lang]){
-    lang = "en";
+  if(!TXT[nextLang]){
+    nextLang = "en";
   }
 
-  // Update global application language.
 
-  LANG = lang;
+  // SYNCHRONIZE GLOBAL LANGUAGE STATE
+
+  LANG = nextLang;
+
+  lang = nextLang;
+
 
   const dict = TXT[LANG];
 
@@ -17146,7 +17150,6 @@ button.append(circle, label);
 /* =====================================================
    SNAP · PLAY · DYNAMIC COLUMN HEADERS
 ===================================================== */
-
 function renderPlayHeaders(){
 
   document.querySelectorAll('#play .board-col')
@@ -17167,8 +17170,10 @@ function renderPlayHeaders(){
       if(!header) return;
 
 
+      // CATEGORY LABEL
+
       const label =
-        lang === "da"
+        LANG === "da"
           ? config.label_da
           : config.label_en;
 
@@ -17201,47 +17206,51 @@ function renderPlayHeaders(){
 
       iconEl.textContent = icon;
 
-const labelEl =
-  document.createElement('span');
 
-labelEl.className = "board-label";
+      const labelEl =
+        document.createElement('span');
 
-labelEl.textContent = label;
+      labelEl.className = "board-label";
+
+      labelEl.textContent = label;
+
+
       // MAJOR ASSET CLASS
 
-const majorEl =
-  document.createElement('small');
+      const majorEl =
+        document.createElement('small');
 
-majorEl.className = "board-major";
-
-if(config.classNos.includes(100)){
-
-  majorEl.textContent =
-    lang === "da" ? "Aktier" : "Equity";
-
-}else{
-
-  const eqInstrument =
-    stateGeneralEquilibriumData?.instruments.find(
-
-      x => config.classNos.includes(
-        Number(x.classNo)
-      )
-
-    );
-
-  majorEl.textContent =
-
-    lang === "da"
-
-      ? eqInstrument?.classMajorTop || ""
-
-      : eqInstrument?.class_major_top_eng || "";
-
-}
+      majorEl.className = "board-major";
 
 
-header.append(iconEl, labelEl, majorEl);
+      if(config.classNos.includes(100)){
+
+        majorEl.textContent =
+          LANG === "da" ? "Aktier" : "Equity";
+
+      }else{
+
+        const eqInstrument =
+          stateGeneralEquilibriumData?.instruments?.find(
+
+            x => config.classNos.includes(
+              Number(x.classNo)
+            )
+
+          );
+
+        majorEl.textContent =
+
+          LANG === "da"
+
+            ? eqInstrument?.classMajorTop || ""
+
+            : eqInstrument?.class_major_top_eng || "";
+
+      }
+
+
+      header.append(iconEl, labelEl, majorEl);
 
 
       // COLUMN COLOR
@@ -17254,6 +17263,7 @@ header.append(iconEl, labelEl, majorEl);
     });
 
 }
+
 
 /* =====================================================
    SNAP · HISTORY · MAXIMUM DRAWDOWN
@@ -21847,132 +21857,7 @@ for(const id of ['wealth','monthly','years']){
   $(id).oninput = updateSliders;
 }
 
-
-function rememberBoard(){undoStack.push(JSON.stringify(coins));redoStack=[];}
-
-
-async function updatePlayPortfolio(){
-
-  paintBoard();
-
-
-  /* DISABLE SAVE WHILE CALCULATING */
-
-  $("save-plan").disabled = true;
-
-  $("save-plan-name").disabled = true;
-
-
-  /* CALCULATE ACTIVE PLAY PORTFOLIO */
-
-  const scenarios =
-    await calculateCustomPortfolio();
-
-
-  /* UPDATE RISK INDICATOR */
-
-  renderPlayRisk();
-
-
-  /* UPDATE SAVE AVAILABILITY */
-
-  renderSavePlanState();
-
-
-  /* UPDATE WEALTH SCENARIOS */
-
-  if(!scenarios) return;
-
-  renderPlayScenarios();
-
-}
-
-/* =====================================================
-   PLAY · BOARD INTERACTION
-===================================================== */
-
-document.querySelector('#play .board')
-
-  .addEventListener('click', event => {
-
-    const button =
-      event.target.closest('[data-slot]');
-
-    if(!button) return;
-
-
-    const [col, row] =
-
-      button.dataset.slot
-
-        .split(':')
-
-        .map(Number);
-
-
-    const rowCount =
-
-      button.closest('.board-col')
-
-        .querySelectorAll('[data-slot]')
-
-        .length;
-
-
-    const coinIndex =
-      rowCount - 1 - row;
-
-
-    const existingCoin =
-      coins[col]?.[coinIndex];
-
-
-    // OCCUPIED SLOT · OPEN SELECTION
-
-    if(existingCoin){
-
-      openInstrumentSelection(
-        col,
-        coinIndex
-      );
-
-      return;
-
-    }
-
-
-    // EMPTY SLOT · DROP COIN
-
-    const remaining =
-      100 - allocated();
-
-    if(remaining <= 0) return;
-
-
-    const coin = createCoin(
-
-      col,
-
-      Math.min(denom,remaining)
-
-    );
-
-    if(!coin) return;
-
-
-    rememberBoard();
-
-    coins[col].push(coin);
-
-    playCoinSound(); // NEW · CUSTOM COIN SOUND
-
-    renderDroppedInstrument(coin);
-
-    updatePlayPortfolio();
-
-  });
-
-
+	
 
 /* =====================================================
    PLAY · BOARD CONTROLS
@@ -23629,6 +23514,13 @@ async function dropProPlan(){
     paintBoard();
 
   }
+
+
+  // CALCULATE AND RENDER COMPLETED WEALTH PLAN
+
+  await updatePlayPortfolio();
+
+}
 
 }
 
