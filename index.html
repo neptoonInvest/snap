@@ -20227,13 +20227,11 @@ function updateSelection(){
 
   const n = selected + (customized?.checked ? 1 : 0);
 
-  $('count').textContent =
-    `${n} ${n === 1 ? 'plan' : 'plans'} selected`;
-
   $('continue').disabled = n === 0;
 
   $('select-all').textContent =
-    selectable.length > 0 && selected === selectable.length
+    selectable.length > 0 &&
+    selected === selectable.length
       ? 'Clear all'
       : 'Select all';
 
