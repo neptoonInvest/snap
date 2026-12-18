@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Neptoon · Snap</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Neptoon · My Wealth</title>
 <!-- CSS · Visual design -->
 <style>
 
@@ -6582,6 +6582,88 @@ header.app-header{
 
 }
 
+/* =====================================================
+   PLAY · AVAILABLE CAPITAL · COIN & UNIT ALIGNMENT
+===================================================== */
+
+
+/* DENOMINATION ARRAY */
+
+#play .play-denominations{
+
+  display:flex !important;
+  align-items:center !important;
+
+  transform:translateY(4px);
+
+}
+
+
+/* COIN VALUE CENTERING */
+
+#play .play-denominations .denom{
+
+  display:flex !important;
+
+  align-items:center !important;
+  justify-content:center !important;
+
+  padding:0 !important;
+  line-height:1 !important;
+
+}
+
+
+/* CURRENCY / PERCENTAGE SWITCH */
+
+#play #unit{
+
+  display:inline-flex !important;
+
+  align-items:center;
+  justify-content:center;
+
+  gap:3px;
+
+  width:auto;
+  height:24px;
+  padding:0 5px;
+
+  border:1px solid #4E79BD !important;
+  border-radius:0 !important;
+
+  background:transparent !important;
+  color:#000000 !important;
+
+  font-size:10px;
+  font-weight:600;
+
+  transform:translateY(3px);
+
+  cursor:pointer;
+
+}
+
+
+/* SWITCH SYMBOL */
+
+#play #unit::before{
+
+  content:"⇄";
+  font-size:13px;
+
+}
+
+
+/* SWITCH HOVER */
+
+#play #unit:hover{
+
+  background:#E2EAF4 !important;
+  color:#000000 !important;
+
+}
+
 </style>
 <!-- =====================================================
      NEPTOON SNAP · SEO
@@ -11854,7 +11936,7 @@ mwScenarioExpected: "Forventet",
 mwScenarioFavorable: "Gunstig",
 
 mwPlayRiskScore: "NEPTOON RISIKOSCORE",
-mwPlayAvailableCapital: "Disponibel kapital",
+mwPlayAvailableCapital: "Kontanter",
 
 /* 04 · PLAY · CONTINUED */
 
