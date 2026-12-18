@@ -20215,8 +20215,29 @@ async function initCustomHistory(){
 
 }
 
-function updateSelection(){const n=boxes().filter(x=>x.checked).length;$('count').textContent=`${n} ${n===1?'plan':'plans'} selected`;$('continue').disabled=!n;$('select-all').textContent=n===boxes().length?'Clear all':'Select all';}
+function updateSelection(){
 
+  const selectable = boxes();
+
+  const selected = selectable.filter(x => x.checked).length;
+
+  const customized = document.querySelector(
+    '#customized-provider input[type="checkbox"]'
+  );
+
+  const n = selected + (customized?.checked ? 1 : 0);
+
+  $('count').textContent =
+    `${n} ${n === 1 ? 'plan' : 'plans'} selected`;
+
+  $('continue').disabled = n === 0;
+
+  $('select-all').textContent =
+    selectable.length > 0 && selected === selectable.length
+      ? 'Clear all'
+      : 'Select all';
+
+}
 /* =====================================================
    MY WEALTH · SUPABASE PDF EMAIL DELIVERY
 ===================================================== */
